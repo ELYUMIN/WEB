@@ -1,0 +1,8 @@
+# Fichiers temporaires à ne jamais envoyer sur GitHub
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
