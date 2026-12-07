@@ -24,6 +24,11 @@ WEB/
 │       ├── ELYUM-livre-blanc-ETDL-xx.pdf   ← livre blanc en PDF, une version par langue
 │       └── ELYUM-livre-blanc-ETDL.pdf      ← copie de la version française (ancien lien)
 │
+├── linkedin/                     ← carrousel LinkedIn (non publié sur le site)
+│   ├── carrousel.html            ← les 10 diapos (textes et mise en page)
+│   ├── build.py                  ← génère le PDF
+│   └── ELYUM-carrousel-linkedin.pdf
+│
 ├── livre-blanc-source/           ← sources du livre blanc (non publiées)
 │   ├── i18n/xx.json              ← les textes, un fichier par langue
 │   ├── template.html             ← structure des 12 pages
@@ -87,6 +92,14 @@ python3 livre-blanc-source/build.py www fr en      # seulement certaines langues
 - **Débordements :** si un texte devient trop long pour sa page, le script réduit légèrement la typographie de cette page.
 - **Résultat :** le script affiche le nombre de pages de chaque PDF, qui doit rester à 12.
 - **Ce qui est volontairement absent :** chiffres du business plan, détails techniques brevetables, noms de l'équipe (sauf le fondateur). Le document est public.
+
+## Le carrousel LinkedIn
+
+Le dossier `linkedin/` contient une présentation du site en 10 diapos au format LinkedIn (portrait 1080 × 1350 px).
+
+- **Publier :** sur LinkedIn, *Commencer un post* → *Ajouter un document* → choisir `linkedin/ELYUM-carrousel-linkedin.pdf`, puis donner un titre au document.
+- **Modifier :** changer le texte dans `linkedin/carrousel.html`, puis lancer `python3 linkedin/build.py`.
+- **Volontairement absent :** l'objectif de rentabilité de la section Investir. Un rendement chiffré dans une publication publique s'apparente à de la sollicitation d'investisseurs.
 
 ## Mise en ligne et sauvegarde
 
