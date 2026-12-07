@@ -73,10 +73,11 @@ h1,h2,h3,h4{font-family:var(--t);font-weight:600;line-height:1.05;letter-spacing
 .link:hover{background-size:100% 1px}
 
 /* ---------------- En-tête ---------------- */
-.top{position:fixed;inset:0 0 auto;z-index:60;transition:transform .6s var(--ease),background .4s}
+.top{position:fixed;inset:0 0 auto;z-index:60;transition:transform .6s var(--ease)}
 .top.hide{transform:translateY(-100%)}
 @media (max-width:980px){.top.hide{transform:none}}
-.top.solid{background:rgba(18,25,30,.86);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;background:rgba(18,25,30,.86);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+.top.solid::before{opacity:1}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;color:var(--white)}
 .brand svg{height:30px;width:111px;flex:none}
