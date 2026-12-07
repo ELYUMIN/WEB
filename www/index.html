@@ -78,7 +78,8 @@ h1,h2,h3,h4{font-family:var(--t);font-weight:600;line-height:1.05;letter-spacing
 .top.solid{background:rgba(18,25,30,.86);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;color:var(--white)}
-.brand svg{height:30px;width:auto}
+.brand svg{height:30px;width:111px;flex:none}
+@media (max-width:600px){.brand svg{height:26px;width:96px}.lang{margin-left:auto;margin-right:.4rem}.lang-btn{height:38px;padding:0 .6rem}}
 .menu{display:flex;align-items:center;gap:2rem;list-style:none;margin:0;padding:0}
 .menu a:not(.btn){font-size:.92rem;color:#c9d2d8;text-decoration:none;position:relative;padding:.3rem 0}
 .menu a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
@@ -444,7 +445,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 <header class="top" id="top">
   <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <nav class="wrap nav" aria-label="Navigation">
-    <a class="brand" href="#" aria-label="ELYUM"><svg role="img" aria-label="ELYUM"><use href="#logo-anim"/></svg></a>
+    <a class="brand" href="#" aria-label="ELYUM"><svg role="img" aria-label="ELYUM" viewBox="40 55 1110 300"><use href="#logo-anim"/></svg></a>
     <ul class="menu" id="menu" style="margin-left:auto">
       <li><a href="#etdl">E.T.D.L</a></li>
       <li><a href="#offres" data-i18n="nav.offers">Offres</a></li>
