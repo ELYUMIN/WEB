@@ -1,2 +1,116 @@
-# TEST
-Test du site web généré par IA
+# ELYUM : site web
+
+Dépôt de référence du site vitrine d'**ELYUM** (projet E.T.D.L, *European Trustworthy Distributed Ledger*).
+
+- **Site de test :** https://test.elyum.eu
+- **Langues :** français (langue par défaut), anglais, allemand, italien, espagnol, néerlandais, portugais, russe, chinois et japonais.
+- **Technique :** pages statiques en HTML, CSS et JavaScript, sans framework ni étape de compilation. Le dossier `www/` est publié tel quel.
+
+---
+
+## Contenu du dépôt
+
+```
+WEB/
+├── www/                          ← ce que le serveur publie
+│   ├── index.html                ← le site (une seule page) : HTML, CSS et JS
+│   ├── livre-blanc.html          ← livre blanc, version web en français
+│   ├── livre-blanc-xx.html       ← même document dans les autres langues (en, de, it…)
+│   └── assets/
+│       ├── i18n.js               ← traductions du site (toutes les langues sauf le français)
+│       ├── fonts/                ← polices Sora (titres) et Cantarell (texte), hébergées ici
+│       ├── siege/                ← photos du carrousel « Notre futur siège social »
+│       ├── favicon.svg
+│       ├── ELYUM-livre-blanc-ETDL-xx.pdf   ← livre blanc en PDF, une version par langue
+│       └── ELYUM-livre-blanc-ETDL.pdf      ← copie de la version française (ancien lien)
+│
+├── livre-blanc-source/           ← sources du livre blanc (non publiées)
+│   ├── i18n/xx.json              ← les textes, un fichier par langue
+│   ├── template.html             ← structure des 12 pages
+│   ├── style.css                 ← mise en page A4 et version web
+│   ├── build.py                  ← génère les pages web et les PDF
+│   └── LISEZMOI.md
+│
+└── README.md
+```
+
+## Le site (`www/index.html`)
+
+Le site tient en une seule page, découpée en sections. Chaque section a une ancre, utilisée par le menu et le pied de page :
+
+| Ancre | Section |
+|---|---|
+| `#etdl` | Présentation d'E.T.D.L |
+| `#comprendre` | Comprendre la tokenisation |
+| `#offres` | Offres |
+| `#investir` | Investir |
+| `#apropos` | La société |
+| `#equipe` | L'équipe |
+| `#siege` | Notre futur siège social (projet, carrousel photo) |
+| `#actualites` | Actualités, dont le lien de téléchargement du livre blanc |
+| `#carrieres` | Carrières |
+| `#faq` | Questions fréquentes |
+| `#contact` | Formulaire de contact, coordonnées, mentions légales |
+
+Le formulaire de contact n'envoie rien à un serveur : il ouvre la messagerie du visiteur avec un e-mail prérempli adressé à contact@elyum.eu.
+
+### Modifier un texte
+
+1. **En français :** modifier directement le texte dans `www/index.html`. L'élément porte un attribut `data-i18n="clé"`.
+2. **Dans les autres langues :** chercher la même clé dans `www/assets/i18n.js` et la modifier dans chaque bloc de langue (`en:`, `de:`…).
+
+Toute clé utilisée dans `index.html` doit exister dans les 9 autres langues. Sinon, le texte reste en français quand on change de langue.
+
+### Langue
+
+- Le visiteur choisit sa langue avec le bouton 🌐 en haut à droite. Son choix est retenu par le navigateur.
+- On peut aussi donner la langue dans l'adresse, par exemple `https://test.elyum.eu/?lang=de`.
+- Les liens vers le livre blanc (Actualités et pied de page) suivent automatiquement la langue choisie.
+
+### Photos du siège
+
+- Les photos de `www/assets/siege/` sont redimensionnées à 1600 px et leurs métadonnées (EXIF) sont supprimées.
+- Les personnes visibles sont floutées.
+- Pour ajouter une photo : appliquer le même traitement, puis ajouter un bloc `<figure class="hq-s">` dans la section `#siege` et sa légende (`hq.cN`) dans `i18n.js`.
+
+## Le livre blanc
+
+Le document existe en 10 langues, chacune en version web et en PDF A4 de 12 pages. Les deux sont générés à partir des mêmes textes.
+
+```bash
+cd WEB
+python3 livre-blanc-source/build.py www            # régénère toutes les langues
+python3 livre-blanc-source/build.py www fr en      # seulement certaines langues
+```
+
+- **Outils nécessaires :** `chromium` et `poppler-utils`.
+- **Débordements :** si un texte devient trop long pour sa page, le script réduit légèrement la typographie de cette page.
+- **Résultat :** le script affiche le nombre de pages de chaque PDF, qui doit rester à 12.
+- **Ce qui est volontairement absent :** chiffres du business plan, détails techniques brevetables, noms de l'équipe (sauf le fondateur). Le document est public.
+
+## Mise en ligne et sauvegarde
+
+Le serveur publie directement le dossier `www/` de ce dépôt. Une modification enregistrée sur le serveur est donc **en ligne immédiatement**.
+
+GitHub est mis à jour automatiquement :
+
+- **À chaque commit :** il est envoyé sur GitHub.
+- **Toutes les 10 minutes :** une tâche planifiée (cron, script `~/auto-commit-web.sh`) enregistre les fichiers modifiés et les envoie, avec le message « Mise à jour automatique du … ».
+- **Journal des envois :** `.git/auto-push.log`.
+
+Pour une modification importante, mieux vaut faire un commit à la main avec un message clair, plutôt que d'attendre le commit automatique :
+
+```bash
+cd /var/www/test.elyum.eu/WEB
+git add -A
+git commit -m "Ce qui a changé et pourquoi"
+```
+
+Les demandes de modification se suivent dans les *issues* GitHub. Citer leur numéro dans le message de commit, par exemple `Réf. #1`.
+
+## Points ouverts
+
+- Les traductions ont été faites par IA. Il faut les faire relire par des locuteurs natifs, en priorité pour le chinois, le japonais et le russe.
+- Les mentions légales gardent l'adresse du siège inscrite au KBIS, tant que le transfert vers l'Atelier des Projets (Saint-Gély-du-Fesc) n'est pas enregistré.
+- Les photos 05 et 11 du siège sont en basse résolution (384 × 512 px).
+- L'historique Git contient encore d'anciennes versions des photos du siège, non floutées.
