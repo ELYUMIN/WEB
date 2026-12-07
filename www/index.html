@@ -733,7 +733,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     <div class="rows">
       <div class="row fade" style="--c:var(--blue)"><span class="meta">31.10.2025<br>ELYUM</span><div data-i18n="n1"><h3>ELYUM est immatriculée</h3><p>La SAS rejoint le registre du commerce et lance le développement d'E.T.D.L.</p></div><span></span></div>
       <div class="row fade" style="--c:var(--yellow)"><span class="meta" data-i18n="n2m">Eurosystème</span><div data-i18n="n2"><h3>Le programme Appia de la BCE</h3><p>L'Eurosystème prépare les paiements de gros en monnaie de banque centrale tokenisée. ELYUM suit les travaux et contribue à la consultation.</p></div><span></span></div>
-      <a class="row fade" style="--c:var(--lavender)" href="assets/ELYUM-livre-blanc-ETDL.pdf" download><span class="meta" data-i18n="n3m">Publication</span><div data-i18n="n3"><h3>Le livre blanc E.T.D.L</h3><p>Tokenisation, souveraineté des paiements et architecture d'E.T.D.L. Téléchargez le PDF (12 pages, en français).</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
+      <a class="row fade" style="--c:var(--lavender)" href="assets/ELYUM-livre-blanc-ETDL-fr.pdf" data-wp="pdf" download><span class="meta" data-i18n="n3m">Publication</span><div data-i18n="n3"><h3>Le livre blanc E.T.D.L</h3><p>Tokenisation, souveraineté des paiements et architecture d'E.T.D.L. Téléchargez le PDF (12 pages).</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
       <a class="row fade" style="--c:var(--azur)" href="https://www.linkedin.com/search/results/companies/?keywords=elyum%20innovation" target="_blank" rel="noopener"><span class="meta">LinkedIn</span><div data-i18n="n4"><h3>Suivre ELYUM Innovation</h3><p>Nos dernières publications sur LinkedIn.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
     </div>
   </div>
@@ -817,7 +817,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
       </div>
       <div><h4>Solution</h4><ul><li><a href="#etdl">E.T.D.L</a></li><li><a href="#comprendre" data-i18n="fl.und">Comprendre</a></li><li><a href="#offres" data-i18n="nav.offers">Offres</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4 data-i18n="nav.company">Société</h4><ul><li><a href="#apropos" data-i18n="fl.about">À propos</a></li><li><a href="#equipe" data-i18n="fl.team">Équipe</a></li><li><a href="#siege" data-i18n="fl.hq">Siège social</a></li><li><a href="#actualites" data-i18n="nav.news">Actualités</a></li><li><a href="#carrieres" data-i18n="nav.careers">Carrières</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="#contact" data-i18n="fl.inv">Investisseurs</a></li><li><a href="mailto:contact@elyum.eu">contact@elyum.eu</a></li><li><a href="tel:+33676958198">+33 (0)6 76 95 81 98</a></li><li><a href="livre-blanc.html" data-i18n="fl.wp">Livre blanc</a></li><li><a href="#mentions" data-i18n="fl.legal">Mentions légales</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#contact" data-i18n="fl.inv">Investisseurs</a></li><li><a href="mailto:contact@elyum.eu">contact@elyum.eu</a></li><li><a href="tel:+33676958198">+33 (0)6 76 95 81 98</a></li><li><a href="livre-blanc.html" data-wp="html" data-i18n="fl.wp">Livre blanc</a></li><li><a href="#mentions" data-i18n="fl.legal">Mentions légales</a></li></ul></div>
     </div>
     <details class="legal" id="mentions">
       <summary data-i18n="legal.sum">Mentions légales et confidentialité</summary>
@@ -889,6 +889,8 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     $('#langCode').textContent = lang.toUpperCase();
     $$('#langList button').forEach(b => b.setAttribute('aria-current', b.dataset.l === lang));
     renderCities();
+    $$('[data-wp=pdf]').forEach(a => { a.href = `assets/ELYUM-livre-blanc-ETDL-${lang}.pdf`; });
+    $$('[data-wp=html]').forEach(a => { a.href = lang === 'fr' ? 'livre-blanc.html' : `livre-blanc-${lang}.html`; });
     $$('.hq-s').forEach(f => { f.querySelector('img').alt = f.querySelector('figcaption span').textContent; });
     try { localStorage.setItem('elyum-lang', lang); } catch (e) {}
     if (!first) { const u = new URL(location); u.searchParams.set('lang', lang); history.replaceState(null, '', u); }

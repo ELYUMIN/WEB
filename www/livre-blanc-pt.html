@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livro branco E.T.D.L | ELYUM</title>
+<meta name="description" content="Livro branco da ELYUM: tokenização de ativos digitais, soberania europeia dos pagamentos e infraestrutura E.T.D.L (European Trustworthy Distributed Ledger).">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="fr" href="livre-blanc.html">
+<link rel="alternate" hreflang="en" href="livre-blanc-en.html">
+<link rel="alternate" hreflang="de" href="livre-blanc-de.html">
+<link rel="alternate" hreflang="it" href="livre-blanc-it.html">
+<link rel="alternate" hreflang="es" href="livre-blanc-es.html">
+<link rel="alternate" hreflang="nl" href="livre-blanc-nl.html">
+<link rel="alternate" hreflang="pt" href="livre-blanc-pt.html">
+<link rel="alternate" hreflang="ru" href="livre-blanc-ru.html">
+<link rel="alternate" hreflang="zh" href="livre-blanc-zh.html">
+<link rel="alternate" hreflang="ja" href="livre-blanc-ja.html">
+<style>
+@font-face{font-family:"Cantarell";src:url(assets/fonts/cantarell-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Cantarell";src:url(assets/fonts/cantarell-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Titre";src:local("Nohemi"),url(assets/fonts/sora-var.woff2) format("woff2");font-weight:100 800}
+:root{--ink:#12191e;--blue:#309bb8;--red:#e64d2e;--orange:#e67f2e;--yellow:#e6a92e;--green:#2ee68a;--azur:#6767ff;--lavender:#a26dd9;--violet:#c750a9;--pink:#ff6680;--paper:#f4f6f7;--muted:#5f6b73;--line:#dde3e6}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#e9edef;color:var(--ink);font:400 10pt/1.55 "Cantarell",system-ui,sans-serif}
+h1,h2,h3,h4{font-family:"Titre","Sora",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.12;margin:0}
+p{margin:0 0 .75em}
+a{color:#1f7a93}
+.page{width:210mm;min-height:297mm;margin:12mm auto;background:#fff;padding:18mm 19mm 20mm;position:relative;box-shadow:0 2px 24px rgba(0,0,0,.08)}
+.page::after{content:"ELYUM · Livre blanc E.T.D.L";position:absolute;left:20mm;bottom:11mm;font:500 7.5pt "Titre",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9aa5ac}
+.page.cover::after,.page.back::after{content:none}
+
+/* Couverture */
+.cover{background:var(--ink);color:#fff;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.cover .top{padding:20mm 20mm 0;display:flex;justify-content:space-between;align-items:center}
+.cover .top svg{height:13mm;width:auto;color:#fff}
+.cover .tag{font:600 7.5pt "Titre",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.cover .mid{padding:0 20mm;margin-top:auto}
+.cover .kicker{font:600 9pt "Titre",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#9fabb3;margin-bottom:6mm}
+.cover h1{font-size:34pt;letter-spacing:-.04em;max-width:15ch}
+.cover h1 em{font-style:normal;color:var(--blue)}
+.cover .sub{font-size:12.5pt;color:#c3ccd2;max-width:120mm;margin-top:7mm;line-height:1.5}
+.cover .bands{display:flex;height:6mm;margin-top:16mm}
+.cover .bands i{flex:1}
+.cover .bot{padding:9mm 20mm 14mm;display:flex;justify-content:space-between;font-size:8.5pt;color:#9fabb3}
+.cover .mesh{position:absolute;right:-30mm;top:40mm;width:150mm;opacity:.5}
+
+/* Titres de chapitre */
+.ch{display:flex;align-items:baseline;gap:4mm;margin-bottom:3mm}
+.ch b{font:600 9pt "Titre",sans-serif;letter-spacing:.14em;color:var(--c,var(--blue))}
+.ch span{font:600 8pt "Titre",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h2{font-size:20pt;margin-bottom:5mm;max-width:22ch}
+h3{font-size:12pt;margin:5mm 0 2mm}
+h4{font-size:10.5pt;margin:4mm 0 1.5mm}
+.lead{font-size:11.5pt;line-height:1.5;color:#33414a;margin-bottom:5mm}
+ul{margin:0 0 .8em;padding-left:5mm}
+li{margin-bottom:.3em}
+li::marker{color:var(--c,var(--blue))}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.box{background:var(--paper);border-radius:3mm;padding:5mm 6mm;margin:5mm 0;break-inside:avoid}
+.box.dark{background:var(--ink);color:#fff}
+.box.dark p{color:#c3ccd2}
+.box h4{margin-top:0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:6mm 0}
+.kpi{border-top:1.2mm solid var(--c,var(--blue));padding-top:3mm;break-inside:avoid}
+.kpi strong{display:block;font:600 19pt/1.05 "Titre",sans-serif;letter-spacing:-.03em}
+.kpi span{display:block;font-size:8.6pt;color:var(--muted);margin-top:1.5mm;line-height:1.4}
+.src{font-size:7.6pt;color:#7d8a92;margin-top:1mm}
+.quote{border-left:1.2mm solid var(--c,var(--blue));padding:1mm 0 1mm 5mm;margin:6mm 0;font:500 12pt/1.45 "Titre",sans-serif;letter-spacing:-.01em;color:#22303a}
+.quote small{display:block;font:400 8.5pt "Cantarell",sans-serif;color:var(--muted);margin-top:2mm}
+table{width:100%;border-collapse:collapse;font-size:9pt;margin:4mm 0 6mm;break-inside:avoid}
+th,td{text-align:left;padding:1.8mm 3mm;border-bottom:.3mm solid var(--line);vertical-align:top}
+th{font:600 8pt "Titre",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:.5mm solid var(--ink)}
+.layers{display:grid;gap:2.5mm;margin:5mm 0}
+.layer{display:grid;grid-template-columns:34mm 1fr;gap:5mm;align-items:center;padding:4mm 5mm;border-radius:2.5mm;background:var(--paper);border-left:1.5mm solid var(--c)}
+.layer b{font:600 11pt "Titre",sans-serif}
+.layer small{display:block;font-size:7.8pt;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:5mm 0}
+.step{padding:4mm;border-radius:2.5mm;background:var(--paper);break-inside:avoid}
+.step b{display:block;font:600 14pt "Titre",sans-serif;color:var(--c,var(--blue))}
+.step span{font-size:8.8pt;line-height:1.4;display:block;margin-top:1.5mm}
+.toc{list-style:none;padding:0;margin:6mm 0;counter-reset:t}
+.toc li{display:flex;gap:5mm;padding:3mm 0;border-bottom:.3mm solid var(--line);font-size:11pt}
+.toc li b{font:600 9pt "Titre",sans-serif;color:var(--blue);width:8mm;padding-top:.6mm}
+.gl dt{font:600 9.5pt "Titre",sans-serif;margin-top:1.8mm}
+.gl dd{margin:0 0 0 0;font-size:9pt;color:#33414a}
+.refs{font-size:8pt;line-height:1.4;padding-left:5mm}
+.refs li{margin-bottom:1.1mm}
+.note{font-size:7.8pt;color:var(--muted);border-top:.3mm solid var(--line);padding-top:2.5mm;margin-top:4mm}
+.dl{position:fixed;right:18px;bottom:18px;z-index:9;display:flex;gap:8px}
+.dl a{font:600 13px/1 "Titre",sans-serif;padding:13px 18px;border-radius:4px;text-decoration:none;background:var(--blue);color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.dl a.l{background:#fff}
+.dl select{font:600 13px/1 "Titre",sans-serif;padding:0 30px 0 14px;border:0;border-radius:4px;background:#fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%276%27%3E%3Cpath d=%27M1 1l4 4 4-4%27 fill=%27none%27 stroke=%27%23111a20%27 stroke-width=%271.5%27/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.15);appearance:none;cursor:pointer}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .page{margin:0;box-shadow:none;page-break-after:always;break-after:page;min-height:297mm;height:297mm;overflow:hidden}
+  .page:last-child{page-break-after:auto;break-after:auto}
+  .dl{display:none}
+}
+@media screen and (max-width:820px){
+  .page{width:auto;min-height:0;margin:0 0 10px;padding:28px 22px 46px}
+  .cols,.cols3,.kpis,.steps{grid-template-columns:1fr}
+  .cover{min-height:92vh}
+  .cover h1{font-size:23pt}
+  .cover .top,.cover .mid,.cover .bot{padding-left:22px;padding-right:22px}
+  .cover .top{padding-top:26px;flex-wrap:wrap;gap:10px}
+  .cover .bot{flex-direction:column;gap:4px;padding-bottom:80px}
+  .layer{grid-template-columns:1fr}
+}
+</style>
+
+<style>.page::after{content:"ELYUM · Livro branco E.T.D.L"}.page[data-fit="1"]{font-size:9.70pt;line-height:1.515}.page[data-fit="1"] h3{margin:4.4mm 0 1.8mm}.page[data-fit="1"] .lead{font-size:11.15pt;margin-bottom:4.4mm}.page[data-fit="1"] h2{font-size:19.2pt}.page[data-fit="1"] .step span,.page[data-fit="1"] .kpi span{font-size:8.55pt}.page[data-fit="1"] .box{padding:4.5mm 6mm;margin:4.4mm 0}.page[data-fit="1"] td{padding:1.6mm 3mm}.page[data-fit="1"] .gl dd,.page[data-fit="1"] .refs{font-size:8.20pt}.page[data-fit="2"]{font-size:9.40pt;line-height:1.480}.page[data-fit="2"] h3{margin:3.8mm 0 1.6mm}.page[data-fit="2"] .lead{font-size:10.80pt;margin-bottom:3.8mm}.page[data-fit="2"] h2{font-size:18.4pt}.page[data-fit="2"] .step span,.page[data-fit="2"] .kpi span{font-size:8.30pt}.page[data-fit="2"] .box{padding:4.0mm 6mm;margin:3.8mm 0}.page[data-fit="2"] td{padding:1.4mm 3mm}.page[data-fit="2"] .gl dd,.page[data-fit="2"] .refs{font-size:7.90pt}.page[data-fit="3"]{font-size:9.10pt;line-height:1.445}.page[data-fit="3"] h3{margin:3.2mm 0 1.4mm}.page[data-fit="3"] .lead{font-size:10.45pt;margin-bottom:3.2mm}.page[data-fit="3"] h2{font-size:17.6pt}.page[data-fit="3"] .step span,.page[data-fit="3"] .kpi span{font-size:8.05pt}.page[data-fit="3"] .box{padding:3.5mm 6mm;margin:3.2mm 0}.page[data-fit="3"] td{padding:1.2mm 3mm}.page[data-fit="3"] .gl dd,.page[data-fit="3"] .refs{font-size:7.60pt}.page[data-fit="4"]{font-size:8.80pt;line-height:1.410}.page[data-fit="4"] h3{margin:2.6mm 0 1.2mm}.page[data-fit="4"] .lead{font-size:10.10pt;margin-bottom:2.6mm}.page[data-fit="4"] h2{font-size:16.8pt}.page[data-fit="4"] .step span,.page[data-fit="4"] .kpi span{font-size:7.80pt}.page[data-fit="4"] .box{padding:3.0mm 6mm;margin:2.6mm 0}.page[data-fit="4"] td{padding:1.0mm 3mm}.page[data-fit="4"] .gl dd,.page[data-fit="4"] .refs{font-size:7.30pt}.page[data-fit="5"]{font-size:8.50pt;line-height:1.375}.page[data-fit="5"] h3{margin:2.0mm 0 1.0mm}.page[data-fit="5"] .lead{font-size:9.75pt;margin-bottom:2.0mm}.page[data-fit="5"] h2{font-size:16.0pt}.page[data-fit="5"] .step span,.page[data-fit="5"] .kpi span{font-size:7.55pt}.page[data-fit="5"] .box{padding:2.5mm 6mm;margin:2.0mm 0}.page[data-fit="5"] td{padding:0.8mm 3mm}.page[data-fit="5"] .gl dd,.page[data-fit="5"] .refs{font-size:7.00pt}.page[data-fit="6"]{font-size:8.20pt;line-height:1.340}.page[data-fit="6"] h3{margin:1.4mm 0 0.8mm}.page[data-fit="6"] .lead{font-size:9.40pt;margin-bottom:1.4mm}.page[data-fit="6"] h2{font-size:15.2pt}.page[data-fit="6"] .step span,.page[data-fit="6"] .kpi span{font-size:7.30pt}.page[data-fit="6"] .box{padding:2.0mm 6mm;margin:1.4mm 0}.page[data-fit="6"] td{padding:0.6mm 3mm}.page[data-fit="6"] .gl dd,.page[data-fit="6"] .refs{font-size:6.70pt}</style>
+</head>
+<body>
+
+<div class="dl"><a class="l" href="./?lang=pt">← Voltar ao site</a><select aria-label="Langue / Language" onchange="location.href=this.value"><option value="livre-blanc.html" lang="fr">Français</option><option value="livre-blanc-en.html" lang="en">English</option><option value="livre-blanc-de.html" lang="de">Deutsch</option><option value="livre-blanc-it.html" lang="it">Italiano</option><option value="livre-blanc-es.html" lang="es">Español</option><option value="livre-blanc-nl.html" lang="nl">Nederlands</option><option value="livre-blanc-pt.html" lang="pt" selected>Português</option><option value="livre-blanc-ru.html" lang="ru">Русский</option><option value="livre-blanc-zh.html" lang="zh">中文</option><option value="livre-blanc-ja.html" lang="ja">日本語</option></select><a href="assets/ELYUM-livre-blanc-ETDL-pt.pdf" download>Descarregar o PDF</a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="logo" viewBox="40 55 1110 300">
+    <g transform="translate(-10 -10) scale(70) rotate(350,3,3)"><path fill="#309bb8" d="M4 4q-1 1-2 0q-2-2 2-2q2 0 0 2"/></g>
+    <g id="logo-word" transform="translate(-150 -230) scale(.041)" fill="currentColor">
+      <path d="M16472,8000L16472,8718 14263,8718 14263,9870 16290,9870 16290,10566 14263,10566 14263,11709 16530,11709 16530,12427 13450,12427 13450,8000Z"/>
+      <path d="M17786,12426L17010,12426 17010,8000 17786,8000Z"/>
+      <path d="M21711,9014L20352,12583C20063,13351 19581,13693 18806,13693 18679,13693 18549,13682 18419,13662L18419,13013C18544,13031 18650,13038 18746,13038 19148,13038 19394,12897 19537,12566L19545,12543 18223,9015 19035,9015 19969,11785 20917,9015 21711,9015Z"/>
+      <path d="M24520,9014L25297,9014 25297,12427 24520,12427 24520,11421C24366,12117 23923,12519 23288,12519 22533,12519 22101,11948 22101,10959L22101,9014 22878,9014 22878,10882C22878,11515 23132,11832 23646,11832 24199,11832 24520,11470 24520,10832Z"/>
+      <path d="M26612,12426L25835,12426 25835,9013 26612,9013 26612,9990C26762,9310 27171,8920 27759,8920 28347,8920 28752,9346 28847,10104 28973,9357 29397,8920 30017,8920 30725,8920 31128,9491 31128,10480L31128,12426 30351,12426 30351,10558C30351,9925 30122,9608 29656,9608 29160,9608 28869,9970 28869,10608L28869,12426 28093,12426 28093,10558C28093,9925 27864,9608 27399,9608 26902,9608 26612,9971 26612,10608Z"/>
+    </g>
+  </symbol>
+</svg>
+
+<section class="page cover">
+  <svg class="mesh" viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="#309bb8" stroke-width=".8">
+    <g opacity=".55"><path d="M40 300 120 140 230 210 330 90 380 250 260 340 120 360Z"/><path d="M120 140 260 340M230 210 120 360M230 210 380 250M330 90 260 340M40 300 230 210"/></g>
+    <g fill="#309bb8" stroke="none"><circle cx="40" cy="300" r="4"/><circle cx="120" cy="140" r="4"/><circle cx="230" cy="210" r="5"/><circle cx="330" cy="90" r="4"/><circle cx="380" cy="250" r="4"/><circle cx="260" cy="340" r="4"/><circle cx="120" cy="360" r="4"/></g>
+  </svg>
+  <div class="top">
+    <svg role="img" aria-label="ELYUM" viewBox="40 55 1110 300" style="height:12mm;width:auto;color:#fff"><use href="#logo"/></svg>
+    <span class="tag">Livro branco · Edição de dezembro de 2026</span>
+  </div>
+  <div class="mid">
+    <div class="kicker">Tokenização · Soberania · Pagamentos</div>
+    <h1>Rumo a uma infraestrutura de confiança <em>europeia</em> para os ativos tokenizados</h1>
+    <p class="sub">Porque é que a tokenização e os registos distribuídos estão a redesenhar as finanças, o que a Europa tem de dominar e como responde o E.T.D.L, o European Trustworthy Distributed Ledger.</p>
+  </div>
+  <div class="bands"><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i><i style="background:var(--orange)"></i><i style="background:var(--red)"></i><i style="background:var(--pink)"></i><i style="background:var(--violet)"></i><i style="background:var(--lavender)"></i><i style="background:var(--azur)"></i></div>
+  <div class="bot"><span>ELYUM SAS · elyum.eu</span><span>© 2026 ELYUM. Documento informativo.</span></div>
+</section>
+
+<section class="page">
+  <div class="ch"><span>Índice</span></div>
+  <ol class="toc">
+    <li><b>00</b>O essencial numa página</li>
+    <li><b>01</b>O token, objeto digital de prova</li>
+    <li><b>02</b>Pagamentos europeus: uma dependência que tem um custo</li>
+    <li><b>03</b>O momento europeu: euro digital, Pontes e Appia</li>
+    <li><b>04</b>As novas ameaças: IA e computador quântico</li>
+    <li><b>05</b>E.T.D.L: arquitetura e governação</li>
+    <li><b>06</b>Utilizações, oferta e modelo de negócio</li>
+    <li><b>07</b>Roteiro e promotores do projeto</li>
+    <li><b>08</b>As nossas recomendações para a Europa</li>
+    <li><b>—</b>Glossário e fontes</li>
+  </ol>
+  <div class="box" style="margin-top:12mm">
+    <h4>Sobre este documento</h4>
+    <p style="margin:0">Este livro branco resume o trabalho da ELYUM e cerca de vinte documentos de referência: publicações do Banco Central Europeu, o estudo do IRIS sobre a soberania dos pagamentos, artigos académicos e o nosso contributo para a consulta do Eurosistema sobre o Appia. Destina-se a instituições financeiras, parceiros tecnológicos, poderes públicos e investidores que queiram compreender o que está em jogo com a tokenização na Europa.</p>
+  </div>
+</section>
+
+<section class="page">
+  <div class="ch"><b>00</b><span>O essencial numa página</span></div>
+  <h2>O que reter</h2>
+  <div class="cols">
+    <div>
+      <h4>A constatação</h4>
+      <ul><li>Os pagamentos são uma infraestrutura crítica. Na Europa, assentam em grande parte em redes e nuvens não europeias.</li><li>As comissões de aceitação de cartões custam todos os anos à economia da área do euro entre <b>13 e 20 mil milhões de euros</b>.</li><li>A tokenização e os registos distribuídos (DLT) mudam a forma de representar e trocar ativos e de provar a sua propriedade.</li><li>O Eurosistema prepara-se: a ponte <b>Pontes</b> a partir de 2026, o plano diretor <b>Appia</b> até 2028 e o euro digital.</li><li>A IA hoje e o computador quântico amanhã fragilizam os sistemas de informação atuais.</li></ul>
+    </div>
+    <div>
+      <h4>A nossa resposta: E.T.D.L</h4>
+      <ul><li>Um registo distribuído <b>permissionado</b>, repartido por <b>dez locais europeus</b> e alojado em nuvens soberanas.</li><li>Uma disponibilidade-alvo de <b>99,999 %</b> graças a uma topologia tolerante a falhas bizantinas.</li><li>Uma segurança pensada para a era pós-quântica e provas de conhecimento zero (ZK) para a confidencialidade.</li><li>Uma governação em que <b>nenhum administrador pode agir sozinho</b> nas operações sensíveis.</li><li>Um produto simples: <b>tokens com forte valor probatório</b>, vendidos em lotes de 10 milhões.</li></ul>
+    </div>
+  </div>
+  <div class="box dark" style="margin-top:6mm">
+    <p style="margin:0;color:#fff;font:500 11.5pt/1.5 'Titre',sans-serif">A Europa dispõe das tecnologias e dos talentos. As escolhas de infraestrutura feitas agora vão fixar por muito tempo as regras do jogo: é o momento de as reunir.</p>
+  </div>
+</section>
+
+<section class="page">
+  <div class="ch"><b>01</b><span>Compreender</span></div>
+  <h2>O token, objeto digital de prova</h2>
+  <p class="lead">Um dado ou uma transação só têm valor se for possível provar a sua autenticidade. O token digital fornece essa prova.</p>
+  <h3>O que é um token?</h3>
+  <p>Um token é a representação digital de um valor, de um ativo ou de um direito. O seu formato é estritamente normalizado, enquanto o ativo que representa é livre: uma escritura, um depósito, um título, uma patente, um pagamento. Inscrito num registo que não pode ser alterado nem falsificado, o token confere ao ativo <b>valor probatório</b>, por exemplo a identidade do seu titular.</p>
+  <p>Hoje, esse papel de registo de confiança é desempenhado pelos bancos, notários, conservatórias e institutos de propriedade industrial. As tecnologias de registo distribuído (DLT) permitem partilhá-lo entre vários atores, sem ponto único de falha nem de controlo.</p>
+  <h3>Como funciona um registo distribuído?</h3>
+  <div class="steps">
+    <div class="step" style="--c:var(--blue)"><b>1</b><span>Uma operação é emitida sob a forma de token assinado.</span></div>
+    <div class="step" style="--c:var(--green)"><b>2</b><span>Os nós da rede verificam-na segundo um protocolo de consenso.</span></div>
+    <div class="step" style="--c:var(--yellow)"><b>3</b><span>É inscrita e encadeada às anteriores: torna-se infalsificável.</span></div>
+    <div class="step" style="--c:var(--orange)"><b>4</b><span>Cada participante autorizado pode verificar a sua prova.</span></div>
+  </div>
+  <h3>O que se pode tokenizar?</h3>
+  <table>
+    <tr><th style="width:30%">Domínio</th><th>Exemplos de utilização</th></tr>
+    <tr><td>Finanças (FinTech)</td><td>Pagamentos, depósitos tokenizados, operações de bolsa, entrega contra pagamento, stablecoins</td></tr>
+    <tr><td>Ativos reais (RWA)</td><td>Imobiliário, títulos de propriedade, fundos, obrigações digitais</td></tr>
+    <tr><td>Direito (LegalTech)</td><td>Escrituras, contratos, provas de anterioridade, patentes</td></tr>
+    <tr><td>Saúde (HealthTech)</td><td>Rastreabilidade dos atos médicos e dos dados sensíveis</td></tr>
+    <tr><td>Setor público (GovTech)</td><td>Fiabilidade de eleições e sondagens, registos públicos</td></tr>
+    <tr><td>Inteligência artificial</td><td>Rastreabilidade e explicabilidade dos modelos, propriedade dos dados de treino</td></tr>
+  </table>
+  <div class="box">
+    <h4>Tokenizar não basta</h4>
+    <p style="margin:0">Um token só é digno de confiança se o registo que o contém também o for. São precisas escolhas técnicas robustas (consenso, criptografia, resiliência) <b>e</b> uma governação clara: quem pode participar, quem valida, quem vê o quê e quem pode intervir no sistema.</p>
+  </div>
+</section>
+
+<section class="page" style="--c:var(--orange)">
+  <div class="ch"><b>02</b><span>A constatação</span></div>
+  <h2>Pagamentos europeus: uma dependência que tem um custo</h2>
+  <p class="lead">Os pagamentos condicionam a continuidade de toda a economia. No entanto, os seus carris, nuvens e ferramentas são em grande parte controlados fora da Europa.</p>
+  <div class="kpis">
+    <div class="kpi" style="--c:var(--blue)"><strong>83,5 mil M</strong><span>pagamentos escriturais na área do euro no 2.º semestre de 2025 (+6,9 % num ano), dos quais 57 % com cartão</span><div class="src">BCE, julho de 2026</div></div>
+    <div class="kpi" style="--c:var(--orange)"><strong>90 %</strong><span>dos pagamentos transfronteiriços com cartão na Europa passam pela Visa e pela Mastercard (≈ 72 % na área do euro)</span><div class="src">IRIS, junho de 2026</div></div>
+    <div class="kpi" style="--c:var(--red)"><strong>13–20 mil M €</strong><span>de comissões de aceitação por ano sobre 3 278 mil M € de pagamentos com cartão, ou seja, 0,09–0,13 % do PIB</span><div class="src">IRIS, junho de 2026</div></div>
+    <div class="kpi" style="--c:var(--violet)"><strong>61 %</strong><span>dos pagamentos com cartão da área do euro passam por sistemas internacionais; 13 países não têm sistema nacional</span><div class="src">BCE, fevereiro de 2025</div></div>
+    <div class="kpi" style="--c:var(--lavender)"><strong>≈ 70 %</strong><span>da nuvem europeia é detida por três hiperescaladores norte-americanos, contra 15 % para os atores europeus</span><div class="src">IRIS, junho de 2026</div></div>
+    <div class="kpi" style="--c:var(--azur)"><strong>0</strong><span>processadores de cartões a operar na UE são inteiramente detidos por capitais europeus</span><div class="src">BCE, fevereiro de 2025</div></div>
+  </div>
+  <h3>Uma «barreira alfandegária invisível»</h3>
+  <p>Um pagamento com cartão transfronteiriço entre a França e a Bélgica custa ao comerciante 0,45 a 0,60 %, contra 0,30 a 0,40 % para um pagamento doméstico, embora os dois países partilhem a mesma moeda. Como os sistemas nacionais (CB, Bancontact, Girocard) não são interoperáveis, o pagamento tem de passar por uma rede internacional. Este custo adicional pesa sobretudo sobre as PME.</p>
+  <h3>Um risco geopolítico agora concreto</h3>
+  <p>Qualquer corte, restrição técnica ou sanção extraterritorial que afete estas redes teria um efeito imediato na economia europeia. O estudo do IRIS sublinha também o risco de uma dupla dependência, americana hoje e chinesa amanhã, e lembra que resta uma <b>janela de intervenção estreita</b>: os carris de nova geração (pagamentos de conta a conta, tokenização, comércio por agentes de IA) ainda estão em construção.</p>
+  <div class="quote" style="--c:var(--orange)">«O pagamento é um bem comum, não um mercado cativo. É um fluxo essencial da economia digital.»<small>Convicção da ELYUM</small></div>
+</section>
+
+<section class="page" style="--c:var(--green)">
+  <div class="ch"><b>03</b><span>O contexto</span></div>
+  <h2>O momento europeu: euro digital, Pontes e Appia</h2>
+  <p class="lead">Os bancos centrais já não se perguntam se devem adotar os registos distribuídos, mas como fazê-lo sem perder o controlo da moeda.</p>
+  <h3>A estratégia do Eurosistema em duas vertentes</h3>
+  <div class="cols">
+    <div class="box" style="margin:0"><h4 style="color:#1f7a93">Pontes · curto prazo</h4><p style="margin:0">Uma ponte entre as plataformas DLT do mercado e os serviços TARGET do Eurosistema, para liquidar em moeda de banco central transações inscritas em DLT. Piloto anunciado para o 3.º trimestre de 2026.</p></div>
+    <div class="box" style="margin:0"><h4 style="color:#1f7a93">Appia · longo prazo</h4><p style="margin:0">Um programa para conceber com o mercado um ecossistema financeiro europeu tokenizado e integrado, com normas comuns e governação europeia. Plano diretor esperado até 2028.</p></div>
+  </div>
+  <p style="margin-top:5mm">Estes trabalhos assentam numa fase exploratória realizada em 2024: <b>64 participantes</b>, mais de <b>50 ensaios</b> e quase <b>1,6 mil milhões de euros</b> liquidados em moeda de banco central. A consulta pública sobre o roteiro do Appia, em março e abril de 2026, recebeu <b>127 contributos</b>. Desde 30 de março de 2026, o Eurosistema aceita também como garantia títulos emitidos em DLT por centrais de valores mobiliários.</p>
+  <h3>O euro digital</h3>
+  <p>O euro digital é a forma digital da moeda única, aberta a particulares e empresas. O BCE aponta para um possível piloto em 2027 e uma eventual introdução em 2029. É apoiado pelos bancos centrais, mas parte dos bancos comerciais vê nele uma ameaça às suas receitas de pagamentos. Para a ELYUM, a questão é sobretudo <b>arquitetural</b>: o euro digital revelará que bancos estão prontos para umas finanças em tempo real, programáveis e abertas.</p>
+  <h3>Stablecoins, depósitos tokenizados e moeda de banco central</h3>
+  <p>Três formas de moeda digital vão coexistir: as stablecoins privadas (enquadradas na Europa pelo MiCA), os depósitos bancários tokenizados e a moeda de banco central tokenizada. O debate incide sobre a sua complementaridade e sobre o lugar das stablecoins em euros face às em dólares. Alguns trabalhos, como os de U. Bindseil e B. Duve (2026), propõem mesmo emitir moeda de banco central em blockchains públicas para reutilizar uma infraestrutura aberta.</p>
+  <div class="box">
+    <h4>A posição da GINCA Technologies, empresa-mãe da ELYUM</h4>
+    <p style="margin:0">A GINCA respondeu à consulta do Eurosistema sobre o Appia em abril de 2026. As nossas principais mensagens: uma rede partilhada, neutra e governada na Europa; uma disponibilidade-alvo de 99,999 %; a resistência pós-quântica como requisito de base; o Eurosistema deve ter a última palavra sobre a moeda de banco central; e as fintech e os novos participantes devem ser associados aos trabalhos de normalização.</p>
+  </div>
+</section>
+
+<section class="page" style="--c:var(--red)">
+  <div class="ch"><b>04</b><span>Os riscos</span></div>
+  <h2>As novas ameaças: IA e computador quântico</h2>
+  <p class="lead">A IA torna os ataques mais rápidos, mais massivos e mais rentáveis. O computador quântico ameaça a criptografia que hoje protege contas e registos.</p>
+  <h3>A IA, ameaça e aliada</h3>
+  <div class="cols">
+    <div><h4>Ameaça</h4><p>O Conselho de Estabilidade Financeira (FSB) alertou o G20: o risco cibernético ligado à IA tornou-se a preocupação mais imediata para a estabilidade financeira mundial. As nossas economias assentam nas mesmas nuvens, nos mesmos fornecedores e por vezes nos mesmos modelos: um ataque a um ator pode atingir todo o ecossistema.</p></div>
+    <div><h4>Aliada</h4><p>Associada a sistemas tokenizados, a IA pode ajudar a supervisionar, detetar anomalias, medir riscos e orquestrar processos. Os atores dos pagamentos já preparam o <b>comércio por agentes de IA</b>, um mercado estimado entre 3 e 5 biliões de dólares até 2030 (McKinsey).</p></div>
+  </div>
+  <h3>A ameaça quântica</h3>
+  <p>Os registos distribuídos protegem as contas com assinaturas em curvas elípticas. Logo que uma chave pública fica exposta, um computador quântico suficientemente potente poderia deduzir a chave privada com o algoritmo de Shor (1994). As grandes blockchains públicas levam anos a mudar os seus formatos de assinatura: <b>é preciso preparar a migração desde já</b>.</p>
+  <div class="box">
+    <h4>A nossa abordagem: a hibridação</h4>
+    <p style="margin:0">Combinar mecanismos clássicos comprovados com mecanismos pós-quânticos normalizados: por exemplo, a troca de chaves híbrida ECDHE + ML-KEM no TLS 1.3 e assinaturas de uso único para proteger os segredos mais sensíveis. Se uma das proteções ceder, a outra aguenta.</p>
+  </div>
+  <h3>O quadro regulamentar aperta-se</h3>
+  <table>
+    <tr><th style="width:24%">Texto</th><th>O que implica para uma infraestrutura de tokens</th></tr>
+    <tr><td>MiCA</td><td>Autorização e regras de reservas para emitentes e prestadores de serviços de criptoativos</td></tr>
+    <tr><td>DORA</td><td>Resiliência operacional digital e controlo dos prestadores de TIC críticos</td></tr>
+    <tr><td>NIS2</td><td>Medidas de cibersegurança e notificação de incidentes para as entidades essenciais</td></tr>
+    <tr><td>Data Act</td><td>Requisitos para os contratos inteligentes que executam acordos de partilha de dados, incluindo um mecanismo de paragem segura</td></tr>
+    <tr><td>AI Act</td><td>Transparência, gestão de riscos e formação das equipas em IA</td></tr>
+  </table>
+</section>
+
+<section class="page" style="--c:var(--blue)">
+  <div class="ch"><b>05</b><span>A solução</span></div>
+  <h2>E.T.D.L: arquitetura e governação</h2>
+  <p class="lead">O E.T.D.L (European Trustworthy Distributed Ledger) é um registo distribuído permissionado, concebido para produzir e guardar tokens com forte valor probatório, na Europa e ao abrigo do direito europeu.</p>
+  <div class="layers">
+    <div class="layer" style="--c:var(--blue)"><div><small>Rede e protocolo</small><b>CATEN</b></div><div>O núcleo do registo: uma rede ponto a ponto de dez nós tolerante a falhas bizantinas, um protocolo de consenso original e de baixo consumo energético (patentes em preparação) e um bastião de administração seguro. Explorado há dez anos na OVHcloud, sem dependência das grandes tecnológicas americanas.</div></div>
+    <div class="layer" style="--c:var(--lavender)"><div><small>Supervisão</small><b>EIDOS</b></div><div>Agentes de IA que recolhem e analisam continuamente os registos de atividade, detetam anomalias e ajudam as equipas a decidir em conjunto (alternativa ao SOC clássico). Fruto de 25 anos de investigação em IA e sistemas complexos.</div></div>
+    <div class="layer" style="--c:var(--green)"><div><small>Utilizações</small><b>Aplicação móvel</b></div><div>Uma aplicação de gestão de ativos e de pagamento por código QR, pensada para ser muito simples de usar, com chave física biométrica e duplo registo: ativos titularizáveis de um lado, ativos convertíveis em euros do outro.</div></div>
+  </div>
+  <h3>Uma infraestrutura repartida e resiliente</h3>
+  <p>Os dez nós estão repartidos por praças financeiras e sedes institucionais europeias: Amesterdão, Berlim, Bruxelas, Frankfurt, Luxemburgo, Paris, Estrasburgo, Viena, Genebra e Milão. A rede valida uma operação com um quórum de <b>7 nós em 10</b>. Um nó que deixe de responder ou tente corromper uma transação é imediatamente posto em quarentena. Com nós disponíveis a 99 %, esta topologia visa uma disponibilidade global de <b>99,999 %</b>.</p>
+  <p>O nó que valida cada bloco é escolhido por uma <b>lotaria criptográfica não determinística</b>: um atacante não pode saber de antemão que nó visar. As provas de conhecimento zero (ZK) permitem aos participantes operar com total confidencialidade, continuando a ser controláveis pelos reguladores.</p>
+  <h3>Uma governação em que ninguém age sozinho</h3>
+  <div class="cols">
+    <div><ul><li>Cada nó é administrado por <b>três administradores</b> habilitados; cada administrador só tem acesso a <b>dois nós</b>.</li><li>Três níveis de operações: <b>Q1</b> rotina (um administrador), <b>Q2</b> impacto global (dois), <b>Q3</b> operações críticas (três).</li><li>As chaves sensíveis são cifradas duas ou três vezes consoante o quórum exigido.</li></ul></div>
+    <div><ul><li>Dois comités: uma <b>comissão executiva</b> para a governação institucional e um <b>comité de segurança</b>.</li><li>Uma conta de administrador pirateada não basta para mexer nas partes críticas da rede.</li><li>Processo ISO 27001 e requisitos NIS2, DORA e MiCA integrados desde a conceção.</li></ul></div>
+  </div>
+</section>
+
+<section class="page" style="--c:var(--yellow)">
+  <div class="ch"><b>06</b><span>O mercado</span></div>
+  <h2>Utilizações, oferta e modelo de negócio</h2>
+  <p class="lead">O nosso produto é simples: um token seguro, produzido e guardado pelo E.T.D.L, que dá a um ativo digital uma prova verificável por todos os que estão autorizados.</p>
+  <h3>A quem se dirige o E.T.D.L?</h3>
+  <div class="cols3">
+    <div class="box" style="margin:0"><h4>Finanças</h4><p style="margin:0">Instituições financeiras, prestadores de serviços de pagamento, gestores de ativos, emitentes de tokens e de depósitos tokenizados.</p></div>
+    <div class="box" style="margin:0"><h4>Setores sensíveis</h4><p style="margin:0">Saúde, defesa, espaço e energia: onde quer que um dado tenha de permanecer íntegro, rastreável e soberano.</p></div>
+    <div class="box" style="margin:0"><h4>Setor público</h4><p style="margin:0">Registos oficiais, escrituras, eleições e sondagens, rastreabilidade dos dados usados pela IA.</p></div>
+  </div>
+  <h3>A oferta</h3>
+  <table>
+    <tr><th>Fórmula</th><th>Preço unitário</th><th>Para quem</th></tr>
+    <tr><td>Lote padrão de 10 milhões de tokens</td><td><b>0,08 €</b> por token</td><td>Projetos em arranque ou volumes regulares</td></tr>
+    <tr><td>Grandes volumes, a partir de 10 milhões</td><td><b>0,04 €</b> por token</td><td>Gestores de ativos fungíveis ou não fungíveis</td></tr>
+    <tr><td>Acompanhamento</td><td>Mediante orçamento</td><td>Equipas que descobrem a Web3 e a tokenização</td></tr>
+  </table>
+  <p>O nosso objetivo é propor um token mais seguro e mais barato do que as soluções do mercado, pronto para a era pós-quântica, graças a uma arquitetura sem dívida técnica e a uma infraestrutura sóbria: poucos nós bem repartidos em vez de cálculos que consomem muita energia.</p>
+  <h3>Quatro formas de trabalhar connosco</h3>
+  <div class="steps">
+    <div class="step" style="--c:var(--blue)"><b>A</b><span><b>Parceria tecnológica</b>: licença ou parceria estratégica em torno da nossa propriedade intelectual.</span></div>
+    <div class="step" style="--c:var(--green)"><b>B</b><span><b>Implementação para terceiros</b>: construímos e mantemos uma infraestrutura dedicada.</span></div>
+    <div class="step" style="--c:var(--yellow)"><b>C</b><span><b>Utilização partilhada</b>: acesso à infraestrutura E.T.D.L, faturado ao volume de tokens.</span></div>
+    <div class="step" style="--c:var(--orange)"><b>D</b><span><b>Serviço gerido</b>: a ELYUM opera o serviço de ponta a ponta.</span></div>
+  </div>
+</section>
+
+<section class="page" style="--c:var(--lavender)">
+  <div class="ch"><b>07</b><span>O projeto</span></div>
+  <h2>Roteiro e promotores do projeto</h2>
+  <h3>As grandes etapas</h3>
+  <div class="steps">
+    <div class="step" style="--c:var(--red)"><b>2025</b><span>Criação da ELYUM (outubro) para deter a propriedade intelectual e conduzir o projeto E.T.D.L.</span></div>
+    <div class="step" style="--c:var(--orange)"><b>2026</b><span>Contributo para a consulta Appia, processo ISO 27001, preparação das patentes.</span></div>
+    <div class="step" style="--c:var(--blue)"><b>2027</b><span>Construção e entrada em produção da infraestrutura e, depois, da aplicação móvel.</span></div>
+    <div class="step" style="--c:var(--green)"><b>2028+</b><span>Abertura do serviço, aumento da carga e, depois, expansão à escala europeia.</span></div>
+  </div>
+  <h3>ELYUM e GINCA Technologies</h3>
+  <p>A <b>ELYUM</b> é uma sociedade por ações simplificada de direito francês (SAS) criada em 29 de outubro de 2025. Detém a propriedade intelectual e o saber DLT do projeto E.T.D.L e conduz o seu desenvolvimento. É filial da <b>GINCA Technologies</b>, empresa de engenharia e investimento que trabalha pela soberania digital europeia.</p>
+  <p>A base tecnológica do E.T.D.L assenta numa tecnologia adquirida pela GINCA em 2017, fruto de 25 anos de investigação e desenvolvimento e enriquecida desde então. Já foi utilizada em contextos exigentes:</p>
+  <ul><li>implementação do nó francês da infraestrutura europeia de dados científicos <b>EUDAT</b> e de um nó da rede internacional de dados climáticos <b>ESGF</b>;</li><li>implementação de um sistema de gestão da segurança da informação (ISO 27001) para o alojamento de dados de saúde;</li><li>infraestrutura segura e resiliente para um projeto-piloto de hospital aumentado.</li></ul>
+  <h3>O fundador</h3>
+  <p><b>Pascal Dugénie</b>, fundador e diretor-geral, é engenheiro e doutorado em informática. Dirige empresas de inovação há mais de dez anos. Foi, nomeadamente, diretor-adjunto de um dos três centros nacionais franceses de computação de alto desempenho, onde implementou o sistema de gestão da segurança da informação em torno de um supercomputador, e participou durante mais de dez anos nos trabalhos de normalização das comunicações móveis.</p>
+  <div class="box">
+    <h4>Uma equipa pluridisciplinar</h4>
+    <p style="margin:0">O projeto está organizado em torno de nove funções: direção, finanças, jurídico, técnica, operações, qualidade, marketing, comunicação e recursos humanos. A ELYUM está a recrutar, nomeadamente em arquitetura de IA, infraestruturas DevSecOps, comunicação e qualidade.</p>
+  </div>
+</section>
+
+<section class="page" style="--c:var(--azur)">
+  <div class="ch"><b>08</b><span>Propostas</span></div>
+  <h2>As nossas recomendações para a Europa</h2>
+  <p class="lead">Retomam os nossos contributos para a consulta Appia e vão ao encontro das conclusões do estudo do IRIS sobre a soberania europeia dos pagamentos.</p>
+  <h3>1. Reconhecer os pagamentos como um setor crítico</h3><p>Formalizar uma doutrina europeia que cubra toda a cadeia: carris de pagamento, nuvem, interfaces, combate à fraude, identidade digital. Mapear as dependências e organizar testes de resiliência, à semelhança dos testes de esforço bancários.</p>
+  <h3>2. Construir uma rede partilhada, neutra e governada na Europa</h3><p>Separar a infraestrutura (a rede) dos serviços (os ativos), para evitar jardins murados e monopólios. Garantir igualdade de acesso a todos os participantes, uma governação distinta dos prestadores de serviços financeiros e um funcionamento ao abrigo do direito europeu.</p>
+  <h3>3. Fixar requisitos técnicos mensuráveis</h3><p>Disponibilidade de 99,999 %, resistência pós-quântica, metas de débito e latência, cenários de falha e exercícios de ataque («red teaming») realizados com peritos do setor privado.</p>
+  <h3>4. Normalizar em conjunto</h3><p>Criar um grupo de trabalho de normalização, enquadrado por um memorando de entendimento entre o Eurosistema e os atores, que abranja a terminologia, a técnica e o direito. O modelo a seguir é o que fez o sucesso europeu das comunicações móveis.</p>
+  <h3>5. Abrir a porta aos novos participantes</h3><p>Associar explicitamente as fintech e as start-ups, abrir ambientes de teste comuns e desenvolver uma biblioteca europeia de contratos inteligentes em código aberto.</p>
+  <h3>6. Manter a última palavra sobre a moeda</h3><p>Seja qual for o modelo de governação, o Eurosistema deve manter o controlo da emissão, da distribuição e do reembolso da moeda de banco central e dispor de um mecanismo de recuperação em caso de crise.</p>
+  <div class="box dark">
+    <p style="margin:0;color:#fff">Propomos aos atores financeiros, aos operadores de nuvem soberana e às instituições construir em conjunto este consórcio. Escreva-nos para <a href="mailto:contact@elyum.eu" style="color:var(--blue)">contact@elyum.eu</a>.</p>
+  </div>
+</section>
+
+<section class="page">
+  <div class="ch"><span>Anexos</span></div>
+  <h2>Glossário</h2>
+  <div class="cols">
+    <dl class="gl">
+      <dt>DLT</dt><dd>Tecnologia de registo distribuído: um registo partilhado entre vários nós, cuja forma mais conhecida é a blockchain.</dd>
+      <dt>Token</dt><dd>Ficha digital que representa um valor, um ativo ou um direito.</dd>
+      <dt>Rede permissionada</dt><dd>Rede cujos participantes são identificados e autorizados, ao contrário de uma blockchain pública aberta a todos.</dd>
+      <dt>Consenso</dt><dd>Regra pela qual os nós chegam a acordo sobre as operações a inscrever.</dd>
+      <dt>Tolerância bizantina</dt><dd>Capacidade de uma rede para continuar a funcionar mesmo que alguns nós falhem ou se comportem de forma maliciosa.</dd>
+      <dt>Prova ZK</dt><dd>Prova de conhecimento zero: provar que uma afirmação é verdadeira sem revelar os dados em que se baseia.</dd>
+    </dl>
+    <dl class="gl">
+      <dt>Pós-quântico</dt><dd>Criptografia concebida para resistir aos ataques de um computador quântico.</dd>
+      <dt>CBDC</dt><dd>Moeda digital de banco central, como o euro digital.</dd>
+      <dt>Stablecoin</dt><dd>Token privado cujo valor está indexado a uma moeda oficial.</dd>
+      <dt>RWA</dt><dd>Ativos do mundo real (imobiliário, títulos, matérias-primas) representados por tokens.</dd>
+      <dt>Pontes / Appia</dt><dd>Programas do Eurosistema para liquidar transações DLT em moeda de banco central (curto prazo) e conceber o ecossistema tokenizado europeu (longo prazo).</dd>
+      <dt>MSC</dt><dd>Merchant Service Charge: conjunto das comissões pagas por um comerciante para aceitar um pagamento com cartão.</dd>
+    </dl>
+  </div>
+  <h2 style="margin-top:6mm">Fontes</h2>
+  <ol class="refs">
+    <li>BCE, <i>Appia – paving the way for a future-ready, integrated financial ecosystem leveraging tokenisation and DLT</i>, 2026.</li>
+    <li>BCE, <i>Latest developments in the Appia programme</i>, P. Gardin, H. Neuhaus, 2026.</li>
+    <li>BCE, comunicado de 1 de julho de 2025: roteiro para a liquidação baseada em DLT (Pontes e Appia).</li>
+    <li>BCE, <i>The Eurosystem's exploratory work on new technologies for wholesale central bank money settlement</i>, 2025.</li>
+    <li>BCE, Estatísticas de pagamentos, segundo semestre de 2025 (22 de julho de 2026) e 2024.</li>
+    <li>BCE, relatório sobre sistemas e processadores de cartões, comunicado de 28 de fevereiro de 2025.</li>
+    <li>BCE, <i>DESP-T2 interactions in the context of the digital euro</i>, 24/04/2025.</li>
+    <li>BCE, <i>Money in transition: digitalisation and innovation in payments</i>, Frankfurt, 15/06/2026.</li>
+    <li>C. Boulenguer, S. Nakib, <i>Souveraineté européenne des paiements (2026-2035)</i>, IRIS, 06/2026.</li>
+    <li>U. Bindseil, B. Duve, <i>Tokenizing central bank money on public blockchains</i>, 08/2026.</li>
+    <li>Caisse des Dépôts, <i>EuroCommons Coalition Day</i>, Paris, 01/07/2026.</li>
+    <li>« L'euro numérique : moins une révolution monétaire qu'un test grandeur nature pour les architectures bancaires », 2026.</li>
+    <li>Coins.fr, « Polygon et Ledger veulent protéger les smart contracts de la régulation européenne », 19/04/2023.</li>
+    <li>GINCA Technologies, resposta à consulta do Eurosistema sobre o Appia, abril de 2026.</li>
+    <li>ELYUM, livro branco de trabalho «Tokenização dos ativos digitais na era da IA agêntica», 2026, e acompanhamento de imprensa associado.</li>
+  </ol>
+  <p class="note">Este documento tem fins exclusivamente informativos. Não constitui uma oferta pública de valores mobiliários nem aconselhamento de investimento. Os objetivos de desempenho e o calendário são metas de desenvolvimento e podem mudar. Os números de mercado provêm das fontes citadas. ELYUM SAS, capital social de 10 000 €, RCS Montpellier 993 318 716. Contacto: contact@elyum.eu.</p>
+</section>
+
+</body>
+</html>

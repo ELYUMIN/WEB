@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+{{alternates}}
+{{style}}
+<style>.page::after{content:"{{foot}}"}{{extracss}}</style>
+</head>
+<body>
+
+<div class="dl"><a class="l" href="./?lang={{lang}}">{{back}}</a>{{langsel}}<a href="{{pdf}}" download>{{download}}</a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+{{logo}}
+</svg>
+
+<section class="page cover">
+  <svg class="mesh" viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="#309bb8" stroke-width=".8">
+    <g opacity=".55"><path d="M40 300 120 140 230 210 330 90 380 250 260 340 120 360Z"/><path d="M120 140 260 340M230 210 120 360M230 210 380 250M330 90 260 340M40 300 230 210"/></g>
+    <g fill="#309bb8" stroke="none"><circle cx="40" cy="300" r="4"/><circle cx="120" cy="140" r="4"/><circle cx="230" cy="210" r="5"/><circle cx="330" cy="90" r="4"/><circle cx="380" cy="250" r="4"/><circle cx="260" cy="340" r="4"/><circle cx="120" cy="360" r="4"/></g>
+  </svg>
+  <div class="top">
+    <svg role="img" aria-label="ELYUM" viewBox="40 55 1110 300" style="height:12mm;width:auto;color:#fff"><use href="#logo"/></svg>
+    <span class="tag">{{cv.tag}}</span>
+  </div>
+  <div class="mid">
+    <div class="kicker">{{cv.kicker}}</div>
+    <h1>{{cv.h1}}</h1>
+    <p class="sub">{{cv.sub}}</p>
+  </div>
+  <div class="bands"><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i><i style="background:var(--orange)"></i><i style="background:var(--red)"></i><i style="background:var(--pink)"></i><i style="background:var(--violet)"></i><i style="background:var(--lavender)"></i><i style="background:var(--azur)"></i></div>
+  <div class="bot"><span>ELYUM SAS · elyum.eu</span><span>{{cv.copy}}</span></div>
+</section>
+
+<section class="page">
+  <div class="ch"><span>{{toc.t}}</span></div>
+  <ol class="toc">
+    <li><b>00</b>{{toc.0}}</li>
+    <li><b>01</b>{{c1.h2}}</li>
+    <li><b>02</b>{{c2.h2}}</li>
+    <li><b>03</b>{{c3.h2}}</li>
+    <li><b>04</b>{{c4.h2}}</li>
+    <li><b>05</b>{{c5.h2}}</li>
+    <li><b>06</b>{{c6.h2}}</li>
+    <li><b>07</b>{{c7.h2}}</li>
+    <li><b>08</b>{{c8.h2}}</li>
+    <li><b>—</b>{{toc.an}}</li>
+  </ol>
+  <div class="box" style="margin-top:12mm">
+    <h4>{{toc.about.h}}</h4>
+    <p style="margin:0">{{toc.about.p}}</p>
+  </div>
+</section>
+
+<section class="page">
+  <div class="ch"><b>00</b><span>{{toc.0}}</span></div>
+  <h2>{{s0.h2}}</h2>
+  <div class="cols">
+    <div>
+      <h4>{{s0.a.h}}</h4>
+      <ul><li>{{s0.a.1}}</li><li>{{s0.a.2}}</li><li>{{s0.a.3}}</li><li>{{s0.a.4}}</li><li>{{s0.a.5}}</li></ul>
+    </div>
+    <div>
+      <h4>{{s0.b.h}}</h4>
+      <ul><li>{{s0.b.1}}</li><li>{{s0.b.2}}</li><li>{{s0.b.3}}</li><li>{{s0.b.4}}</li><li>{{s0.b.5}}</li></ul>
+    </div>
+  </div>
+  <div class="box dark" style="margin-top:6mm">
+    <p style="margin:0;color:#fff;font:500 11.5pt/1.5 'Titre',sans-serif">{{s0.q}}</p>
+  </div>
+</section>
+
+<section class="page">
+  <div class="ch"><b>01</b><span>{{c1.k}}</span></div>
+  <h2>{{c1.h2}}</h2>
+  <p class="lead">{{c1.lead}}</p>
+  <h3>{{c1.h3a}}</h3>
+  <p>{{c1.p1}}</p>
+  <p>{{c1.p2}}</p>
+  <h3>{{c1.h3b}}</h3>
+  <div class="steps">
+    <div class="step" style="--c:var(--blue)"><b>1</b><span>{{c1.st1}}</span></div>
+    <div class="step" style="--c:var(--green)"><b>2</b><span>{{c1.st2}}</span></div>
+    <div class="step" style="--c:var(--yellow)"><b>3</b><span>{{c1.st3}}</span></div>
+    <div class="step" style="--c:var(--orange)"><b>4</b><span>{{c1.st4}}</span></div>
+  </div>
+  <h3>{{c1.h3c}}</h3>
+  <table>
+    <tr><th style="width:30%">{{c1.th1}}</th><th>{{c1.th2}}</th></tr>
+    <tr><td>{{c1.d1}}</td><td>{{c1.e1}}</td></tr>
+    <tr><td>{{c1.d2}}</td><td>{{c1.e2}}</td></tr>
+    <tr><td>{{c1.d3}}</td><td>{{c1.e3}}</td></tr>
+    <tr><td>{{c1.d4}}</td><td>{{c1.e4}}</td></tr>
+    <tr><td>{{c1.d5}}</td><td>{{c1.e5}}</td></tr>
+    <tr><td>{{c1.d6}}</td><td>{{c1.e6}}</td></tr>
+  </table>
+  <div class="box">
+    <h4>{{c1.bx.h}}</h4>
+    <p style="margin:0">{{c1.bx.p}}</p>
+  </div>
+</section>
+
+<section class="page" style="--c:var(--orange)">
+  <div class="ch"><b>02</b><span>{{c2.k}}</span></div>
+  <h2>{{c2.h2}}</h2>
+  <p class="lead">{{c2.lead}}</p>
+  <div class="kpis">
+    <div class="kpi" style="--c:var(--blue)"><strong>{{c2.k1}}</strong><span>{{c2.k1t}}</span><div class="src">{{c2.k1s}}</div></div>
+    <div class="kpi" style="--c:var(--orange)"><strong>{{c2.k2}}</strong><span>{{c2.k2t}}</span><div class="src">{{c2.k2s}}</div></div>
+    <div class="kpi" style="--c:var(--red)"><strong>{{c2.k3}}</strong><span>{{c2.k3t}}</span><div class="src">{{c2.k2s}}</div></div>
+    <div class="kpi" style="--c:var(--violet)"><strong>{{c2.k4}}</strong><span>{{c2.k4t}}</span><div class="src">{{c2.k4s}}</div></div>
+    <div class="kpi" style="--c:var(--lavender)"><strong>{{c2.k5}}</strong><span>{{c2.k5t}}</span><div class="src">{{c2.k2s}}</div></div>
+    <div class="kpi" style="--c:var(--azur)"><strong>0</strong><span>{{c2.k6t}}</span><div class="src">{{c2.k4s}}</div></div>
+  </div>
+  <h3>{{c2.h3a}}</h3>
+  <p>{{c2.p1}}</p>
+  <h3>{{c2.h3b}}</h3>
+  <p>{{c2.p2}}</p>
+  <div class="quote" style="--c:var(--orange)">{{c2.q}}<small>{{c2.qs}}</small></div>
+</section>
+
+<section class="page" style="--c:var(--green)">
+  <div class="ch"><b>03</b><span>{{c3.k}}</span></div>
+  <h2>{{c3.h2}}</h2>
+  <p class="lead">{{c3.lead}}</p>
+  <h3>{{c3.h3a}}</h3>
+  <div class="cols">
+    <div class="box" style="margin:0"><h4 style="color:#1f7a93">{{c3.pon.h}}</h4><p style="margin:0">{{c3.pon.p}}</p></div>
+    <div class="box" style="margin:0"><h4 style="color:#1f7a93">{{c3.app.h}}</h4><p style="margin:0">{{c3.app.p}}</p></div>
+  </div>
+  <p style="margin-top:5mm">{{c3.p1}}</p>
+  <h3>{{c3.h3b}}</h3>
+  <p>{{c3.p2}}</p>
+  <h3>{{c3.h3c}}</h3>
+  <p>{{c3.p3}}</p>
+  <div class="box">
+    <h4>{{c3.bx.h}}</h4>
+    <p style="margin:0">{{c3.bx.p}}</p>
+  </div>
+</section>
+
+<section class="page" style="--c:var(--red)">
+  <div class="ch"><b>04</b><span>{{c4.k}}</span></div>
+  <h2>{{c4.h2}}</h2>
+  <p class="lead">{{c4.lead}}</p>
+  <h3>{{c4.h3a}}</h3>
+  <div class="cols">
+    <div><h4>{{c4.m.h}}</h4><p>{{c4.m.p}}</p></div>
+    <div><h4>{{c4.a.h}}</h4><p>{{c4.a.p}}</p></div>
+  </div>
+  <h3>{{c4.h3b}}</h3>
+  <p>{{c4.p1}}</p>
+  <div class="box">
+    <h4>{{c4.bx.h}}</h4>
+    <p style="margin:0">{{c4.bx.p}}</p>
+  </div>
+  <h3>{{c4.h3c}}</h3>
+  <table>
+    <tr><th style="width:24%">{{c4.th1}}</th><th>{{c4.th2}}</th></tr>
+    <tr><td>MiCA</td><td>{{c4.r1}}</td></tr>
+    <tr><td>DORA</td><td>{{c4.r2}}</td></tr>
+    <tr><td>NIS2</td><td>{{c4.r3}}</td></tr>
+    <tr><td>Data Act</td><td>{{c4.r4}}</td></tr>
+    <tr><td>AI Act</td><td>{{c4.r5}}</td></tr>
+  </table>
+</section>
+
+<section class="page" style="--c:var(--blue)">
+  <div class="ch"><b>05</b><span>{{c5.k}}</span></div>
+  <h2>{{c5.h2}}</h2>
+  <p class="lead">{{c5.lead}}</p>
+  <div class="layers">
+    <div class="layer" style="--c:var(--blue)"><div><small>{{c5.l1.s}}</small><b>CATEN</b></div><div>{{c5.l1.p}}</div></div>
+    <div class="layer" style="--c:var(--lavender)"><div><small>{{c5.l2.s}}</small><b>EIDOS</b></div><div>{{c5.l2.p}}</div></div>
+    <div class="layer" style="--c:var(--green)"><div><small>{{c5.l3.s}}</small><b>{{c5.l3.b}}</b></div><div>{{c5.l3.p}}</div></div>
+  </div>
+  <h3>{{c5.h3a}}</h3>
+  <p>{{c5.p1}}</p>
+  <p>{{c5.p2}}</p>
+  <h3>{{c5.h3b}}</h3>
+  <div class="cols">
+    <div><ul><li>{{c5.g1}}</li><li>{{c5.g2}}</li><li>{{c5.g3}}</li></ul></div>
+    <div><ul><li>{{c5.g4}}</li><li>{{c5.g5}}</li><li>{{c5.g6}}</li></ul></div>
+  </div>
+</section>
+
+<section class="page" style="--c:var(--yellow)">
+  <div class="ch"><b>06</b><span>{{c6.k}}</span></div>
+  <h2>{{c6.h2}}</h2>
+  <p class="lead">{{c6.lead}}</p>
+  <h3>{{c6.h3a}}</h3>
+  <div class="cols3">
+    <div class="box" style="margin:0"><h4>{{c6.t1.h}}</h4><p style="margin:0">{{c6.t1.p}}</p></div>
+    <div class="box" style="margin:0"><h4>{{c6.t2.h}}</h4><p style="margin:0">{{c6.t2.p}}</p></div>
+    <div class="box" style="margin:0"><h4>{{c6.t3.h}}</h4><p style="margin:0">{{c6.t3.p}}</p></div>
+  </div>
+  <h3>{{c6.h3b}}</h3>
+  <table>
+    <tr><th>{{c6.th1}}</th><th>{{c6.th2}}</th><th>{{c6.th3}}</th></tr>
+    <tr><td>{{c6.o1}}</td><td><b>{{c6.v1}}</b> {{c6.per}}</td><td>{{c6.w1}}</td></tr>
+    <tr><td>{{c6.o2}}</td><td><b>{{c6.v2}}</b> {{c6.per}}</td><td>{{c6.w2}}</td></tr>
+    <tr><td>{{c6.o3}}</td><td>{{c6.quote}}</td><td>{{c6.w3}}</td></tr>
+  </table>
+  <p>{{c6.p1}}</p>
+  <h3>{{c6.h3c}}</h3>
+  <div class="steps">
+    <div class="step" style="--c:var(--blue)"><b>A</b><span>{{c6.m1}}</span></div>
+    <div class="step" style="--c:var(--green)"><b>B</b><span>{{c6.m2}}</span></div>
+    <div class="step" style="--c:var(--yellow)"><b>C</b><span>{{c6.m3}}</span></div>
+    <div class="step" style="--c:var(--orange)"><b>D</b><span>{{c6.m4}}</span></div>
+  </div>
+</section>
+
+<section class="page" style="--c:var(--lavender)">
+  <div class="ch"><b>07</b><span>{{c7.k}}</span></div>
+  <h2>{{c7.h2}}</h2>
+  <h3>{{c7.h3a}}</h3>
+  <div class="steps">
+    <div class="step" style="--c:var(--red)"><b>2025</b><span>{{c7.y1}}</span></div>
+    <div class="step" style="--c:var(--orange)"><b>2026</b><span>{{c7.y2}}</span></div>
+    <div class="step" style="--c:var(--blue)"><b>2027</b><span>{{c7.y3}}</span></div>
+    <div class="step" style="--c:var(--green)"><b>2028+</b><span>{{c7.y4}}</span></div>
+  </div>
+  <h3>{{c7.h3b}}</h3>
+  <p>{{c7.p1}}</p>
+  <p>{{c7.p2}}</p>
+  <ul><li>{{c7.r1}}</li><li>{{c7.r2}}</li><li>{{c7.r3}}</li></ul>
+  <h3>{{c7.h3c}}</h3>
+  <p>{{c7.p3}}</p>
+  <div class="box">
+    <h4>{{c7.bx.h}}</h4>
+    <p style="margin:0">{{c7.bx.p}}</p>
+  </div>
+</section>
+
+<section class="page" style="--c:var(--azur)">
+  <div class="ch"><b>08</b><span>{{c8.k}}</span></div>
+  <h2>{{c8.h2}}</h2>
+  <p class="lead">{{c8.lead}}</p>
+  <h3>{{c8.h1}}</h3><p>{{c8.p1}}</p>
+  <h3>{{c8.h2b}}</h3><p>{{c8.p2}}</p>
+  <h3>{{c8.h3}}</h3><p>{{c8.p3}}</p>
+  <h3>{{c8.h4}}</h3><p>{{c8.p4}}</p>
+  <h3>{{c8.h5}}</h3><p>{{c8.p5}}</p>
+  <h3>{{c8.h6}}</h3><p>{{c8.p6}}</p>
+  <div class="box dark">
+    <p style="margin:0;color:#fff">{{c8.cta}} <a href="mailto:contact@elyum.eu" style="color:var(--blue)">contact@elyum.eu</a>.</p>
+  </div>
+</section>
+
+<section class="page">
+  <div class="ch"><span>{{an.k}}</span></div>
+  <h2>{{an.gl}}</h2>
+  <div class="cols">
+    <dl class="gl">
+      <dt>DLT</dt><dd>{{g.dlt}}</dd>
+      <dt>Token</dt><dd>{{g.token}}</dd>
+      <dt>{{g.perm.t}}</dt><dd>{{g.perm}}</dd>
+      <dt>{{g.cons.t}}</dt><dd>{{g.cons}}</dd>
+      <dt>{{g.bft.t}}</dt><dd>{{g.bft}}</dd>
+      <dt>{{g.zk.t}}</dt><dd>{{g.zk}}</dd>
+    </dl>
+    <dl class="gl">
+      <dt>{{g.pq.t}}</dt><dd>{{g.pq}}</dd>
+      <dt>{{g.cbdc.t}}</dt><dd>{{g.cbdc}}</dd>
+      <dt>Stablecoin</dt><dd>{{g.stable}}</dd>
+      <dt>RWA</dt><dd>{{g.rwa}}</dd>
+      <dt>Pontes / Appia</dt><dd>{{g.pa}}</dd>
+      <dt>MSC</dt><dd>{{g.msc}}</dd>
+    </dl>
+  </div>
+  <h2 style="margin-top:6mm">{{an.src}}</h2>
+  <ol class="refs">
+    <li>{{ref.ecb}} <i>Appia – paving the way for a future-ready, integrated financial ecosystem leveraging tokenisation and DLT</i>, 2026.</li>
+    <li>{{ref.ecb}} <i>Latest developments in the Appia programme</i>, P. Gardin, H. Neuhaus, 2026.</li>
+    <li>{{ref.3}}</li>
+    <li>{{ref.ecb}} <i>The Eurosystem's exploratory work on new technologies for wholesale central bank money settlement</i>, 2025.</li>
+    <li>{{ref.5}}</li>
+    <li>{{ref.6}}</li>
+    <li>{{ref.ecb}} <i>DESP-T2 interactions in the context of the digital euro</i>, 24/04/2025.</li>
+    <li>{{ref.ecb}} <i>Money in transition: digitalisation and innovation in payments</i>, Frankfurt, 15/06/2026.</li>
+    <li>C. Boulenguer, S. Nakib, <i>Souveraineté européenne des paiements (2026-2035)</i>, IRIS, 06/2026.</li>
+    <li>U. Bindseil, B. Duve, <i>Tokenizing central bank money on public blockchains</i>, 08/2026.</li>
+    <li>Caisse des Dépôts, <i>EuroCommons Coalition Day</i>, Paris, 01/07/2026.</li>
+    <li>« L'euro numérique : moins une révolution monétaire qu'un test grandeur nature pour les architectures bancaires », 2026.</li>
+    <li>Coins.fr, « Polygon et Ledger veulent protéger les smart contracts de la régulation européenne », 19/04/2023.</li>
+    <li>{{ref.14}}</li>
+    <li>{{ref.15}}</li>
+  </ol>
+  <p class="note">{{an.note}}</p>
+</section>
+
+</body>
+</html>
