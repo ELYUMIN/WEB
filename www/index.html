@@ -379,6 +379,9 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 .mut{color:var(--muted)}
 .light .label b{color:var(--ink)}
 /* Siège social : carrousel */
+.hq-tag{display:inline-flex;align-items:center;gap:.5rem;margin:-1rem 0 1.2rem;padding:.4rem .8rem;border:1px solid var(--orange);border-radius:99px;font:600 .72rem/1 var(--t);letter-spacing:.12em;text-transform:uppercase;color:#b4561a}
+.hq-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);animation:hqp 2s ease-in-out infinite}
+@keyframes hqp{50%{opacity:.3}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hq-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
 .hq-nav{display:flex;align-items:center;gap:.6rem}
@@ -698,8 +701,9 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     <div class="hq-head">
       <div>
         <div class="label" data-i18n="hq.label"><b>08</b> Siège social</div>
+        <span class="hq-tag" data-i18n="hq.tag">Projet en cours</span>
         <h2 id="hq-t" class="h2 split" data-i18n="hq.h2">Notre futur siège social</h2>
-        <p class="intro fade" data-i18n="hq.intro">Un immeuble de caractère en plein centre-ville, pour accueillir nos équipes, nos partenaires et nos investisseurs.</p>
+        <p class="intro fade" data-i18n="hq.intro">Notre projet : installer ELYUM au cœur de Montpellier, place de la Comédie, dans un immeuble de caractère pensé pour accueillir nos équipes, nos partenaires et nos investisseurs.</p>
       </div>
       <div class="hq-nav fade">
         <span class="hq-count" aria-hidden="true"><b id="hqNow">01</b> / 13</span>
@@ -709,8 +713,8 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     </div>
   </div>
   <div class="hq-track fade" id="hqTrack" tabindex="0" role="region" aria-roledescription="carrousel" aria-labelledby="hq-t">
-    <figure class="hq-s"><img src="assets/siege/01-esplanade.jpg" width="1600" height="976" alt="Le bâtiment, vu depuis l&#39;esplanade" decoding="async" draggable="false"><figcaption><b>01</b> <span data-i18n="hq.c1">Le bâtiment, vu depuis l'esplanade</span></figcaption></figure>
-    <figure class="hq-s"><img src="assets/siege/02-exterieur.jpg" width="1600" height="1240" alt="Le bâtiment, côté place" decoding="async" draggable="false"><figcaption><b>02</b> <span data-i18n="hq.c2">Le bâtiment, côté place</span></figcaption></figure>
+    <figure class="hq-s"><img src="assets/siege/01-esplanade.jpg" width="1600" height="976" alt="Le bâtiment, vu depuis l&#39;Esplanade" decoding="async" draggable="false"><figcaption><b>01</b> <span data-i18n="hq.c1">Le bâtiment, vu depuis l'Esplanade</span></figcaption></figure>
+    <figure class="hq-s"><img src="assets/siege/02-exterieur.jpg" width="1600" height="1240" alt="Le bâtiment, côté place de la Comédie" decoding="async" draggable="false"><figcaption><b>02</b> <span data-i18n="hq.c2">Le bâtiment, côté place de la Comédie</span></figcaption></figure>
     <figure class="hq-s"><img src="assets/siege/03-entree.jpg" width="1033" height="1600" alt="La porte d&#39;entrée" loading="lazy" decoding="async" draggable="false"><figcaption><b>03</b> <span data-i18n="hq.c3">La porte d'entrée</span></figcaption></figure>
     <figure class="hq-s"><img src="assets/siege/04-grand-salon.jpg" width="1200" height="1600" alt="Le grand salon d&#39;accueil" loading="lazy" decoding="async" draggable="false"><figcaption><b>04</b> <span data-i18n="hq.c4">Le grand salon d'accueil</span></figcaption></figure>
     <figure class="hq-s"><img src="assets/siege/05-salon-prive.jpg" width="384" height="512" alt="Le salon privé" loading="lazy" decoding="async" draggable="false"><figcaption><b>05</b> <span data-i18n="hq.c5">Le salon privé</span></figcaption></figure>
@@ -720,8 +724,8 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     <figure class="hq-s"><img src="assets/siege/09-conseil-depuis-bureau.jpg" width="1600" height="1200" alt="La salle du Conseil, vue du bureau du Président" loading="lazy" decoding="async" draggable="false"><figcaption><b>09</b> <span data-i18n="hq.c9">La salle du Conseil, vue du bureau du Président</span></figcaption></figure>
     <figure class="hq-s"><img src="assets/siege/10-bureau-president.jpg" width="1600" height="1200" alt="Le bureau du Président" loading="lazy" decoding="async" draggable="false"><figcaption><b>10</b> <span data-i18n="hq.c10">Le bureau du Président</span></figcaption></figure>
     <figure class="hq-s"><img src="assets/siege/11-bureau-president-2.jpg" width="384" height="512" alt="Le bureau du Président, aménagé" loading="lazy" decoding="async" draggable="false"><figcaption><b>11</b> <span data-i18n="hq.c11">Le bureau du Président, aménagé</span></figcaption></figure>
-    <figure class="hq-s"><img src="assets/siege/12-vue-fenetre-1.jpg" width="1600" height="1153" alt="La vue depuis les fenêtres" loading="lazy" decoding="async" draggable="false"><figcaption><b>12</b> <span data-i18n="hq.c12">La vue depuis les fenêtres</span></figcaption></figure>
-    <figure class="hq-s"><img src="assets/siege/13-vue-fenetre-2.jpg" width="1600" height="885" alt="La vue sur la place" loading="lazy" decoding="async" draggable="false"><figcaption><b>13</b> <span data-i18n="hq.c13">La vue sur la place</span></figcaption></figure>
+    <figure class="hq-s"><img src="assets/siege/12-vue-fenetre-1.jpg" width="1600" height="1153" alt="La vue depuis les fenêtres, côté Esplanade" loading="lazy" decoding="async" draggable="false"><figcaption><b>12</b> <span data-i18n="hq.c12">La vue depuis les fenêtres, côté Esplanade</span></figcaption></figure>
+    <figure class="hq-s"><img src="assets/siege/13-vue-fenetre-2.jpg" width="1600" height="885" alt="La vue sur la place de la Comédie et l&#39;Opéra" loading="lazy" decoding="async" draggable="false"><figcaption><b>13</b> <span data-i18n="hq.c13">La vue sur la place de la Comédie et l'Opéra</span></figcaption></figure>
   </div>
   <div class="wrap"><div class="hq-bar" aria-hidden="true"><i id="hqBar"></i></div></div>
 </section>
