@@ -378,6 +378,29 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 @media (max-width:980px){.lang{margin-left:auto;margin-right:.4rem}}
 .mut{color:var(--muted)}
 .light .label b{color:var(--ink)}
+/* Siège social : carrousel */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hq-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.hq-nav{display:flex;align-items:center;gap:.6rem}
+.hq-count{font:500 .85rem/1 var(--t);letter-spacing:.08em;color:#5f6b73;margin-right:.8rem}
+.hq-count b{color:var(--ink);font-weight:600}
+.hq-btn{width:52px;height:52px;border-radius:50%;border:1px solid rgba(18,25,30,.2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .4s var(--ease),border-color .4s var(--ease),opacity .4s}
+.hq-btn svg{width:16px;height:16px}
+.hq-btn:hover,.hq-btn:focus-visible{background:var(--blue);border-color:var(--blue)}
+.hq-btn[disabled]{opacity:.3;pointer-events:none}
+.hq-track{--pad:max(1.5rem,calc((100% - var(--max)) / 2));display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:3rem var(--pad) 1.2rem;scrollbar-width:none;cursor:grab;outline:none}
+.hq-track::-webkit-scrollbar{display:none}
+.hq-track:focus-visible{box-shadow:inset 0 0 0 2px var(--blue)}
+.hq-track.drag{cursor:grabbing;scroll-snap-type:none}
+.hq-s{margin:0;flex:none;scroll-snap-align:start}
+.hq-s img{height:clamp(260px,56vh,560px);width:auto;max-width:86vw;object-fit:cover;border-radius:6px;background:#dfe5e8;user-select:none;filter:saturate(.92);transition:filter .8s var(--ease)}
+.hq-s:hover img{filter:saturate(1.05)}
+.hq-s figcaption{display:flex;gap:.7rem;align-items:baseline;margin-top:.9rem;font-size:.92rem;color:#4b5760}
+.hq-s figcaption b{font:600 .75rem/1 var(--t);color:var(--blue);letter-spacing:.06em}
+.hq-bar{height:2px;background:rgba(18,25,30,.1);margin-top:1.5rem;overflow:hidden}
+.hq-bar i{display:block;height:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0);transition:transform .4s var(--ease)}
+@media (max-width:700px){.hq-count{display:none}.hq-btn{width:44px;height:44px}}
+
 .cjk .split .w{overflow:visible}
 
 @media (prefers-reduced-motion:reduce){
@@ -669,10 +692,44 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
   </div>
 </section>
 
-<!-- 08 ACTUALITES -->
+<!-- 08 SIEGE -->
+<section class="light" id="siege" aria-labelledby="hq-t">
+  <div class="wrap">
+    <div class="hq-head">
+      <div>
+        <div class="label" data-i18n="hq.label"><b>08</b> Siège social</div>
+        <h2 id="hq-t" class="h2 split" data-i18n="hq.h2">Notre futur siège social</h2>
+        <p class="intro fade" data-i18n="hq.intro">Un immeuble de caractère en plein centre-ville, pour accueillir nos équipes, nos partenaires et nos investisseurs.</p>
+      </div>
+      <div class="hq-nav fade">
+        <span class="hq-count" aria-hidden="true"><b id="hqNow">01</b> / 13</span>
+        <button class="hq-btn" id="hqPrev" type="button"><svg style="transform:scaleX(-1)"><use href="#arrow"/></svg><span class="sr" data-i18n="hq.prev">Photo précédente</span></button>
+        <button class="hq-btn" id="hqNext" type="button"><svg><use href="#arrow"/></svg><span class="sr" data-i18n="hq.next">Photo suivante</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="hq-track fade" id="hqTrack" tabindex="0" role="region" aria-roledescription="carrousel" aria-labelledby="hq-t">
+    <figure class="hq-s"><img src="assets/siege/01-esplanade.jpg" width="1600" height="976" alt="Le bâtiment, vu depuis l&#39;esplanade" decoding="async" draggable="false"><figcaption><b>01</b> <span data-i18n="hq.c1">Le bâtiment, vu depuis l'esplanade</span></figcaption></figure>
+    <figure class="hq-s"><img src="assets/siege/02-exterieur.jpg" width="1600" height="1240" alt="Le bâtiment, côté place" decoding="async" draggable="false"><figcaption><b>02</b> <span data-i18n="hq.c2">Le bâtiment, côté place</span></figcaption></figure>
+    <figure class="hq-s"><img src="assets/siege/03-entree.jpg" width="1033" height="1600" alt="La porte d&#39;entrée" loading="lazy" decoding="async" draggable="false"><figcaption><b>03</b> <span data-i18n="hq.c3">La porte d'entrée</span></figcaption></figure>
+    <figure class="hq-s"><img src="assets/siege/04-grand-salon.jpg" width="1200" height="1600" alt="Le grand salon d&#39;accueil" loading="lazy" decoding="async" draggable="false"><figcaption><b>04</b> <span data-i18n="hq.c4">Le grand salon d'accueil</span></figcaption></figure>
+    <figure class="hq-s"><img src="assets/siege/05-salon-prive.jpg" width="384" height="512" alt="Le salon privé" loading="lazy" decoding="async" draggable="false"><figcaption><b>05</b> <span data-i18n="hq.c5">Le salon privé</span></figcaption></figure>
+    <figure class="hq-s"><img src="assets/siege/06-espace-convivial.jpg" width="1600" height="1200" alt="L&#39;espace convivial" loading="lazy" decoding="async" draggable="false"><figcaption><b>06</b> <span data-i18n="hq.c6">L'espace convivial</span></figcaption></figure>
+    <figure class="hq-s"><img src="assets/siege/07-salle-conseil.jpg" width="1600" height="1200" alt="La salle du Conseil" loading="lazy" decoding="async" draggable="false"><figcaption><b>07</b> <span data-i18n="hq.c7">La salle du Conseil</span></figcaption></figure>
+    <figure class="hq-s"><img src="assets/siege/08-salle-conseil-presidence.jpg" width="896" height="1195" alt="La salle du Conseil, côté Présidence" loading="lazy" decoding="async" draggable="false"><figcaption><b>08</b> <span data-i18n="hq.c8">La salle du Conseil, côté Présidence</span></figcaption></figure>
+    <figure class="hq-s"><img src="assets/siege/09-conseil-depuis-bureau.jpg" width="1600" height="1200" alt="La salle du Conseil, vue du bureau du Président" loading="lazy" decoding="async" draggable="false"><figcaption><b>09</b> <span data-i18n="hq.c9">La salle du Conseil, vue du bureau du Président</span></figcaption></figure>
+    <figure class="hq-s"><img src="assets/siege/10-bureau-president.jpg" width="1600" height="1200" alt="Le bureau du Président" loading="lazy" decoding="async" draggable="false"><figcaption><b>10</b> <span data-i18n="hq.c10">Le bureau du Président</span></figcaption></figure>
+    <figure class="hq-s"><img src="assets/siege/11-bureau-president-2.jpg" width="384" height="512" alt="Le bureau du Président, aménagé" loading="lazy" decoding="async" draggable="false"><figcaption><b>11</b> <span data-i18n="hq.c11">Le bureau du Président, aménagé</span></figcaption></figure>
+    <figure class="hq-s"><img src="assets/siege/12-vue-fenetre-1.jpg" width="1600" height="1153" alt="La vue depuis les fenêtres" loading="lazy" decoding="async" draggable="false"><figcaption><b>12</b> <span data-i18n="hq.c12">La vue depuis les fenêtres</span></figcaption></figure>
+    <figure class="hq-s"><img src="assets/siege/13-vue-fenetre-2.jpg" width="1600" height="885" alt="La vue sur la place" loading="lazy" decoding="async" draggable="false"><figcaption><b>13</b> <span data-i18n="hq.c13">La vue sur la place</span></figcaption></figure>
+  </div>
+  <div class="wrap"><div class="hq-bar" aria-hidden="true"><i id="hqBar"></i></div></div>
+</section>
+
+<!-- 09 ACTUALITES -->
 <section id="actualites" aria-labelledby="news-t" style="background:var(--ink-2)">
   <div class="wrap">
-    <div class="label" data-i18n="s8.label"><b>08</b> Actualités</div>
+    <div class="label" data-i18n="s8.label"><b>09</b> Actualités</div>
     <h2 id="news-t" class="h2 split" data-i18n="s8.h2">DLT, tokenisation, actifs réels.</h2>
     <div class="rows">
       <div class="row fade" style="--c:var(--blue)"><span class="meta">31.10.2025<br>ELYUM</span><div data-i18n="n1"><h3>ELYUM est immatriculée</h3><p>La SAS rejoint le registre du commerce et lance le développement d'E.T.D.L.</p></div><span></span></div>
@@ -686,7 +743,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 <!-- 09 CARRIERES -->
 <section id="carrieres" aria-labelledby="job-t">
   <div class="wrap">
-    <div class="label" data-i18n="s9.label"><b>09</b> Carrières</div>
+    <div class="label" data-i18n="s9.label"><b>10</b> Carrières</div>
     <h2 id="job-t" class="h2 split" data-i18n="s9.h2">Rejoignez une équipe qui construit à long terme.</h2>
     <div class="rows">
       <a class="row fade" style="--c:var(--lavender)" href="mailto:contact@elyum.eu?subject=Candidature%20%3A%20Ing%C3%A9nieur%20architecture%20MCP%20et%20IA"><span class="meta" data-i18n="jm.tech">Technique</span><div data-i18n="j1"><h3>Ingénieur·e architecture MCP &amp; IA</h3><p>Concevoir les architectures d'agents IA et les intégrations MCP.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
@@ -701,7 +758,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 <section id="faq" aria-labelledby="faq-t" style="background:var(--ink-2)">
   <div class="wrap faq-grid">
     <div>
-      <div class="label" data-i18n="s10.label"><b>10</b> FAQ</div>
+      <div class="label" data-i18n="s10.label"><b>11</b> FAQ</div>
       <h2 id="faq-t" class="h2 split" style="font-size:clamp(2rem,3.6vw,3.1rem)" data-i18n="s10.h2">Questions fréquentes</h2>
     </div>
     <div class="faq fade">
@@ -718,7 +775,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 <section class="contact" id="contact" aria-labelledby="ct-t">
   <div class="wrap contact-grid">
     <div>
-      <div class="label" data-i18n="s11.label"><b>11</b> Investisseurs &amp; contact</div>
+      <div class="label" data-i18n="s11.label"><b>12</b> Investisseurs &amp; contact</div>
       <h2 id="ct-t" class="h2 split" data-i18n="s11.h2">Parlons de votre projet.</h2>
       <form id="form" class="fade" style="margin-top:3rem" novalidate>
         <div class="pair">
@@ -760,7 +817,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
         <a class="btn line" href="https://www.linkedin.com/search/results/companies/?keywords=elyum%20innovation" target="_blank" rel="noopener">LinkedIn <svg><use href="#arrow"/></svg></a>
       </div>
       <div><h4>Solution</h4><ul><li><a href="#etdl">E.T.D.L</a></li><li><a href="#comprendre" data-i18n="fl.und">Comprendre</a></li><li><a href="#offres" data-i18n="nav.offers">Offres</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h4 data-i18n="nav.company">Société</h4><ul><li><a href="#apropos" data-i18n="fl.about">À propos</a></li><li><a href="#equipe" data-i18n="fl.team">Équipe</a></li><li><a href="#actualites" data-i18n="nav.news">Actualités</a></li><li><a href="#carrieres" data-i18n="nav.careers">Carrières</a></li></ul></div>
+      <div><h4 data-i18n="nav.company">Société</h4><ul><li><a href="#apropos" data-i18n="fl.about">À propos</a></li><li><a href="#equipe" data-i18n="fl.team">Équipe</a></li><li><a href="#siege" data-i18n="fl.hq">Siège social</a></li><li><a href="#actualites" data-i18n="nav.news">Actualités</a></li><li><a href="#carrieres" data-i18n="nav.careers">Carrières</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="#contact" data-i18n="fl.inv">Investisseurs</a></li><li><a href="mailto:contact@elyum.eu">contact@elyum.eu</a></li><li><a href="tel:+33676958198">+33 (0)6 76 95 81 98</a></li><li><a href="#mentions" data-i18n="fl.legal">Mentions légales</a></li></ul></div>
     </div>
     <details class="legal" id="mentions">
@@ -833,6 +890,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     $('#langCode').textContent = lang.toUpperCase();
     $$('#langList button').forEach(b => b.setAttribute('aria-current', b.dataset.l === lang));
     renderCities();
+    $$('.hq-s').forEach(f => { f.querySelector('img').alt = f.querySelector('figcaption span').textContent; });
     try { localStorage.setItem('elyum-lang', lang); } catch (e) {}
     if (!first) { const u = new URL(location); u.searchParams.set('lang', lang); history.replaceState(null, '', u); }
   }
@@ -1022,6 +1080,50 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     location.href = 'mailto:contact@elyum.eu?subject=' + encodeURIComponent('Site elyum.eu : ' + f.profil.value) + '&body=' + encodeURIComponent(body);
     out.style.color = 'var(--green)'; out.textContent = t('js.ok');
   });
+  /* ================= Siège : carrousel ================= */
+  (() => {
+    const tr = $('#hqTrack'); if (!tr) return;
+    const slides = $$('.hq-s', tr), prev = $('#hqPrev'), next = $('#hqNext'), now = $('#hqNow'), bar = $('#hqBar');
+    const x0 = i => slides[i].offsetLeft - slides[0].offsetLeft;
+    const max = () => tr.scrollWidth - tr.clientWidth;
+    const cur = () => {
+      if (tr.scrollLeft >= max() - 4) return slides.length - 1;
+      let k = 0, b = Infinity;
+      slides.forEach((_, i) => { const d = Math.abs(x0(i) - tr.scrollLeft); if (d < b) { b = d; k = i; } });
+      return k;
+    };
+    const go = i => tr.scrollTo({ left: x0(Math.max(0, Math.min(slides.length - 1, i))), behavior: reduce ? 'auto' : 'smooth' });
+    const upd = () => {
+      const k = cur();
+      now.textContent = String(k + 1).padStart(2, '0');
+      bar.style.transform = 'scaleX(' + (k + 1) / slides.length + ')';
+      prev.disabled = tr.scrollLeft < 4; next.disabled = tr.scrollLeft > max() - 4;
+    };
+    prev.addEventListener('click', () => go(cur() - 1));
+    next.addEventListener('click', () => go(cur() + 1));
+    tr.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); }
+    });
+    let raf = 0;
+    tr.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(upd); }, { passive: true });
+    addEventListener('resize', upd);
+    // Glisser à la souris (au doigt, le défilement natif suffit)
+    let down = false, sx = 0, sl = 0;
+    tr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = true; sx = e.clientX; sl = tr.scrollLeft; });
+    addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) tr.classList.add('drag'); if (tr.classList.contains('drag')) tr.scrollLeft = sl - dx; });
+    addEventListener('pointerup', () => {
+      if (!down) return; down = false;
+      if (!tr.classList.contains('drag')) return;
+      tr.classList.remove('drag');
+      // on se cale sur la photo suivante (ou précédente) dans le sens du glissement
+      const d = tr.scrollLeft - sl, x = tr.scrollLeft;
+      if (Math.abs(d) < 40) return go(cur());
+      const xs = slides.map((_, i) => x0(i));
+      go(d > 0 ? Math.max(0, xs.findIndex(v => v >= x)) : Math.max(0, xs.findLastIndex(v => v <= x)));
+    });
+    upd();
+  })();
 })();
 </script>
 </body>
