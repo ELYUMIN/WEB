@@ -866,7 +866,8 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     const walk = node => [...node.childNodes].forEach(n => {
       if (n.nodeType === 3) {
         const frag = document.createDocumentFragment();
-        const parts = cjk ? [...n.textContent] : n.textContent.split(/(\s+)/);
+        /* en chinois et japonais, la ponctuation reste collée au caractère voisin (jamais seule en début de ligne) */
+        const parts = cjk ? n.textContent.match(/\s+|[「『（(【〈《“‘]*[^\s][。、，．,.！？!?：:；;」』）)】〉》”’ーぁぃぅぇぉっゃゅょァィゥェォッャュョ々〜…・]*/gu) || [] : n.textContent.split(/(\s+)/);
         parts.forEach(part => {
           if (!part) return;
           if (/^\s+$/.test(part)) { frag.append(' '); return; }
