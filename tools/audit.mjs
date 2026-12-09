@@ -124,7 +124,7 @@ export async function auditPage(url, { width = 1400, height = 900, capture = nul
       await sleep(1200);
       const { data } = await b.send('Page.captureScreenshot', { format: 'png' });
       if (capture === true) out.captureBase64 = data;
-      else { fs.writeFileSync(capture, Buffer.from(data, 'base64')); out.capture = capture; }
+      else { fs.mkdirSync(path.dirname(path.resolve(capture)), { recursive: true }); fs.writeFileSync(capture, Buffer.from(data, 'base64')); out.capture = capture; }
     }
   } finally { b.kill(); }
   out.ok = !out.console.some(c => /^error/.test(c)) && !out.exceptions.length && !out.requetesEnEchec.length && !out.imagesCassees?.length
