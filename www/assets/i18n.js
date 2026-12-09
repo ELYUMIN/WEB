@@ -122,7 +122,12 @@ en: {
 "legal.sum": "Legal notice and privacy (in French)", "f.copy": "Designed and operated in Europe",
 "js.err1": "Please enter your name, a valid email address and your message.",
 "js.err2": "Please tick the consent box so that we can reply to you.",
-"js.ok": "Your email app is opening with your request filled in. All that's left is to send it.",
+"js.okh": "Thank you, your message has been sent.",
+"js.ok": "It has been passed on to the ELYUM team. We will reply shortly to the email address you gave.",
+"js.again": "Write another message",
+"js.sending": "Sending…",
+"js.rate": "You have sent several messages in a short time. Please try again in an hour.",
+"js.fail": "Your message could not be sent. Please try again in a moment or write to us directly at <a href='mailto:contact@elyum.eu'>contact@elyum.eu</a>.",
 "cities": ["Amsterdam","Berlin","Brussels","Frankfurt","Luxembourg","Paris","Strasbourg","Vienna","Geneva","Milan"]
 },
 
@@ -246,7 +251,12 @@ de: {
 "legal.sum": "Impressum und Datenschutz (auf Französisch)", "f.copy": "Entwickelt und betrieben in Europa",
 "js.err1": "Bitte geben Sie Ihren Namen, eine gültige E-Mail-Adresse und Ihre Nachricht an.",
 "js.err2": "Bitte setzen Sie das Häkchen bei der Einwilligung, damit wir Ihnen antworten können.",
-"js.ok": "Ihr E-Mail-Programm öffnet sich mit der vorausgefüllten Anfrage. Sie müssen sie nur noch senden.",
+"js.okh": "Vielen Dank, Ihre Nachricht wurde gesendet.",
+"js.ok": "Sie wurde an das ELYUM-Team weitergeleitet. Wir antworten Ihnen in Kürze an die angegebene E-Mail-Adresse.",
+"js.again": "Weitere Nachricht schreiben",
+"js.sending": "Wird gesendet…",
+"js.rate": "Sie haben in kurzer Zeit mehrere Nachrichten gesendet. Bitte versuchen Sie es in einer Stunde erneut.",
+"js.fail": "Die Nachricht konnte nicht gesendet werden. Versuchen Sie es gleich noch einmal oder schreiben Sie uns direkt an <a href='mailto:contact@elyum.eu'>contact@elyum.eu</a>.",
 "cities": ["Amsterdam","Berlin","Brüssel","Frankfurt","Luxemburg","Paris","Straßburg","Wien","Genf","Mailand"]
 },
 
@@ -370,7 +380,12 @@ it: {
 "legal.sum": "Note legali e privacy (in francese)", "f.copy": "Progettato e gestito in Europa",
 "js.err1": "Indicate il vostro nome, un indirizzo e-mail valido e il vostro messaggio.",
 "js.err2": "Spuntate la casella di consenso perché possiamo rispondervi.",
-"js.ok": "Il vostro programma di posta si apre con la richiesta già compilata. Non resta che inviarla.",
+"js.okh": "Grazie, il vostro messaggio è stato inviato.",
+"js.ok": "È stato trasmesso al team ELYUM. Vi risponderemo a breve all'indirizzo e-mail indicato.",
+"js.again": "Scrivi un altro messaggio",
+"js.sending": "Invio in corso…",
+"js.rate": "Avete inviato diversi messaggi in poco tempo. Riprovate tra un'ora.",
+"js.fail": "Non è stato possibile inviare il messaggio. Riprovate tra un istante o scriveteci direttamente a <a href='mailto:contact@elyum.eu'>contact@elyum.eu</a>.",
 "cities": ["Amsterdam","Berlino","Bruxelles","Francoforte","Lussemburgo","Parigi","Strasburgo","Vienna","Ginevra","Milano"]
 },
 
@@ -494,7 +509,12 @@ es: {
 "legal.sum": "Aviso legal y privacidad (en francés)", "f.copy": "Diseñado y operado en Europa",
 "js.err1": "Indique su nombre, un correo electrónico válido y su mensaje.",
 "js.err2": "Marque la casilla de consentimiento para que podamos responderle.",
-"js.ok": "Su programa de correo se abre con la solicitud ya rellenada. Solo queda enviarla.",
+"js.okh": "Gracias, su mensaje se ha enviado.",
+"js.ok": "Se ha transmitido al equipo de ELYUM. Le responderemos en breve a la dirección de correo indicada.",
+"js.again": "Escribir otro mensaje",
+"js.sending": "Enviando…",
+"js.rate": "Ha enviado varios mensajes en poco tiempo. Vuelva a intentarlo dentro de una hora.",
+"js.fail": "No se ha podido enviar el mensaje. Inténtelo de nuevo en un momento o escríbanos directamente a <a href='mailto:contact@elyum.eu'>contact@elyum.eu</a>.",
 "cities": ["Ámsterdam","Berlín","Bruselas","Fráncfort","Luxemburgo","París","Estrasburgo","Viena","Ginebra","Milán"]
 },
 
@@ -618,7 +638,12 @@ nl: {
 "legal.sum": "Juridische informatie en privacy (in het Frans)", "f.copy": "Ontworpen en beheerd in Europa",
 "js.err1": "Vul uw naam, een geldig e-mailadres en uw bericht in.",
 "js.err2": "Vink het toestemmingsvakje aan zodat we u kunnen antwoorden.",
-"js.ok": "Uw e-mailprogramma opent met de ingevulde aanvraag. U hoeft die alleen nog te versturen.",
+"js.okh": "Bedankt, uw bericht is verzonden.",
+"js.ok": "Het is doorgestuurd naar het ELYUM-team. We antwoorden u snel op het opgegeven e-mailadres.",
+"js.again": "Nog een bericht schrijven",
+"js.sending": "Bezig met verzenden…",
+"js.rate": "U hebt in korte tijd meerdere berichten verzonden. Probeer het over een uur opnieuw.",
+"js.fail": "Het bericht kon niet worden verzonden. Probeer het zo meteen opnieuw of schrijf ons rechtstreeks via <a href='mailto:contact@elyum.eu'>contact@elyum.eu</a>.",
 "cities": ["Amsterdam","Berlijn","Brussel","Frankfurt","Luxemburg","Parijs","Straatsburg","Wenen","Genève","Milaan"]
 },
 
@@ -742,7 +767,12 @@ pt: {
 "legal.sum": "Informações legais e privacidade (em francês)", "f.copy": "Concebido e operado na Europa",
 "js.err1": "Indique o seu nome, um e-mail válido e a sua mensagem.",
 "js.err2": "Assinale a caixa de consentimento para que possamos responder-lhe.",
-"js.ok": "O seu programa de e-mail abre-se com o pedido preenchido. Só falta enviá-lo.",
+"js.okh": "Obrigado, a sua mensagem foi enviada.",
+"js.ok": "Foi transmitida à equipa ELYUM. Responderemos em breve para o endereço de e-mail indicado.",
+"js.again": "Escrever outra mensagem",
+"js.sending": "A enviar…",
+"js.rate": "Enviou várias mensagens em pouco tempo. Tente novamente dentro de uma hora.",
+"js.fail": "Não foi possível enviar a mensagem. Tente novamente dentro de momentos ou escreva-nos diretamente para <a href='mailto:contact@elyum.eu'>contact@elyum.eu</a>.",
 "cities": ["Amesterdão","Berlim","Bruxelas","Frankfurt","Luxemburgo","Paris","Estrasburgo","Viena","Genebra","Milão"]
 },
 
@@ -866,7 +896,12 @@ ru: {
 "legal.sum": "Правовая информация и конфиденциальность (на французском)", "f.copy": "Создано и работает в Европе",
 "js.err1": "Укажите имя, действительный адрес e-mail и сообщение.",
 "js.err2": "Отметьте согласие, чтобы мы могли вам ответить.",
-"js.ok": "Открывается ваша почтовая программа с заполненным запросом. Осталось только отправить его.",
+"js.okh": "Спасибо, ваше сообщение отправлено.",
+"js.ok": "Оно передано команде ELYUM. Мы скоро ответим на указанный адрес e-mail.",
+"js.again": "Написать ещё одно сообщение",
+"js.sending": "Отправка…",
+"js.rate": "Вы отправили несколько сообщений за короткое время. Повторите попытку через час.",
+"js.fail": "Не удалось отправить сообщение. Повторите попытку чуть позже или напишите нам напрямую: <a href='mailto:contact@elyum.eu'>contact@elyum.eu</a>.",
 "cities": ["Амстердам","Берлин","Брюссель","Франкфурт","Люксембург","Париж","Страсбург","Вена","Женева","Милан"]
 },
 
@@ -990,7 +1025,12 @@ zh: {
 "legal.sum": "法律声明与隐私（法语）", "f.copy": "在欧洲设计和运营",
 "js.err1": "请填写姓名、有效的电子邮箱和留言。",
 "js.err2": "请勾选同意框，以便我们回复您。",
-"js.ok": "您的邮件程序将打开并自动填好请求，只需点击发送即可。",
+"js.okh": "谢谢，您的留言已发送。",
+"js.ok": "留言已转交 ELYUM 团队。我们将尽快回复至您填写的电子邮箱。",
+"js.again": "再写一条留言",
+"js.sending": "正在发送…",
+"js.rate": "您在短时间内发送了多条留言，请一小时后再试。",
+"js.fail": "留言未能发送。请稍后重试，或直接发送邮件至 <a href='mailto:contact@elyum.eu'>contact@elyum.eu</a>。",
 "cities": ["阿姆斯特丹","柏林","布鲁塞尔","法兰克福","卢森堡","巴黎","斯特拉斯堡","维也纳","日内瓦","米兰"]
 },
 
@@ -1114,7 +1154,12 @@ ja: {
 "legal.sum": "法的情報とプライバシー（フランス語）", "f.copy": "欧州で設計・運用",
 "js.err1": "お名前、有効なメールアドレス、メッセージを入力してください。",
 "js.err2": "ご返信のため、同意欄にチェックを入れてください。",
-"js.ok": "メールソフトが起動し、内容が入力された状態で開きます。あとは送信するだけです。",
+"js.okh": "ありがとうございます。メッセージを送信しました。",
+"js.ok": "ELYUM チームに届きました。ご入力のメールアドレス宛てに、追ってご返信いたします。",
+"js.again": "別のメッセージを書く",
+"js.sending": "送信中…",
+"js.rate": "短時間に複数のメッセージが送信されました。1時間後に再度お試しください。",
+"js.fail": "メッセージを送信できませんでした。しばらくしてから再度お試しいただくか、<a href='mailto:contact@elyum.eu'>contact@elyum.eu</a> まで直接ご連絡ください。",
 "cities": ["アムステルダム","ベルリン","ブリュッセル","フランクフルト","ルクセンブルク","パリ","ストラスブール","ウィーン","ジュネーブ","ミラノ"]
 },
 };

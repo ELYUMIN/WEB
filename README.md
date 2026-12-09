@@ -4,7 +4,7 @@ Dépôt de référence du site vitrine d'**ELYUM** (projet E.T.D.L, *European Tr
 
 - **Site de test :** https://test.elyum.eu
 - **Langues :** français (langue par défaut), anglais, allemand, italien, espagnol, néerlandais, portugais, russe, chinois et japonais.
-- **Technique :** pages statiques en HTML, CSS et JavaScript, sans framework ni étape de compilation. Le dossier `www/` est publié tel quel.
+- **Technique :** pages statiques en HTML, CSS et JavaScript, sans framework ni étape de compilation, plus un petit script PHP pour le formulaire de contact. Le dossier `www/` est publié tel quel.
 
 ---
 
@@ -16,6 +16,7 @@ WEB/
 │   ├── index.html                ← le site (une seule page) : HTML, CSS et JS
 │   ├── livre-blanc.html          ← livre blanc, version web en français
 │   ├── livre-blanc-xx.html       ← même document dans les autres langues (en, de, it…)
+│   ├── contact.php               ← envoi du formulaire de contact vers contact@elyum.eu
 │   └── assets/
 │       ├── i18n.js               ← traductions du site (toutes les langues sauf le français)
 │       ├── fonts/                ← polices Sora (titres) et Cantarell (texte), hébergées ici
@@ -57,7 +58,23 @@ Le site tient en une seule page, découpée en sections. Chaque section a une an
 | `#faq` | Questions fréquentes |
 | `#contact` | Formulaire de contact, coordonnées, mentions légales |
 
-Le formulaire de contact n'envoie rien à un serveur : il ouvre la messagerie du visiteur avec un e-mail prérempli adressé à contact@elyum.eu.
+### Formulaire de contact
+
+Le formulaire envoie directement le message à **contact@elyum.eu** : le visiteur n'a pas besoin d'ouvrir sa messagerie. L'envoi passe par `www/contact.php` (PHP, déjà actif sur le serveur).
+
+- **E-mail reçu :** expéditeur « Site ELYUM » (`formulaire@test.elyum.eu`), objet `Site test.elyum.eu : <profil>, <nom>`. Le bouton *Répondre* répond directement au visiteur.
+- **Anti-spam :** champ piège invisible, délai minimum de 3 secondes, 5 messages par heure et par adresse IP. Un robot reçoit une fausse confirmation, et rien n'est envoyé.
+- **Sécurité :** les champs sont contrôlés et tronqués, et les retours à la ligne sont interdits dans les en-têtes (pas d'injection). Seules les pages du site peuvent appeler le script.
+- **Mode d'envoi par défaut :** livraison directe aux serveurs de réception d'OVH (MX de elyum.eu), sans mot de passe.
+- **Mode d'envoi recommandé :** pour une meilleure délivrabilité, créer une boîte OVH dédiée (par exemple `formulaire@elyum.eu`), puis le fichier `/var/www/test.elyum.eu/contact-smtp.ini`. Ce fichier est hors du dépôt et hors du site publié, et ne doit jamais être commité :
+
+  ```ini
+  user = "formulaire@elyum.eu"
+  pass = "mot de passe de la boîte"
+  ; server = "ssl://ssl0.ovh.net:465"   (valeur par défaut)
+  ```
+
+  Le script l'utilise automatiquement dès qu'il existe. Protéger le fichier : `chmod 640`, groupe `www-data`.
 
 ### Modifier un texte
 

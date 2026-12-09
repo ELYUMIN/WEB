@@ -333,6 +333,19 @@ a.row:hover .go svg{transform:rotate(-45deg)}
 .consent{display:flex;gap:.8rem;align-items:flex-start;font-size:.86rem;color:var(--muted);margin:.5rem 0 2rem;cursor:pointer}
 .consent input{accent-color:var(--blue);width:18px;height:18px;margin-top:.15rem;flex:none}
 .form-msg{min-height:1.5em;margin-top:1.2rem;font-size:.92rem}
+.form-msg a{color:inherit;text-decoration:underline}
+.field.bad input,.field.bad textarea{border-color:var(--pink)}
+.field.bad label{color:var(--pink)!important}
+.field .count{position:absolute;right:0;bottom:-1.3rem;font-size:.72rem;color:var(--grey)}
+.consent.bad span{color:var(--pink)}
+#form .btn[disabled]{opacity:.6;cursor:progress}
+#form .btn .spin{display:none;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+#form.busy .btn .spin{display:inline-block}#form.busy .btn svg{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.form-done{display:none;padding:2rem 0 1rem}
+.form-done h3{font-size:1.6rem;margin-bottom:.6rem;color:var(--white);outline:none}
+.form-done p{color:var(--muted);margin:0 0 1.6rem}
+#form.done>*:not(.form-done){display:none}#form.done .form-done{display:block}
 .hp{position:absolute;left:-9999px}
 .coords{list-style:none;padding:0;margin:0}
 .coords li{padding:1.4rem 0;border-top:1px solid var(--line)}
@@ -781,20 +794,21 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
       <h2 id="ct-t" class="h2 split" data-i18n="s11.h2">Parlons de votre projet.</h2>
       <form id="form" class="fade" style="margin-top:3rem" novalidate>
         <div class="pair">
-          <div class="field"><input id="nom" name="nom" placeholder=" " autocomplete="name" required><label for="nom" data-i18n="l.nom">Nom *</label></div>
-          <div class="field"><input id="email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="email" data-i18n="l.email">E-mail *</label></div>
+          <div class="field"><input id="nom" name="nom" placeholder=" " autocomplete="name" maxlength="120" required><label for="nom" data-i18n="l.nom">Nom *</label></div>
+          <div class="field"><input id="email" name="email" type="email" placeholder=" " autocomplete="email" maxlength="200" required><label for="email" data-i18n="l.email">E-mail *</label></div>
         </div>
         <div class="pair">
-          <div class="field"><input id="tel" name="telephone" type="tel" placeholder=" " autocomplete="tel"><label for="tel" data-i18n="l.tel">Téléphone</label></div>
+          <div class="field"><input id="tel" name="telephone" type="tel" placeholder=" " autocomplete="tel" maxlength="40"><label for="tel" data-i18n="l.tel">Téléphone</label></div>
           <div class="field sel"><select id="profil" name="profil">
             <option value="Investisseur" data-i18n="op1">Investisseur</option><option value="Institution financière" data-i18n="op2">Institution financière</option><option value="PSP / FinTech">PSP / FinTech</option><option value="Partenaire" data-i18n="op4">Partenaire</option><option value="Candidature" data-i18n="op5">Candidature</option><option value="Autre" data-i18n="op6">Autre</option>
           </select><label for="profil" data-i18n="l.profil">Vous êtes</label></div>
         </div>
-        <div class="field"><textarea id="msg" name="message" placeholder=" " required></textarea><label for="msg" data-i18n="l.msg">Votre message *</label></div>
+        <div class="field"><textarea id="msg" name="message" placeholder=" " maxlength="5000" required></textarea><label for="msg" data-i18n="l.msg">Votre message *</label><span class="count" id="msgCount" aria-hidden="true"></span></div>
         <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="consent"><input type="checkbox" id="rgpd"> <span data-i18n="consent">J'accepte qu'ELYUM utilise ces informations pour répondre à ma demande (voir les mentions légales).</span></label>
-        <button class="btn" type="submit"><span data-i18n="send">Envoyer</span> <svg><use href="#arrow"/></svg></button>
+        <label class="consent"><input type="checkbox" id="rgpd" name="rgpd" value="1"> <span data-i18n="consent">J'accepte qu'ELYUM utilise ces informations pour répondre à ma demande (voir les mentions légales).</span></label>
+        <button class="btn" type="submit"><span data-i18n="send">Envoyer</span> <svg><use href="#arrow"/></svg><i class="spin" aria-hidden="true"></i></button>
         <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+        <div class="form-done" role="status"><h3 tabindex="-1" data-i18n="js.okh">Merci, votre message est bien parti.</h3><p data-i18n="js.ok">Il a été transmis à l'équipe ELYUM. Nous vous répondons rapidement à l'adresse e-mail indiquée.</p><button class="btn" type="button" id="formAgain"><span data-i18n="js.again">Écrire un autre message</span></button></div>
       </form>
     </div>
     <div class="fade" style="align-self:end">
@@ -853,7 +867,12 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     'meta.title': document.title, 'meta.desc': $('meta[name=description]').content,
     'js.err1': "Merci d'indiquer votre nom, un e-mail valide et votre message.",
     'js.err2': "Merci de cocher la case d'accord pour que nous puissions vous répondre.",
-    'js.ok': "Votre messagerie s'ouvre avec la demande pré-remplie. Il ne reste qu'à l'envoyer.",
+    'js.okh': "Merci, votre message est bien parti.",
+    'js.ok': "Il a été transmis à l'équipe ELYUM. Nous vous répondons rapidement à l'adresse e-mail indiquée.",
+    'js.again': "Écrire un autre message",
+    'js.sending': "Envoi en cours…",
+    'js.rate': "Vous avez envoyé plusieurs messages en peu de temps. Merci de réessayer dans une heure.",
+    'js.fail': "Le message n'a pas pu être envoyé. Réessayez dans un instant ou écrivez-nous directement à <a href='mailto:contact@elyum.eu'>contact@elyum.eu</a>.",
     cities: ['Amsterdam','Berlin','Bruxelles','Francfort','Luxembourg','Paris','Strasbourg','Vienne','Genève','Milan']
   };
   $$('[data-i18n]').forEach(el => { if (!(el.dataset.i18n in FR)) FR[el.dataset.i18n] = el.innerHTML; });
@@ -1073,18 +1092,40 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
   /* FAQ : une seule réponse ouverte à la fois */
   $$('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('.faq details').forEach(o => o !== d && (o.open = false)); }));
 
-  /* Formulaire : prépare un e-mail vers contact@elyum.eu */
-  $('#form').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = e.target, out = $('#formMsg');
-    const err = m => { out.style.color = 'var(--pink)'; out.textContent = m; };
-    if (f.site.value) return;
-    if (!f.nom.value.trim() || !f.email.value || !f.email.checkValidity() || !f.message.value.trim()) return err(t('js.err1'));
-    if (!$('#rgpd').checked) return err(t('js.err2'));
-    const body = `Nom : ${f.nom.value}\nE-mail : ${f.email.value}\nTéléphone : ${f.telephone.value}\nProfil : ${f.profil.value}\nLangue : ${lang.toUpperCase()}\n\n${f.message.value}`;
-    location.href = 'mailto:contact@elyum.eu?subject=' + encodeURIComponent('Site elyum.eu : ' + f.profil.value) + '&body=' + encodeURIComponent(body);
-    out.style.color = 'var(--green)'; out.textContent = t('js.ok');
-  });
+  /* Formulaire : envoie le message à contact@elyum.eu via contact.php (aucune messagerie à ouvrir) */
+  (() => {
+    const f = $('#form'), out = $('#formMsg'), btn = $('button[type=submit]', f), cnt = $('#msgCount');
+    const started = Date.now();
+    const say = (m, ok) => { out.style.color = ok ? 'var(--green)' : 'var(--pink)'; out.innerHTML = m; };
+    const mark = (el, bad) => (el.closest('.field') || el.closest('.consent')).classList.toggle('bad', bad);
+    const checks = { nom: () => f.nom.value.trim() !== '', email: () => f.email.value.trim() !== '' && f.email.checkValidity(), message: () => f.message.value.trim() !== '' };
+    Object.keys(checks).forEach(k => {
+      f[k].addEventListener('blur', () => { if (f[k].value) mark(f[k], !checks[k]()); });
+      f[k].addEventListener('input', () => { if (f[k].closest('.bad')) mark(f[k], !checks[k]()); });
+    });
+    $('#rgpd').addEventListener('change', e => e.target.checked && mark(e.target, false));
+    const upd = () => { const n = f.message.value.length; cnt.textContent = n > 4000 ? n + ' / 5000' : ''; };
+    f.message.addEventListener('input', upd);
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (f.classList.contains('busy')) return;
+      let first = null;
+      Object.keys(checks).forEach(k => { const bad = !checks[k](); mark(f[k], bad); f[k].setAttribute('aria-invalid', bad); if (bad && !first) first = f[k]; });
+      if (first) { first.focus(); return say(t('js.err1')); }
+      if (!$('#rgpd').checked) { mark($('#rgpd'), true); return say(t('js.err2')); }
+      const data = new FormData(f);
+      data.append('lang', lang); data.append('t', started);
+      f.classList.add('busy'); btn.disabled = true; say(t('js.sending'), true); out.style.color = 'var(--muted)';
+      try {
+        const r = await fetch('contact.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        const j = await r.json().catch(() => ({}));
+        if (j.ok) { f.reset(); upd(); out.textContent = ''; f.classList.add('done'); $('.form-done h3', f).focus?.(); }
+        else say(t(j.error === 'rate' ? 'js.rate' : j.error === 'invalid' ? 'js.err1' : j.error === 'consent' ? 'js.err2' : 'js.fail'));
+      } catch { say(t('js.fail')); }
+      f.classList.remove('busy'); btn.disabled = false;
+    });
+    $('#formAgain').addEventListener('click', () => { f.classList.remove('done'); f.nom.focus(); });
+  })();
   /* ================= Siège : carrousel ================= */
   (() => {
     const tr = $('#hqTrack'); if (!tr) return;
