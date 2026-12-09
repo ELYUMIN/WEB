@@ -67,4 +67,6 @@ Mécanismes du script (à connaître avant de modifier) :
 
 `tools/validate.sh` vert, audit `local` propre sur ordinateur et téléphone, captures si le rendu change, PR
 remplie, et une issue mise à jour. Après la fusion par l'humain : audit `en_ligne` (au plus 10 min plus tard),
-puis fermer l'issue avec le résultat. Si vous avez appris un piège, ajoutez-le à `CLAUDE.md` ou à la skill.
+puis fermer l'issue avec le résultat.
+La production https://elyum.eu suit seule environ 2 h plus tard (lignes `PROD` du journal, outil `etat_depot`) :
+un problème vu sur test dans ce délai → `touch /var/www/test.elyum.eu/publication/BLOQUER` et une issue ; ne jamais débloquer. Si vous avez appris un piège, ajoutez-le à `CLAUDE.md` ou à la skill.

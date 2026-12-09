@@ -18,6 +18,8 @@ La **source de vérité du site vitrine d'ELYUM** (projet E.T.D.L), publié sur 
 
 - Site statique d'une seule page (`www/index.html`) en 10 langues, plus `www/contact.php` pour le formulaire.
 - Le serveur publie **directement** le dossier `www/` de la branche `main`. Fusionner dans `main`, c'est **mettre en ligne**.
+- **Production** : https://elyum.eu reçoit `main` automatiquement, 2 h après une validation et un audit réussis de
+  test.elyum.eu (docs/AMELIORATION-CONTINUE.md §8). Fusionner, c'est donc aussi publier en production ce jour-là.
 - Le processus complet (issue → branche → PR → revue → mise en ligne → vérification) est dans
   **[docs/AMELIORATION-CONTINUE.md](docs/AMELIORATION-CONTINUE.md)**. La présentation générale est dans [README.md](README.md).
 
@@ -56,7 +58,7 @@ Une PR dont la validation échoue n'est pas prête : corrigez, ou dites claireme
 ## Gestes réservés à l'humain
 
 Fusionner une PR (= mise en ligne) ; modifier la configuration du serveur (Apache, PHP, cron et script de
-synchronisation, messagerie, DNS, certificats) ; créer ou changer `contact-smtp.ini` ; publier sur le domaine de production `elyum.eu` ; régler la
+synchronisation, messagerie, DNS, certificats) ; créer ou changer `contact-smtp.ini` ; publier à la main sur le domaine de production `elyum.eu`, installer ou modifier sa publication automatique, la débloquer (docs/AMELIORATION-CONTINUE.md §8) ; régler la
 protection de branche GitHub ; valider tout contenu réglementé (règle 3) ; obtenir le consentement des personnes
 photographiées.
 
