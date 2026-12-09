@@ -36,7 +36,9 @@ if ($origin !== '' && !preg_match('#^https://(test\.)?elyum\.eu$#', $origin)) re
 $f = fn(string $k, int $max) => preg_match('/^.{0,' . $max . '}/su', trim(str_replace("\0", '', is_string($_POST[$k] ?? null) ? $_POST[$k] : '')), $m) ? trim($m[0]) : '';
 $nom     = $f('nom', 120);
 $email   = $f('email', 200);
-$tel     = $f('telephone', 40);
+$tel     = $f('telephone', 30);
+$ind     = $f('indicatif', 5);
+$pays    = strtoupper($f('pays', 2));
 $profil  = $f('profil', 60);
 $message = $f('message', 5000);
 $langue  = preg_replace('/[^a-z]/', '', $f('lang', 5)) ?: 'fr';
@@ -51,6 +53,18 @@ if ($nom === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)
 if (($_POST['rgpd'] ?? '') !== '1') reply(false, 'consent', 422);
 $profils = ['Investisseur', 'Institution financière', 'PSP / FinTech', 'Partenaire', 'Candidature', 'Autre'];
 if (!in_array($profil, $profils, true)) $profil = 'Autre';
+
+/* Téléphone au format international : +33 6 12 34 56 78 */
+if ($tel !== '') {
+    if (!preg_match('#^[0-9 .()/+-]+$#', $tel) || strlen(preg_replace('/\D/', '', $tel)) < 6) reply(false, 'phone', 422);
+    if (preg_match('/^00\s*/', $tel)) $tel = '+' . preg_replace('/^00\s*/', '', $tel);
+    if ($tel[0] !== '+' && preg_match('/^\+\d{1,4}$/', $ind)) {
+        /* le 0 national disparaît avec l'indicatif (06… → +33 6…), sauf en Italie et à Saint-Marin où il se garde */
+        $national = in_array($ind, ['+39', '+378'], true) ? $tel : preg_replace('/^0\s*/', '', $tel);
+        $tel = "$ind $national";
+        if (preg_match('/^[A-Z]{2}$/', $pays)) $tel .= " ($pays)";
+    }
+}
 
 /* --- Limite d'envois par adresse IP (adresse hachée, effacée après une heure) --- */
 $dir = sys_get_temp_dir() . '/elyum-contact';

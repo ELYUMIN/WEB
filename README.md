@@ -63,6 +63,7 @@ Le site tient en une seule page, découpée en sections. Chaque section a une an
 Le formulaire envoie directement le message à **contact@elyum.eu** : le visiteur n'a pas besoin d'ouvrir sa messagerie. L'envoi passe par `www/contact.php` (PHP, déjà actif sur le serveur).
 
 - **E-mail reçu :** expéditeur « Site ELYUM » (`formulaire@test.elyum.eu`), objet `Site test.elyum.eu : <profil>, <nom>`. Le bouton *Répondre* répond directement au visiteur.
+- **Téléphone :** un menu d'indicatifs (65 pays, noms dans la langue du site) est présélectionné selon la langue. Si le visiteur tape un numéro international (+41…, 0041…), le pays se sélectionne tout seul. Le numéro arrive au format international, par exemple `+33 6 76 95 81 98 (FR)` ; le 0 national est retiré, sauf pour l'Italie et Saint-Marin.
 - **Anti-spam :** champ piège invisible, délai minimum de 3 secondes, 5 messages par heure et par adresse IP. Un robot reçoit une fausse confirmation, et rien n'est envoyé.
 - **Sécurité :** les champs sont contrôlés et tronqués, et les retours à la ligne sont interdits dans les en-têtes (pas d'injection). Seules les pages du site peuvent appeler le script.
 - **Mode d'envoi par défaut :** livraison directe aux serveurs de réception d'OVH (MX de elyum.eu), sans mot de passe.

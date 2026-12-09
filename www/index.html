@@ -338,6 +338,15 @@ a.row:hover .go svg{transform:rotate(-45deg)}
 .field.bad label{color:var(--pink)!important}
 .field .count{position:absolute;right:0;bottom:-1.3rem;font-size:.72rem;color:var(--grey)}
 .consent.bad span{color:var(--pink)}
+.field.tel{display:flex;align-items:flex-end}
+.field.tel input{flex:1;min-width:0}
+.field.tel label{left:5.4rem}
+.field.tel input:focus+label,.field.tel input:not(:placeholder-shown)+label{transform:translate(-5.4rem,-1.3rem) scale(.78)}
+.ind{position:relative;flex:none;width:4.6rem;margin-right:.8rem;border-bottom:1px solid rgba(255,255,255,.25);padding:1.5rem 0 .6rem;color:var(--white);transition:border-color .4s}
+.ind span::after{content:"";display:inline-block;width:.4em;height:.4em;margin-left:.45em;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-.2em) rotate(45deg)}
+.ind select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font:inherit}
+.ind:focus-within{border-color:var(--blue)}
+.ind:focus-within span{color:var(--blue)}
 #form .btn[disabled]{opacity:.6;cursor:progress}
 #form .btn .spin{display:none;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
 #form.busy .btn .spin{display:inline-block}#form.busy .btn svg{display:none}
@@ -798,7 +807,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
           <div class="field"><input id="email" name="email" type="email" placeholder=" " autocomplete="email" maxlength="200" required><label for="email" data-i18n="l.email">E-mail *</label></div>
         </div>
         <div class="pair">
-          <div class="field"><input id="tel" name="telephone" type="tel" placeholder=" " autocomplete="tel" maxlength="40"><label for="tel" data-i18n="l.tel">Téléphone</label></div>
+          <div class="field tel"><div class="ind"><span id="indV" aria-hidden="true">+33</span><select id="ind" name="indicatif" autocomplete="tel-country-code" aria-label="Indicatif"></select></div><input id="tel" name="telephone" type="tel" inputmode="tel" placeholder=" " autocomplete="tel-national" maxlength="30"><label for="tel" data-i18n="l.tel">Téléphone</label></div>
           <div class="field sel"><select id="profil" name="profil">
             <option value="Investisseur" data-i18n="op1">Investisseur</option><option value="Institution financière" data-i18n="op2">Institution financière</option><option value="PSP / FinTech">PSP / FinTech</option><option value="Partenaire" data-i18n="op4">Partenaire</option><option value="Candidature" data-i18n="op5">Candidature</option><option value="Autre" data-i18n="op6">Autre</option>
           </select><label for="profil" data-i18n="l.profil">Vous êtes</label></div>
@@ -867,6 +876,8 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     'meta.title': document.title, 'meta.desc': $('meta[name=description]').content,
     'js.err1': "Merci d'indiquer votre nom, un e-mail valide et votre message.",
     'js.err2': "Merci de cocher la case d'accord pour que nous puissions vous répondre.",
+    'js.err3': "Le numéro de téléphone semble incomplet. Vérifiez-le ou laissez le champ vide.",
+    'l.ind': "Indicatif du pays",
     'js.okh': "Merci, votre message est bien parti.",
     'js.ok': "Il a été transmis à l'équipe ELYUM. Nous vous répondons rapidement à l'adresse e-mail indiquée.",
     'js.again': "Écrire un autre message",
@@ -900,6 +911,21 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     $$('.w>span', el).forEach((s, k) => s.style.transitionDelay = Math.min(k * (cjk ? 0.025 : 0.055), .9) + 's');
   }
 
+  /* Indicatifs téléphoniques : noms de pays dans la langue du site, indicatif présélectionné selon la langue */
+  const DIAL = 'FR33 BE32 CH41 LU352 MC377 DE49 AT43 IT39 ES34 PT351 NL31 GB44 IE353 DK45 SE46 NO47 FI358 IS354 PL48 CZ420 SK421 HU36 RO40 BG359 GR30 CY357 MT356 SI386 HR385 EE372 LV371 LT370 AD376 LI423 SM378 RS381 UA380 TR90 RU7 MA212 DZ213 TN216 SN221 CI225 CM237 EG20 ZA27 IL972 AE971 SA966 QA974 US1 CA1 MX52 BR55 AR54 CN86 HK852 TW886 JP81 KR82 SG65 IN91 AU61 NZ64'
+    .split(' ').map(x => [x.slice(0, 2), '+' + x.slice(2)]);
+  const DIAL_DEF = { fr: 'FR', en: 'GB', de: 'DE', it: 'IT', es: 'ES', nl: 'NL', pt: 'PT', ru: 'RU', zh: 'CN', ja: 'JP' };
+  let dialTouched = false;
+  function renderDial() {
+    const sel = $('#ind'); if (!sel) return;
+    const cur = dialTouched ? sel.value : DIAL_DEF[lang] || 'FR';
+    let names; try { names = new Intl.DisplayNames([lang], { type: 'region' }); } catch (e) { names = { of: c => c }; }
+    sel.innerHTML = DIAL.map(([c, d]) => [c, d, names.of(c)]).sort((a, b) => a[2].localeCompare(b[2], lang))
+      .map(([c, d, n]) => `<option value="${c}">${n} (${d})</option>`).join('');
+    sel.value = cur; sel.setAttribute('aria-label', t('l.ind'));
+    $('#indV').textContent = DIAL.find(([c]) => c === sel.value)[1];
+  }
+
   function applyLang(l, first) {
     lang = DICT[l] || l === 'fr' ? l : 'fr';
     document.documentElement.lang = lang;
@@ -912,6 +938,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     $('#langCode').textContent = lang.toUpperCase();
     $$('#langList button').forEach(b => b.setAttribute('aria-current', b.dataset.l === lang));
     renderCities();
+    renderDial();
     $$('[data-wp=pdf]').forEach(a => { a.href = `assets/ELYUM-livre-blanc-ETDL-${lang}.pdf`; });
     $$('[data-wp=html]').forEach(a => { a.href = lang === 'fr' ? 'livre-blanc.html' : `livre-blanc-${lang}.html`; });
     $$('.hq-s').forEach(f => { f.querySelector('img').alt = f.querySelector('figcaption span').textContent; });
@@ -1104,6 +1131,21 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
       f[k].addEventListener('input', () => { if (f[k].closest('.bad')) mark(f[k], !checks[k]()); });
     });
     $('#rgpd').addEventListener('change', e => e.target.checked && mark(e.target, false));
+    $('#ind').addEventListener('change', () => { dialTouched = true; renderDial(); });
+    const telOk = () => { const v = f.telephone.value.trim(); return v === '' || (/^[0-9 .()\/+-]+$/.test(v) && v.replace(/\D/g, '').length >= 6); };
+    f.telephone.addEventListener('blur', () => mark(f.telephone, !telOk()));
+    f.telephone.addEventListener('input', () => {
+      /* numéro saisi au format international (+41…, 0041…) : on sélectionne le pays correspondant */
+      const m = f.telephone.value.trim().match(/^(?:\+|00)\s*(\d+)/), sel = $('#ind');
+      if (m) for (let n = Math.min(4, m[1].length); n > 0; n--) {
+        const cands = DIAL.filter(([, d]) => d === '+' + m[1].slice(0, n));
+        if (!cands.length) continue;
+        const hit = cands.find(([c]) => c === sel.value) || cands[0];
+        if (hit[0] !== sel.value) { sel.value = hit[0]; dialTouched = true; renderDial(); }
+        break;
+      }
+      if (f.telephone.closest('.bad')) mark(f.telephone, !telOk());
+    });
     const upd = () => { const n = f.message.value.length; cnt.textContent = n > 4000 ? n + ' / 5000' : ''; };
     f.message.addEventListener('input', upd);
     f.addEventListener('submit', async e => {
@@ -1112,15 +1154,17 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
       let first = null;
       Object.keys(checks).forEach(k => { const bad = !checks[k](); mark(f[k], bad); f[k].setAttribute('aria-invalid', bad); if (bad && !first) first = f[k]; });
       if (first) { first.focus(); return say(t('js.err1')); }
+      if (!telOk()) { mark(f.telephone, true); f.telephone.focus(); return say(t('js.err3')); }
       if (!$('#rgpd').checked) { mark($('#rgpd'), true); return say(t('js.err2')); }
       const data = new FormData(f);
       data.append('lang', lang); data.append('t', started);
+      data.set('indicatif', DIAL.find(([c]) => c === $('#ind').value)[1]); data.append('pays', $('#ind').value);
       f.classList.add('busy'); btn.disabled = true; say(t('js.sending'), true); out.style.color = 'var(--muted)';
       try {
         const r = await fetch('contact.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         const j = await r.json().catch(() => ({}));
-        if (j.ok) { f.reset(); upd(); out.textContent = ''; f.classList.add('done'); $('.form-done h3', f).focus?.(); }
-        else say(t(j.error === 'rate' ? 'js.rate' : j.error === 'invalid' ? 'js.err1' : j.error === 'consent' ? 'js.err2' : 'js.fail'));
+        if (j.ok) { f.reset(); upd(); dialTouched = false; renderDial(); out.textContent = ''; f.classList.add('done'); $('.form-done h3', f).focus?.(); }
+        else say(t(j.error === 'rate' ? 'js.rate' : j.error === 'invalid' ? 'js.err1' : j.error === 'consent' ? 'js.err2' : j.error === 'phone' ? 'js.err3' : 'js.fail'));
       } catch { say(t('js.fail')); }
       f.classList.remove('busy'); btn.disabled = false;
     });
