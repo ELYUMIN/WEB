@@ -110,11 +110,8 @@ et `generer_carrousel_linkedin` écrivent des fichiers, dans la branche de trava
 
 ## 6. Mise en ligne côté serveur
 
-> **État au 09/12/2026 : à installer.** Le script actuellement en service ne fait que l'étape 1 : il ne
-> récupère pas encore les PR fusionnées. La nouvelle version est prête dans
-> [`docs/serveur/auto-commit-web.sh`](serveur/auto-commit-web.sh), avec ses deux commandes d'installation en tête du
-> fichier. Tant qu'elle n'est pas installée, une PR fusionnée n'arrive en ligne qu'après un `git pull` fait à la main
-> sur le serveur.
+> **Installé le 09/12/2026.** Copie de référence : [`docs/serveur/auto-commit-web.sh`](serveur/auto-commit-web.sh) ;
+> l'ancienne version (sans récupération de `main`) est sauvegardée sur le serveur dans `~/auto-commit-web.sh.avant-pull`.
 
 Le serveur (`/var/www/test.elyum.eu/WEB`) est un clone de travail de `main`. La tâche planifiée
 `~/auto-commit-web.sh`, lancée toutes les 10 minutes :

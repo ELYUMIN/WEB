@@ -1,5 +1,5 @@
 #!/bin/sh
-# PROPOSITION de script de synchronisation du serveur, à installer par un humain (il n'est PAS exécuté depuis le dépôt).
+# Copie de référence du script de synchronisation installé sur le serveur le 09/12/2026 (il n'est PAS exécuté depuis le dépôt).
 #   cp ~/auto-commit-web.sh ~/auto-commit-web.sh.avant-pull           # sauvegarde de la version actuelle
 #   cp docs/serveur/auto-commit-web.sh ~/auto-commit-web.sh && chmod +x ~/auto-commit-web.sh
 # Lancé toutes les 10 min par cron (crontab : */10 * * * * /home/adm2/auto-commit-web.sh). Voir docs/AMELIORATION-CONTINUE.md §6.
