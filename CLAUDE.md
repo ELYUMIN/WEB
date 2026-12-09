@@ -48,13 +48,15 @@ Une PR dont la validation échoue n'est pas prête : corrigez, ou dites claireme
    dépôt. Rien dans `www/` qui ne doive être public (pas de `.md`, `.py`, `.sh`, journaux) : tout y est servi tel quel.
 5. **Ne jamais envoyer de vrai message par le formulaire de contact** pendant un test : il arrive dans la boîte
    de l'entreprise. Utiliser le champ piège (`site=test`) qui fait répondre « ok » sans envoyer.
-6. **Pas de dépendance externe ajoutée au site** (CDN, police distante, script de mesure d'audience, cookie) :
+6. **Ne jamais changer de branche dans le dossier publié** `/var/www/test.elyum.eu/WEB` : il sert le site en ligne.
+   Sur le serveur, travailler dans un *worktree* séparé (docs/AMELIORATION-CONTINUE.md §6).
+7. **Pas de dépendance externe ajoutée au site** (CDN, police distante, script de mesure d'audience, cookie) :
    tout est hébergé ici, sans cookie, et les mentions légales l'affirment.
 
 ## Gestes réservés à l'humain
 
-Fusionner une PR (= mise en ligne) ; modifier la configuration du serveur (Apache, PHP, cron, messagerie, DNS,
-certificats) ; créer ou changer `contact-smtp.ini` ; publier sur le domaine de production `elyum.eu` ; régler la
+Fusionner une PR (= mise en ligne) ; modifier la configuration du serveur (Apache, PHP, cron et script de
+synchronisation, messagerie, DNS, certificats) ; créer ou changer `contact-smtp.ini` ; publier sur le domaine de production `elyum.eu` ; régler la
 protection de branche GitHub ; valider tout contenu réglementé (règle 3) ; obtenir le consentement des personnes
 photographiées.
 

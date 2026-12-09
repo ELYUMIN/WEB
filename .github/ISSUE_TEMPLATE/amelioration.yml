@@ -1,0 +1,38 @@
+name: Amélioration
+description: Une nouvelle fonction, un meilleur rendu ou un meilleur texte.
+labels: [amelioration]
+body:
+  - type: textarea
+    id: objectif
+    attributes:
+      label: Objectif
+      description: Le problème à résoudre ou le gain attendu (le « pourquoi »).
+    validations:
+      required: true
+  - type: textarea
+    id: perimetre
+    attributes:
+      label: Périmètre
+      description: Sections, pages, langues concernées, et ce qui est hors sujet.
+    validations:
+      required: true
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      description: "Vérifiables, un par ligne. Exemple : « le menu s'ouvre après défilement sur téléphone »."
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: textarea
+    id: elements
+    attributes:
+      label: Éléments fournis
+      description: Textes, chiffres, images, sources à utiliser. Un agent n'invente pas de contenu.
+  - type: checkboxes
+    id: reglemente
+    attributes:
+      label: Contenu réglementé
+      options:
+        - label: "Touche un rendement, un chiffre financier, un tarif, les mentions légales, les données personnelles ou des personnes (décision humaine requise : étiquette « humain »)"

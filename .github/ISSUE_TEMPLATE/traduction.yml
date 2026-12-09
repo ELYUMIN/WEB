@@ -1,0 +1,34 @@
+name: Traduction
+description: Texte manquant, faux ou maladroit dans une langue.
+labels: [traduction]
+body:
+  - type: dropdown
+    id: langue
+    attributes:
+      label: Langue
+      multiple: true
+      options: [Français, English, Deutsch, Italiano, Español, Nederlands, Português, Русский, 中文, 日本語]
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Adresse exacte
+      placeholder: https://test.elyum.eu/?lang=ja#faq
+  - type: textarea
+    id: actuel
+    attributes:
+      label: Texte actuel
+    validations:
+      required: true
+  - type: textarea
+    id: propose
+    attributes:
+      label: Texte proposé
+      description: Si vous êtes locuteur natif, votre proposition est reprise telle quelle.
+  - type: checkboxes
+    id: natif
+    attributes:
+      label: Relecture
+      options:
+        - label: Je suis locuteur natif de cette langue

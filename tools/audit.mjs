@@ -119,7 +119,7 @@ export async function auditPage(url, { width = 1400, height = 900, capture = nul
     Object.assign(out, await ev(INSPECT));
     out.dureeMs = Date.now() - t0;
     if (capture) {
-      await ev(section ? `document.getElementById(${JSON.stringify(section)})?.scrollIntoView({block:'start'}), document.querySelectorAll('.fade,.split').forEach(e => e.classList.add('in'))`
+      await ev(section ? `document.documentElement.style.scrollBehavior='auto', document.getElementById(${JSON.stringify(section)})?.scrollIntoView({block:'start'}), scrollBy(0, -(document.querySelector('.top')?.offsetHeight || 0) - 16), document.querySelectorAll('.fade,.split').forEach(e => e.classList.add('in'))`
                        : `document.documentElement.style.scrollBehavior='auto', scrollTo(0,0)`);
       await sleep(1200);
       const { data } = await b.send('Page.captureScreenshot', { format: 'png' });

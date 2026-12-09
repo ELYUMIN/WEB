@@ -110,6 +110,12 @@ et `generer_carrousel_linkedin` écrivent des fichiers, dans la branche de trava
 
 ## 6. Mise en ligne côté serveur
 
+> **État au 09/12/2026 : à installer.** Le script actuellement en service ne fait que l'étape 1 : il ne
+> récupère pas encore les PR fusionnées. La nouvelle version est prête dans
+> [`docs/serveur/auto-commit-web.sh`](serveur/auto-commit-web.sh), avec ses deux commandes d'installation en tête du
+> fichier. Tant qu'elle n'est pas installée, une PR fusionnée n'arrive en ligne qu'après un `git pull` fait à la main
+> sur le serveur.
+
 Le serveur (`/var/www/test.elyum.eu/WEB`) est un clone de travail de `main`. La tâche planifiée
 `~/auto-commit-web.sh`, lancée toutes les 10 minutes :
 
@@ -118,8 +124,13 @@ Le serveur (`/var/www/test.elyum.eu/WEB`) est un clone de travail de `main`. La 
 3. en cas de conflit, annule la récupération, ne touche à rien et l'écrit dans `.git/auto-push.log` (ligne `CONFLIT`) :
    un humain résout à la main.
 
-Ce script est sur le serveur, **hors du dépôt** : un agent ne peut donc pas modifier ce qui s'exécute automatiquement
-sur le serveur. Pour suivre : `tail -f .git/auto-push.log`, ou l'outil MCP `etat_depot`.
+Le script installé est sur le serveur, **hors du dépôt** : une PR ne peut donc pas modifier ce qui s'exécute
+automatiquement sur le serveur (la copie de `docs/serveur/` n'est qu'une référence, à installer à la main).
+
+**Agents sur le serveur.** Le dossier publié doit rester sur `main` : changer de branche dedans changerait le site en
+ligne (le script suspend alors la synchronisation). Un agent qui travaille sur le serveur utilise un autre dossier :
+`git -C /var/www/test.elyum.eu/WEB worktree add ../WEB-travail -b fix/sujet origin/main`, puis supprime ce dossier
+après la PR (`git worktree remove ../WEB-travail`). Pour suivre : `tail -f .git/auto-push.log`, ou l'outil MCP `etat_depot`.
 
 > Les modifications directes sur le serveur restent possibles (corrections urgentes), mais elles contournent la
 > revue : à réserver aux urgences, et à signaler ensuite dans une issue.

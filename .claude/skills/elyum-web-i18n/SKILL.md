@@ -1,0 +1,64 @@
+---
+name: elyum-web-i18n
+description: >-
+  Traductions du site ELYUM et du livre blanc (fr, en, de, it, es, nl, pt, ru, zh, ja) : où vivent les textes,
+  comment ajouter ou modifier une clé dans les 10 langues, règles de style par langue, typographie chinoise et
+  japonaise, régénération du livre blanc. À charger dès qu'un texte visible est ajouté, modifié ou supprimé,
+  ou qu'une langue est relue ou corrigée.
+---
+
+# elyum-web-i18n : les 10 langues avancent ensemble
+
+## Où sont les textes
+
+| Texte | Français | Autres langues |
+|---|---|---|
+| Page (titres, paragraphes, boutons, libellés) | en ligne dans `www/index.html`, élément portant `data-i18n="clé"` | `www/assets/i18n.js`, même clé dans chaque bloc `en: {…}`, `de: {…}`… |
+| Messages du script (erreurs du formulaire, titre de la page…) | dictionnaire `const FR = {…}` dans le `<script>` de `index.html` | `www/assets/i18n.js` |
+| Noms de pays (indicatifs) | générés par `Intl.DisplayNames` | automatiques, rien à traduire |
+| Livre blanc | `livre-blanc-source/i18n/fr.json` | `livre-blanc-source/i18n/xx.json` (mêmes clés) |
+| Carrousel LinkedIn | `linkedin/carrousel.html` (français seulement) | — |
+
+## Ajouter ou modifier un texte
+
+1. Français : modifier le texte dans `index.html`. Pour un nouvel élément, lui donner `data-i18n="section.cle"` :
+   le nom suit le préfixe de la section (`s4.` offres, `hq.` siège, `l.` libellés du formulaire, `js.` messages du script…).
+2. Les 9 autres langues : ajouter ou modifier la même clé dans chaque bloc de `www/assets/i18n.js`. La valeur peut
+   contenir du HTML simple (`<br>`, `<b>`, `<span class='mut'>`), comme en français.
+3. `node tools/check-i18n.mjs` doit répondre `OK`.
+4. Auditer au moins `fr`, une langue longue (`de` ou `ru`) et `ja` : `node tools/audit.mjs local --lang fr,de,ja`.
+5. Dans la PR, lister les clés touchées et écrire : **« traductions faites par un agent, à faire relire par des
+   locuteurs natifs »**, en priorité zh, ja et ru.
+
+Supprimer un texte : retirer l'élément **et** la clé dans les 9 blocs (sinon la clé devient « inutilisée »).
+
+## Style par langue
+
+- **Registre** : vouvoiement ou forme polie partout (`vous`, `Sie`, `voi`/`Lei` selon le texte existant, `usted`,
+  `u`, `o senhor`/forme neutre, `Вы`, `您`, です・ます). Garder celui déjà en place dans la langue.
+- **Typographie française** : espace insécable fine avant `? ! ; :` (`&#8239;`) et dans les nombres (`10&nbsp;millions`),
+  guillemets « … ».
+- **Termes fixes, jamais traduits** : ELYUM, E.T.D.L, ETDL, DLT, ZK, L1/L2, Pontes, Appia, GINCA, noms des villes du
+  réseau tels qu'ils sont dans `cities`.
+- **Langues longues** (de, ru, nl) : vérifier que les boutons et titres tiennent sur téléphone (capture 390 px).
+
+## Chinois et japonais
+
+- Les titres `.split` sont découpés caractère par caractère : la ponctuation (`。、，」）`) et les petits kana
+  (`ゃゅょっ`, `ー`) restent collés au caractère voisin grâce à l'expression de `splitEl`. Ne pas la simplifier :
+  l'audit signale toute ponctuation orpheline.
+- Ponctuation pleine chasse (`，。：（）`) dans les phrases, mais pas autour des sigles latins.
+- La classe `cjk` sur `<html>` assouplit le découpage des titres : la conserver.
+
+## Livre blanc
+
+```bash
+python3 livre-blanc-source/build.py www            # toutes les langues
+python3 livre-blanc-source/build.py www de ru      # certaines langues
+```
+
+Outils nécessaires : `chromium` et `poppler-utils`. Le script réduit la typographie d'une page qui déborde ; il affiche
+le nombre de pages de chaque PDF, qui **doit rester à 12**. Les fichiers générés (`www/livre-blanc*.html`,
+`www/assets/ELYUM-livre-blanc-ETDL-xx.pdf`) vont dans la même PR que les textes. Ne jamais éditer les fichiers
+générés à la main. Le livre blanc est public : ni chiffres du plan d'affaires, ni détails brevetables, ni noms
+d'équipe (sauf le fondateur). Voir `livre-blanc-source/LISEZMOI.md`.

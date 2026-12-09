@@ -6,3 +6,16 @@
 *.tmp
 .DS_Store
 Thumbs.db
+
+# Outillage agents : seuls les skills et agents de .claude/ sont versionnés (comme civiqhub-infra)
+.claude/*
+!.claude/skills/
+!.claude/agents/
+# Secrets et fichiers locaux
+contact-smtp.ini
+.env
+.env.*
+# Sorties des outils
+captures/
+_build.html
+node_modules/

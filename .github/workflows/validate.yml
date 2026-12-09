@@ -1,0 +1,53 @@
+# Contrôles automatiques du site ELYUM, sur chaque pull request et chaque envoi sur main.
+# « validate » = tools/validate.sh (même suite qu'en local) ; « audit-navigateur » = tools/audit.mjs sur un aperçu local.
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Suite de validation (traductions, liens, syntaxe, garde-fous)
+        run: bash tools/validate.sh
+
+  audit-navigateur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Audit Chromium (ordinateur, 10 langues)
+        env:
+          CHROME_BIN: google-chrome
+        run: node tools/audit.mjs local --lang fr,en,de,it,es,nl,pt,ru,zh,ja --largeur 1400 --hauteur 900
+      - name: Audit Chromium (téléphone)
+        env:
+          CHROME_BIN: google-chrome
+        run: node tools/audit.mjs local --lang fr,de,ru,zh,ja --largeur 390 --hauteur 844 --capture captures/telephone.png
+      - name: Captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures
+          path: captures/
+          if-no-files-found: ignore

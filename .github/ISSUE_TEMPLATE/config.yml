@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Processus d'amélioration continue
+    url: https://github.com/ELYUMIN/WEB/blob/main/docs/AMELIORATION-CONTINUE.md
+    about: Comment une issue devient une modification en ligne (prêt, terminé, rôles).

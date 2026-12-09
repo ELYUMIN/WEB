@@ -1,0 +1,42 @@
+name: Bug
+description: Quelque chose ne marche pas ou s'affiche mal sur le site.
+labels: [bug]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Adresse exacte
+      description: Avec la langue, par exemple https://test.elyum.eu/?lang=de#offres
+    validations:
+      required: true
+  - type: dropdown
+    id: ecran
+    attributes:
+      label: Écran
+      multiple: true
+      options: [Téléphone, Tablette, Ordinateur]
+    validations:
+      required: true
+  - type: input
+    id: navigateur
+    attributes:
+      label: Navigateur et système
+      placeholder: Safari iPhone iOS 18, Chrome Windows…
+  - type: textarea
+    id: constat
+    attributes:
+      label: Ce qui se passe
+      description: Ce que vous voyez. Une capture d'écran aide beaucoup (glisser-déposer ici).
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Ce qui devrait se passer
+    validations:
+      required: true
+  - type: dropdown
+    id: gravite
+    attributes:
+      label: Gravité
+      options: [Bloquant, Gênant, Cosmétique]

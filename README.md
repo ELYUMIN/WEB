@@ -30,6 +30,20 @@ WEB/
 │   ├── build.py                  ← génère le PDF
 │   └── ELYUM-carrousel-linkedin.pdf
 │
+├── tools/                        ← contrôles, audit navigateur, serveur MCP (non publiés)
+│   ├── validate.sh               ← suite de validation (= CI)
+│   ├── check-i18n.mjs, check-links.mjs, audit.mjs
+│   └── mcp-server.mjs            ← serveur MCP « elyum-web » pour les agents
+│
+├── docs/
+│   ├── AMELIORATION-CONTINUE.md  ← processus issue → PR → mise en ligne, rôles, MCP
+│   └── serveur/                  ← copie de référence du script de synchronisation du serveur
+│
+├── .claude/                      ← skills et agents pour Claude Code (versionnés)
+├── .mcp.json, .cursor/mcp.json   ← serveurs MCP du projet (Claude Code, Cursor)
+├── .github/                      ← CI (validate.yml), modèles d'issues et de PR
+├── CLAUDE.md, AGENTS.md          ← règles pour les agents
+│
 ├── livre-blanc-source/           ← sources du livre blanc (non publiées)
 │   ├── i18n/xx.json              ← les textes, un fichier par langue
 │   ├── template.html             ← structure des 12 pages
@@ -118,6 +132,17 @@ Le dossier `linkedin/` contient une présentation du site en 10 diapos au format
 - **Publier :** sur LinkedIn, *Commencer un post* → *Ajouter un document* → choisir `linkedin/ELYUM-carrousel-linkedin.pdf`, puis donner un titre au document.
 - **Modifier :** changer le texte dans `linkedin/carrousel.html`, puis lancer `python3 linkedin/build.py`.
 - **Volontairement absent :** l'objectif de rentabilité de la section Investir. Un rendement chiffré dans une publication publique s'apparente à de la sollicitation d'investisseurs.
+
+## Travailler avec des agents (amélioration continue)
+
+Le dépôt est équipé pour que des agents (Claude Code, Cursor…) améliorent le site, sous contrôle humain :
+
+- **Règles :** [CLAUDE.md](CLAUDE.md) et [AGENTS.md](AGENTS.md). Rien ne part en ligne sans pull request fusionnée par un humain.
+- **Processus :** [docs/AMELIORATION-CONTINUE.md](docs/AMELIORATION-CONTINUE.md) : issue, branche, PR, CI, revue, mise en ligne, vérification.
+- **Agents :** `@elyum-web-dev` réalise une issue jusqu'à la PR ; `@elyum-web-auditeur` contrôle le site en ligne et ouvre des issues.
+- **Serveurs MCP :** `elyum-web` (outils du site : validation, audit, captures, génération des PDF) et `github` (issues, PR).
+  Chaque poste a besoin de Node 18+, PHP 8, Chromium et d'un jeton GitHub dans `GITHUB_PERSONAL_ACCESS_TOKEN`.
+- **Contrôles :** `tools/validate.sh` (aussi lancé par la CI GitHub à chaque PR) et `node tools/audit.mjs local`.
 
 ## Mise en ligne et sauvegarde
 
