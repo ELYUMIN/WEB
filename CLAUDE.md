@@ -6,7 +6,8 @@
 > - **Skills** dans `.claude/skills/` : charger `elyum-web` d'abord (carte et règles), puis la skill du sujet :
 >   `elyum-web-qa` (contrôles), `elyum-web-i18n` (traductions), `elyum-web-contenu` (textes et règles éditoriales).
 > - **Agents** dans `.claude/agents/` : `@elyum-web-dev` réalise une amélioration de bout en bout ;
->   `@elyum-web-auditeur` contrôle le site et ouvre des issues, sans rien modifier.
+>   `@elyum-web-auditeur` contrôle le site et ouvre des issues, sans rien modifier ;
+>   `@elyum-web-communication` publie actualités et textes dans les 10 langues et prépare les messages LinkedIn.
 > - **Serveur MCP `elyum-web`** (`tools/mcp-server.mjs`, déclaré dans `.mcp.json`) : validation, audit en navigateur,
 >   captures d'écran, génération du livre blanc et du carrousel.
 >
