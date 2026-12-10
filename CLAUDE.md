@@ -17,7 +17,8 @@
 
 La **source de vérité du site vitrine d'ELYUM** (projet E.T.D.L), publié sur https://test.elyum.eu.
 
-- Site statique d'une seule page (`www/index.html`) en 10 langues, plus `www/contact.php` pour le formulaire.
+- Site statique d'une seule page (`www/index.html`) en 10 langues, plus `www/contact.php` pour le formulaire de contact
+  et `www/candidature.php` pour les candidatures (CV en pièce jointe, vers recrutement@elyum.eu).
 - Le serveur publie **directement** le dossier `www/` de la branche `main`. Fusionner dans `main`, c'est **mettre en ligne**.
 - **Production** : https://elyum.eu reçoit `main` automatiquement, 2 h après une validation et un audit réussis de
   test.elyum.eu (docs/AMELIORATION-CONTINUE.md §8). Fusionner, c'est donc aussi publier en production ce jour-là.
@@ -49,7 +50,7 @@ Une PR dont la validation échoue n'est pas prête : corrigez, ou dites claireme
    photos de personnes. En cas de doute, ouvrir une issue étiquetée `humain` au lieu de modifier.
 4. **Aucun secret dans Git.** Le mot de passe SMTP vit dans `/var/www/test.elyum.eu/contact-smtp.ini`, hors du
    dépôt. Rien dans `www/` qui ne doive être public (pas de `.md`, `.py`, `.sh`, journaux) : tout y est servi tel quel.
-5. **Ne jamais envoyer de vrai message par le formulaire de contact** pendant un test : il arrive dans la boîte
+5. **Ne jamais envoyer de vrai message par le formulaire de contact ni de candidature** pendant un test : il arrive dans la boîte
    de l'entreprise. Utiliser le champ piège (`site=test`) qui fait répondre « ok » sans envoyer.
 6. **Ne jamais changer de branche dans le dossier publié** `/var/www/test.elyum.eu/WEB` : il sert le site en ligne.
    Sur le serveur, travailler dans un *worktree* séparé (docs/AMELIORATION-CONTINUE.md §6).
@@ -80,5 +81,5 @@ photographiées.
   (c'est ce qui cassait le menu mobile) : poser ces effets sur un pseudo-élément.
 - Les titres `.split` sont découpés en mots, et en caractères en chinois et japonais : la ponctuation doit rester
   collée au caractère voisin (`splitEl` dans `index.html`).
-- L'extension PHP `mbstring` n'est pas installée sur le serveur : ne pas utiliser `mb_*` dans `contact.php`.
+- L'extension PHP `mbstring` n'est pas installée sur le serveur : ne pas utiliser `mb_*` dans `contact.php` ni `candidature.php`.
 - Le livre blanc se régénère avec `livre-blanc-source/build.py` ; chaque PDF doit rester à 12 pages.

@@ -21,6 +21,7 @@ donc une mise en ligne, et elle est réservée à un humain. Vous livrez une **p
 | `www/index.html` | toute la page : HTML, CSS (dans `<style>`) et JS (dans `<script>`) ; textes FR en ligne | oui |
 | `www/assets/i18n.js` | `window.I18N = { en: {…}, de: {…}, … }` : les 9 autres langues | oui |
 | `www/contact.php` | envoi du formulaire vers contact@elyum.eu (SMTP, anti-spam) | oui (exécuté) |
+| `www/candidature.php` | candidature (CV, lettre en pièces jointes, 2 Mo par fichier) vers recrutement@elyum.eu ; rien n'est stocké sur le serveur | oui (exécuté) |
 | `www/livre-blanc*.html`, `www/assets/*.pdf` | livre blanc **généré**, ne pas éditer à la main | oui |
 | `www/assets/fonts/`, `siege/`, `favicon.svg` | polices auto-hébergées, photos du siège (floutées, sans EXIF) | oui |
 | `livre-blanc-source/` | textes `i18n/xx.json`, `template.html`, `style.css`, `build.py` | non |
