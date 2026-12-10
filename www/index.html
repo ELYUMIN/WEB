@@ -654,7 +654,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
       <div class="wrap hs-head">
         <div>
           <div class="label" data-i18n="s3.label"><b>03</b> Comprendre</div>
-          <h2 id="tok-t" class="h2 split" data-i18n="s3.h2">Qu'est-ce qu'un token&#8239;?</h2>
+          <h2 id="tok-t" class="h2 split" data-i18n="s3.h2">Qu'est-ce qu'un token&nbsp;?</h2>
         </div>
         <div class="hs-bar" aria-hidden="true"><i id="hsBar"></i></div>
       </div>
@@ -1007,7 +1007,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
       if (n.nodeType === 3) {
         const frag = document.createDocumentFragment();
         /* en chinois et japonais, la ponctuation reste collée au caractère voisin (jamais seule en début de ligne) */
-        const parts = cjk ? n.textContent.match(/\s+|[「『（(【〈《“‘]*[^\s][。、，．,.！？!?：:；;」』）)】〉》”’ーぁぃぅぇぉっゃゅょァィゥェォッャュョ々〜…・]*/gu) || [] : n.textContent.split(/(\s+)/);
+        const parts = cjk ? n.textContent.match(/\s+|[「『（(【〈《“‘]*[^\s][。、，．,.！？!?：:；;」』）)】〉》”’ーぁぃぅぇぉっゃゅょァィゥェォッャュョ々〜…・]*/gu) || [] : n.textContent.split(/([ \t\n\r]+)/);   // espaces ordinaires seulement : l'espace insécable (&nbsp;, &#8239; avant ? ! : ;) garde la ponctuation collée au mot
         parts.forEach(part => {
           if (!part) return;
           if (/^\s+$/.test(part)) { frag.append(' '); return; }
