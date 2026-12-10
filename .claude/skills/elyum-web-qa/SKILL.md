@@ -58,6 +58,14 @@ Un envoi réel arrive dans la boîte de l'entreprise : **interdit en test**.
 - Parcours complet dans le navigateur : remplir le formulaire **et** le champ piège caché `site` (n'importe
   quelle valeur). Le serveur répond `{"ok":true}` sans rien envoyer, et l'écran de confirmation s'affiche.
 - En aperçu local (`php -S`), `contact.php` tenterait un vrai envoi : ne soumettre qu'avec le champ piège.
+- **Candidature** (`candidature.php`, vers recrutement@elyum.eu) : mêmes règles. Refus sans envoi : sans CV
+  (422 `cv`), fichier qui n'est pas un vrai PDF/Word/ODT (415 `type`, le contenu est vérifié, pas seulement le nom),
+  plus de 2 Mo (413 `size`), poste inconnu (422 `poste`), lien non `https://` (422 `link`). Parcours complet : champ
+  piège `site` rempli. Envoyer un fichier avec `curl -F "cv=@fichier.pdf"` et les autres champs avec `--form-string`.
+- Piège : dans le navigateur, l'aperçu local a pour origine `http://127.0.0.1:…`, que les deux scripts refusent (403) ;
+  l'écran « merci » ne se teste donc qu'en ligne (avec le piège) ou en simulant la réponse (DevTools `Fetch.fulfillRequest`).
+- Pour vérifier le message construit (pièces jointes) sans rien envoyer : copie du script qui livre à un faux serveur
+  SMTP local, dans le dossier temporaire de la session, jamais dans `www/`.
 
 ## 4. Après la fusion
 

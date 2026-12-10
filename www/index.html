@@ -376,6 +376,35 @@ a.row:hover .go svg{transform:rotate(-45deg)}
 .form-done p{color:var(--muted);margin:0 0 1.6rem}
 #form.done>*:not(.form-done){display:none}#form.done .form-done{display:block}
 .hp{position:absolute;left:-9999px}
+/* Carrières : fiche de poste et candidature (fenêtre <dialog> native) */
+.job-dlg{width:min(760px,calc(100% - 2rem));max-height:calc(100dvh - 2rem);margin:auto;padding:clamp(1.5rem,4vw,2.8rem);background:var(--ink-2);color:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:auto;overscroll-behavior:contain}
+.job-dlg::backdrop{background:rgba(8,12,15,.72)}
+html:has(.job-dlg[open]){overflow:hidden}
+.job-dlg .x{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--white);display:grid;place-items:center;cursor:pointer}
+.job-dlg .x:hover{border-color:var(--white)}
+.job-dlg .x svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.6;fill:none}
+.job-dlg .meta{font:500 .78rem/1.4 var(--t);letter-spacing:.1em;text-transform:uppercase;color:var(--c,var(--blue))}
+.job-dlg>h3{font-size:clamp(1.5rem,3.4vw,2.2rem);margin:.5rem 3rem 1.4rem 0;outline:none}
+.job-dlg .kicker{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 .4rem}
+.job-dlg .sheet h4,#apForm>h4{font-size:1.05rem;margin:1.2rem 0 .5rem}
+.job-dlg .sheet ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.job-dlg .sheet li{margin:.3rem 0}
+#apForm{margin-top:2rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4rem}
+.in{display:block;margin-bottom:1.1rem;font-size:.86rem;color:var(--muted)}
+.in>span{display:block;margin-bottom:.35rem}
+.in input,.in textarea{width:100%;font:inherit;font-size:1rem;color:var(--white);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:.7rem .8rem}
+.in textarea{resize:vertical;min-height:110px}
+.in input:focus,.in textarea:focus{outline:none;border-color:var(--blue)}
+.in.file input{padding:.55rem .6rem;font-size:.88rem;cursor:pointer}
+.in input::file-selector-button{font:inherit;margin-right:.8rem;padding:.4rem .8rem;border:0;border-radius:6px;background:var(--white);color:var(--ink);cursor:pointer}
+.in.bad input,.in.bad textarea{border-color:var(--pink)}.in.bad>span{color:var(--pink)}
+#apForm .hint{font-size:.8rem;color:var(--grey);margin:-.4rem 0 1.2rem}
+#apForm .btn[disabled]{opacity:.6;cursor:progress}
+#apForm .btn .spin{display:none;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+#apForm.busy .btn .spin{display:inline-block}#apForm.busy .btn svg{display:none}
+#apForm.done>*:not(.form-done){display:none}#apForm.done .form-done{display:block}
+@media (max-width:640px){.ap-grid{grid-template-columns:1fr}}
 .coords{list-style:none;padding:0;margin:0}
 .coords li{padding:1.4rem 0;border-top:1px solid var(--line)}
 .coords li:last-child{border-bottom:1px solid var(--line)}
@@ -791,11 +820,47 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     <div class="label" data-i18n="s9.label"><b>10</b> Carrières</div>
     <h2 id="job-t" class="h2 split" data-i18n="s9.h2">Rejoignez une équipe qui construit à long terme.</h2>
     <div class="rows">
-      <a class="row fade" style="--c:var(--lavender)" href="mailto:contact@elyum.eu?subject=Candidature%20%3A%20Ing%C3%A9nieur%20architecture%20MCP%20et%20IA"><span class="meta" data-i18n="jm.tech">Technique</span><div data-i18n="j1"><h3>Ingénieur·e architecture MCP &amp; IA</h3><p>Concevoir les architectures d'agents IA et les intégrations MCP.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
-      <a class="row fade" style="--c:var(--lavender)" href="mailto:contact@elyum.eu?subject=Candidature%20%3A%20Ing%C3%A9nieur%20DevSecOps"><span class="meta" data-i18n="jm.tech">Technique</span><div data-i18n="j2"><h3>Ingénieur·e infrastructures DevSecOps</h3><p>Kubernetes, GitOps, Zero Trust : exploiter et sécuriser les dix sites.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
-      <a class="row fade" style="--c:var(--green)" href="mailto:contact@elyum.eu?subject=Candidature%20%3A%20Charg%C3%A9%20de%20communication"><span class="meta" data-i18n="jm.com">Communication</span><div data-i18n="j3"><h3>Chargé·e de communication</h3><p>Faire connaître ELYUM auprès des investisseurs et de l'écosystème Web3.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
-      <a class="row fade" style="--c:var(--violet)" href="mailto:contact@elyum.eu?subject=Candidature%20%3A%20Assistant%20de%20gestion%20et%20qualit%C3%A9"><span class="meta" data-i18n="jm.qual">Qualité</span><div data-i18n="j4"><h3>Assistant·e de gestion &amp; qualité</h3><p>Structurer les processus et accompagner la démarche qualité.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
+      <a class="row fade" data-poste="j1" aria-haspopup="dialog" style="--c:var(--lavender)" href="mailto:recrutement@elyum.eu?subject=Candidature%20%3A%20Ing%C3%A9nieur%20architecture%20MCP%20et%20IA"><span class="meta" data-i18n="jm.tech">Technique</span><div data-i18n="j1"><h3>Ingénieur·e architecture MCP &amp; IA</h3><p>Concevoir les architectures d'agents IA et les intégrations MCP.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
+      <a class="row fade" data-poste="j2" aria-haspopup="dialog" style="--c:var(--lavender)" href="mailto:recrutement@elyum.eu?subject=Candidature%20%3A%20Ing%C3%A9nieur%20DevSecOps"><span class="meta" data-i18n="jm.tech">Technique</span><div data-i18n="j2"><h3>Ingénieur·e infrastructures DevSecOps</h3><p>Kubernetes, GitOps, Zero Trust : exploiter et sécuriser les dix sites.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
+      <a class="row fade" data-poste="j3" aria-haspopup="dialog" style="--c:var(--green)" href="mailto:recrutement@elyum.eu?subject=Candidature%20%3A%20Charg%C3%A9%20de%20communication"><span class="meta" data-i18n="jm.com">Communication</span><div data-i18n="j3"><h3>Chargé·e de communication</h3><p>Faire connaître ELYUM auprès des investisseurs et de l'écosystème Web3.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
+      <a class="row fade" data-poste="j4" aria-haspopup="dialog" style="--c:var(--violet)" href="mailto:recrutement@elyum.eu?subject=Candidature%20%3A%20Assistant%20de%20gestion%20et%20qualit%C3%A9"><span class="meta" data-i18n="jm.qual">Qualité</span><div data-i18n="j4"><h3>Assistant·e de gestion &amp; qualité</h3><p>Structurer les processus et accompagner la démarche qualité.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
     </div>
+
+  <!-- Fiche de poste et formulaire de candidature : envoi vers recrutement@elyum.eu par candidature.php -->
+  <dialog class="job-dlg" id="jobDlg" aria-labelledby="jobTitle">
+    <button type="button" class="x" id="jobClose"><span class="sr" data-i18n="ap.close">Fermer</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+    <span class="meta" id="jobMeta"></span>
+    <h3 id="jobTitle"></h3>
+    <p class="kicker" data-i18n="ap.sheet">Fiche de poste</p>
+    <div class="sheet" data-job="j1" data-i18n="jd1" hidden><h4>Missions</h4><ul><li>Concevoir l'architecture des agents IA d'E.T.D.L et leurs échanges par le protocole MCP.</li><li>Intégrer les modèles de langage aux services existants, avec des garde-fous de sécurité.</li><li>Mettre en place les tests, la mesure de qualité et la documentation des agents.</li><li>Assurer une veille sur les architectures d'IA et les standards ouverts.</li></ul><h4>Profil recherché</h4><ul><li>Formation d'ingénieur ou master en informatique ou en intelligence artificielle.</li><li>Pratique de Python ou de TypeScript et des API d'IA générative.</li><li>Goût pour la sécurité, la fiabilité et le travail documenté.</li><li>Anglais technique courant.</li></ul></div>
+    <div class="sheet" data-job="j2" data-i18n="jd2" hidden><h4>Missions</h4><ul><li>Déployer et exploiter l'infrastructure Kubernetes des dix sites du réseau.</li><li>Automatiser les déploiements en GitOps et décrire l'infrastructure en code.</li><li>Appliquer le modèle «&nbsp;zéro confiance&nbsp;»&nbsp;: identités, secrets, chiffrement, journalisation.</li><li>Surveiller, sauvegarder et préparer la reprise après incident.</li></ul><h4>Profil recherché</h4><ul><li>Formation d'ingénieur ou expérience équivalente en systèmes et réseaux.</li><li>Maîtrise de Linux, des conteneurs et de Kubernetes.</li><li>Pratique des outils GitOps et d'infrastructure en code (Argo CD, Flux, Terraform…).</li><li>Rigueur et culture de la sécurité.</li></ul></div>
+    <div class="sheet" data-job="j3" data-i18n="jd3" hidden><h4>Missions</h4><ul><li>Animer la présence d'ELYUM sur LinkedIn et sur le site, en plusieurs langues.</li><li>Rédiger les actualités, présentations et supports destinés aux investisseurs et aux partenaires.</li><li>Préparer la participation aux salons et aux événements de l'écosystème.</li><li>Veiller à la cohérence de la marque et de la charte graphique.</li></ul><h4>Profil recherché</h4><ul><li>Formation en communication, journalisme ou marketing.</li><li>Très bonne plume en français, anglais courant.</li><li>Intérêt pour les technologies, la finance et le Web3.</li><li>Autonomie, curiosité et sens de l'organisation.</li></ul></div>
+    <div class="sheet" data-job="j4" data-i18n="jd4" hidden><h4>Missions</h4><ul><li>Structurer et documenter les processus internes.</li><li>Accompagner la démarche qualité et la préparation des certifications.</li><li>Assurer le suivi administratif&nbsp;: dossiers, échéances, archivage.</li><li>Coordonner les échanges avec les partenaires et les prestataires.</li></ul><h4>Profil recherché</h4><ul><li>Formation en gestion, en administration ou en qualité.</li><li>Rigueur, discrétion et sens de l'organisation.</li><li>Aisance avec les outils bureautiques et collaboratifs.</li><li>Anglais apprécié.</li></ul></div>
+    <form id="apForm" novalidate>
+      <h4 data-i18n="ap.apply">Postuler</h4>
+      <div class="ap-grid">
+        <label class="in"><span data-i18n="ap.nom">Nom et prénom</span><input name="nom" autocomplete="name" maxlength="120" required></label>
+        <label class="in"><span data-i18n="ap.email">E-mail</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+        <label class="in"><span data-i18n="ap.tel">Téléphone (facultatif)</span><input name="telephone" type="tel" autocomplete="tel" maxlength="30" placeholder="+33 6 12 34 56 78"></label>
+        <label class="in"><span data-i18n="ap.lien">LinkedIn ou portfolio (facultatif)</span><input name="lien" type="url" autocomplete="url" maxlength="300" placeholder="https://"></label>
+      </div>
+      <label class="in"><span data-i18n="ap.msg">Votre motivation (facultatif)</span><textarea name="message" maxlength="3000" rows="4"></textarea></label>
+      <div class="ap-grid">
+        <label class="in file"><span data-i18n="ap.cv">Votre CV</span><input name="cv" type="file" accept=".pdf,.doc,.docx,.odt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text" required></label>
+        <label class="in file"><span data-i18n="ap.lettre">Lettre de motivation (facultative)</span><input name="lettre" type="file" accept=".pdf,.doc,.docx,.odt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text"></label>
+      </div>
+      <p class="hint" data-i18n="ap.formats">PDF, Word ou ODT, 2&nbsp;Mo au maximum par fichier.</p>
+      <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent"><input type="checkbox" name="rgpd" value="1"> <span data-i18n="ap.consent">J'accepte qu'ELYUM utilise ma candidature pour ce recrutement et la conserve au plus 2&nbsp;ans pour me proposer d'autres postes (voir les mentions légales).</span></label>
+      <button class="btn" type="submit"><span data-i18n="ap.send">Envoyer ma candidature</span> <svg><use href="#arrow"/></svg><i class="spin" aria-hidden="true"></i></button>
+      <p class="form-msg" id="apMsg" role="status" aria-live="polite"></p>
+      <div class="form-done">
+        <h3 tabindex="-1" data-i18n="ap.okh">Merci, votre candidature est bien partie.</h3>
+        <p data-i18n="ap.ok">Elle a été transmise à l'équipe recrutement d'ELYUM. Nous revenons vers vous à l'adresse e-mail indiquée.</p>
+        <button class="btn line" type="button" id="apDone" data-i18n="ap.close">Fermer</button>
+      </div>
+    </form>
+  </dialog>
   </div>
 </section>
 
@@ -871,7 +936,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
       <div class="cols">
         <div><h5>Éditeur</h5><p>ELYUM, SAS au capital de 10&nbsp;000&nbsp;€<br>103B rue de la Rivière, 34730 Prades-le-Lez, France<br>RCS Montpellier 993 318 716<br>Président : GINCA SAS (RCS Montpellier 829 495 183)<br>contact@elyum.eu, +33 (0)6 76 95 81 98</p></div>
         <div><h5>Directeur de la publication</h5><p>Pascal Dugénie, Directeur Général</p><h5>Hébergement</h5><p>OVH SAS, 2 rue Kellermann, 59100 Roubaix, France</p></div>
-        <div><h5>Données personnelles</h5><p>Les informations du formulaire servent uniquement à répondre à votre demande et ne sont jamais cédées. Vous pouvez y accéder, les corriger ou les faire supprimer en écrivant à contact@elyum.eu.</p><p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Le choix de langue est mémorisé uniquement dans votre navigateur.</p></div>
+        <div><h5>Données personnelles</h5><p>Les informations du formulaire servent uniquement à répondre à votre demande et ne sont jamais cédées. Vous pouvez y accéder, les corriger ou les faire supprimer en écrivant à contact@elyum.eu.</p><p>Les candidatures (coordonnées, CV, lettre) sont transmises par e-mail à recrutement@elyum.eu, sans être enregistrées sur ce site. Elles servent uniquement au recrutement et sont conservées au plus 2&nbsp;ans après le dernier contact, puis supprimées. Pour y accéder ou les faire supprimer avant ce délai, écrivez à recrutement@elyum.eu.</p><p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Le choix de langue est mémorisé uniquement dans votre navigateur.</p></div>
       </div>
     </details>
     <div class="giant" aria-hidden="true"><svg><use href="#logo"/></svg></div>
@@ -904,6 +969,13 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     'js.again': "Écrire un autre message",
     'js.sending': "Envoi en cours…",
     'js.rate': "Vous avez envoyé plusieurs messages en peu de temps. Merci de réessayer dans une heure.",
+    'ap.err1': "Merci d'indiquer votre nom et un e-mail valide.",
+    'ap.errcv': "Merci de joindre votre CV.",
+    'ap.errsize': "Un fichier dépasse 2&nbsp;Mo. Merci de l'alléger (PDF compressé, par exemple) ou d'écrire à <a href='mailto:recrutement@elyum.eu'>recrutement@elyum.eu</a>.",
+    'ap.errtype': "Format non accepté. Merci d'envoyer un fichier PDF, Word ou ODT.",
+    'ap.errlink': "Le lien doit commencer par https://. Vérifiez-le ou laissez le champ vide.",
+    'ap.rate': "Vous avez envoyé plusieurs candidatures en peu de temps. Merci de réessayer dans une heure.",
+    'ap.fail': "La candidature n'a pas pu être envoyée. Réessayez dans un instant ou écrivez à <a href='mailto:recrutement@elyum.eu'>recrutement@elyum.eu</a>.",
     'js.fail': "Le message n'a pas pu être envoyé. Réessayez dans un instant ou écrivez-nous directement à <a href='mailto:contact@elyum.eu'>contact@elyum.eu</a>.",
     cities: ['Amsterdam','Berlin','Bruxelles','Francfort','Luxembourg','Paris','Strasbourg','Vienne','Genève','Milan']
   };
@@ -1215,6 +1287,67 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
       f.classList.remove('busy'); btn.disabled = false;
     });
     $('#formAgain').addEventListener('click', () => { f.classList.remove('done'); f.nom.focus(); });
+  })();
+  /* Carrières : clic sur un poste → fiche de poste et formulaire de candidature (candidature.php → recrutement@elyum.eu).
+     Sans <dialog> (navigateur très ancien) ou sans script, le lien e-mail de la ligne reste utilisable. */
+  (() => {
+    const dlg = $('#jobDlg'); if (!dlg || !dlg.showModal) return;
+    const f = $('#apForm'), out = $('#apMsg'), btn = $('button[type=submit]', f);
+    const MAX = 2 * 1024 * 1024, EXT = /\.(pdf|docx?|odt)$/i;
+    let poste = '', started = 0, opener = null;
+    const say = m => { out.style.color = 'var(--pink)'; out.innerHTML = m; };
+    const mark = (el, bad) => { (el.closest('.in') || el.closest('.consent')).classList.toggle('bad', bad); el.setAttribute('aria-invalid', bad); };
+    const open = row => {
+      poste = row.dataset.poste; opener = row;
+      $('#jobTitle').innerHTML = $('h3', row).innerHTML;
+      $('#jobMeta').textContent = $('.meta', row).textContent;
+      dlg.style.setProperty('--c', row.style.getPropertyValue('--c'));
+      $$('.sheet', dlg).forEach(s => s.hidden = s.dataset.job !== poste);
+      f.reset(); f.classList.remove('done', 'busy'); btn.disabled = false; out.textContent = '';
+      $$('.bad', f).forEach(el => el.classList.remove('bad'));
+      started = Date.now();
+      dlg.showModal(); dlg.scrollTop = 0; $('#jobTitle').focus?.();
+    };
+    $$('#carrieres .row[data-poste]').forEach(row => row.addEventListener('click', e => { e.preventDefault(); open(row); }));
+    const close = () => dlg.close();
+    $('#jobClose').addEventListener('click', close);
+    $('#apDone').addEventListener('click', close);
+    dlg.addEventListener('click', e => { if (e.target === dlg) close(); });   // clic sur le fond
+    dlg.addEventListener('close', () => opener?.focus());
+    $('#jobTitle').tabIndex = -1;
+    const fileErr = input => {
+      const x = input.files[0];
+      if (!x) return '';
+      if (!EXT.test(x.name)) return 'ap.errtype';
+      return x.size > MAX ? 'ap.errsize' : '';
+    };
+    ['cv', 'lettre'].forEach(n => f[n].addEventListener('change', () => { const k = fileErr(f[n]); mark(f[n], !!k); k ? say(t(k)) : (out.textContent = ''); }));
+    ['nom', 'email', 'telephone', 'lien'].forEach(n => f[n].addEventListener('input', () => f[n].closest('.bad') && mark(f[n], false)));
+    f.rgpd.addEventListener('change', e => e.target.checked && mark(e.target, false));
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (f.classList.contains('busy')) return;
+      const fail = (el, key) => { mark(el, true); el.focus(); say(t(key)); };
+      $$('.bad', f).forEach(el => { el.classList.remove('bad'); $('[aria-invalid]', el)?.removeAttribute('aria-invalid'); });   // on repart de zéro à chaque essai
+      const tel = f.telephone.value.trim(), lien = f.lien.value.trim();
+      if (!f.nom.value.trim()) return fail(f.nom, 'ap.err1');
+      if (!f.email.value.trim() || !f.email.checkValidity()) return fail(f.email, 'ap.err1');
+      if (tel && (!/^[0-9 .()\/+-]+$/.test(tel) || tel.replace(/\D/g, '').length < 6)) return fail(f.telephone, 'js.err3');
+      if (lien && !/^https?:\/\/[^\s<>"]+$/i.test(lien)) return fail(f.lien, 'ap.errlink');
+      if (!f.cv.files.length) return fail(f.cv, 'ap.errcv');
+      for (const n of ['cv', 'lettre']) { const k = fileErr(f[n]); if (k) return fail(f[n], k); }
+      if (!f.rgpd.checked) return fail(f.rgpd, 'js.err2');
+      const data = new FormData(f);
+      data.append('poste', poste); data.append('lang', lang); data.append('t', started);
+      f.classList.add('busy'); btn.disabled = true; out.style.color = 'var(--muted)'; out.textContent = t('js.sending');
+      try {
+        const r = await fetch('candidature.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        const j = await r.json().catch(() => ({}));
+        if (j.ok) { out.textContent = ''; f.classList.add('done'); $('.form-done h3', f).focus(); }
+        else say(t({ invalid: 'ap.err1', consent: 'js.err2', phone: 'js.err3', link: 'ap.errlink', cv: 'ap.errcv', size: 'ap.errsize', type: 'ap.errtype', rate: 'ap.rate' }[j.error] || (r.status === 413 ? 'ap.errsize' : 'ap.fail')));
+      } catch { say(t('ap.fail')); }
+      f.classList.remove('busy'); btn.disabled = false;
+    });
   })();
   /* ================= Siège : carrousel ================= */
   (() => {

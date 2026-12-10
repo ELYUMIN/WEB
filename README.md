@@ -17,6 +17,7 @@ WEB/
 │   ├── livre-blanc.html          ← livre blanc, version web en français
 │   ├── livre-blanc-xx.html       ← même document dans les autres langues (en, de, it…)
 │   ├── contact.php               ← envoi du formulaire de contact vers contact@elyum.eu
+│   ├── candidature.php           ← envoi des candidatures (CV en pièce jointe) vers recrutement@elyum.eu
 │   └── assets/
 │       ├── i18n.js               ← traductions du site (toutes les langues sauf le français)
 │       ├── fonts/                ← polices Sora (titres) et Cantarell (texte), hébergées ici
