@@ -39,6 +39,25 @@ LinkedIn, extrait, méta-description).
   `#comprendre` sert de pédagogie, s'y référer plutôt que de réexpliquer.
 - Écrire en français d'abord, puis traduire (skill `elyum-web-i18n`).
 
+## Format d'une actualité (`#actualites` dans `www/index.html`)
+
+Une actualité est une ligne `.row` dans `<div class="rows">`, **la plus récente en premier** :
+
+```html
+<div class="row fade" style="--c:var(--blue)"><span class="meta">10.12.2026<br>ELYUM</span><div data-i18n="n5"><h3>Titre court</h3><p>Une ou deux phrases factuelles.</p></div><span></span></div>
+```
+
+- **Clé** : `nN`, avec N = le plus grand numéro existant + 1 (jamais réutiliser une clé retirée). Sa valeur, en
+  français dans le HTML et dans les 9 langues dans `www/assets/i18n.js`, contient `<h3>…</h3><p>…</p>`.
+- **Méta** (colonne de gauche) : une date `JJ.MM.AAAA<br>ELYUM` (identique dans toutes les langues, sans clé), ou un
+  mot traduit avec sa clé `nNm` (« Publication », « Eurosystème »…).
+- **Avec lien** : `<a class="row fade" href="…">` et `<span class="go"><svg><use href="#arrow"/></svg></span>` à la place
+  du `<span></span>` final ; lien externe : `target="_blank" rel="noopener"`. Un fichier à télécharger est hébergé dans
+  `www/assets/`, jamais ailleurs.
+- **Couleur** `--c` : alterner `--blue`, `--yellow`, `--lavender`, `--azur` pour que deux lignes voisines diffèrent.
+- **Longueur** : titre de 6 mots au plus ; texte de 30 mots au plus (les langues allemande et russe allongent de 30 %).
+- **Nombre** : 6 lignes au plus ; la ligne LinkedIn « Suivre ELYUM Innovation » reste en dernier.
+
 ## Supports dérivés
 
 - **Livre blanc** (`livre-blanc-source/`) : public. Ni chiffres du plan d'affaires, ni détails brevetables, ni noms de

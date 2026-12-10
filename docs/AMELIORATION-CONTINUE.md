@@ -77,6 +77,7 @@ Une PR ouverte qui attend une revue n'est pas « terminée » : l'issue reste ou
 | **Responsable du site** (humain) | priorise les issues, pose `agent-pret`, relit et fusionne les PR, décide du contenu réglementé, gère le serveur et les secrets | — |
 | **`@elyum-web-dev`** (agent) | prend une issue prête, crée la branche, modifie, valide, ouvre la PR, vérifie en ligne après fusion | fusionner, pousser sur `main`, toucher au serveur, inventer du contenu réglementé |
 | **`@elyum-web-auditeur`** (agent) | contrôle le site en ligne (console, liens, traductions, mobile), ouvre ou complète des issues `audit` | modifier des fichiers, ouvrir des PR |
+| **`@elyum-web-communication`** (agent) | à partir de faits fournis par un humain : actualités, textes, FAQ, offres d'emploi dans les 10 langues, carrousel LinkedIn ; propose le message LinkedIn dans la PR | inventer un fait ou un chiffre, nommer une personne, publier sur LinkedIn ou ailleurs, fusionner |
 | **Relecteur natif** (humain) | relit une langue et corrige `www/assets/i18n.js` ou `livre-blanc-source/i18n/xx.json` par PR | — |
 
 Un audit périodique (par exemple chaque semaine) suffit à alimenter la boucle : l'auditeur ouvre les issues, le
@@ -109,6 +110,7 @@ et `generer_carrousel_linkedin` écrivent des fichiers, dans la branche de trava
 
 - « @elyum-web-auditeur : audite le site en ligne dans les 10 langues, sur ordinateur et téléphone, et ouvre une issue par problème trouvé. »
 - « @elyum-web-dev : traite l'issue #14. »
+- « @elyum-web-communication : publie l'actualité de l'issue #15 et propose le message LinkedIn. »
 - « Montre-moi la section offres en japonais sur téléphone » (outil `capture_ecran`).
 
 ## 6. Mise en ligne côté serveur
