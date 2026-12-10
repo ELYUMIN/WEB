@@ -119,8 +119,14 @@ export async function auditPage(url, { width = 1400, height = 900, capture = nul
     Object.assign(out, await ev(INSPECT));
     out.dureeMs = Date.now() - t0;
     if (capture) {
-      await ev(section ? `document.documentElement.style.scrollBehavior='auto', document.getElementById(${JSON.stringify(section)})?.scrollIntoView({block:'start'}), scrollBy(0, -(document.querySelector('.top')?.offsetHeight || 0) - 16), document.querySelectorAll('.fade,.split').forEach(e => e.classList.add('in'))`
-                       : `document.documentElement.style.scrollBehavior='auto', scrollTo(0,0)`);
+      // Défilement instantané (behavior:'instant') : le défilement doux de la page (scroll-behavior:smooth) dure plus
+      // de 1,2 s, et la page peut encore bouger juste après (fin d'animation). On recommence donc jusqu'à ce que la
+      // position tienne ; sinon la capture est prise en plein défilement (haut de page caché sous l'en-tête).
+      const vise = section
+        ? `document.getElementById(${JSON.stringify(section)})?.scrollIntoView({block:'start', behavior:'instant'}), scrollBy({top: -(document.querySelector('.top')?.offsetHeight || 0) - 16, behavior:'instant'}), scrollY`
+        : `scrollTo({top: 0, behavior: 'instant'}), scrollY`;
+      for (let k = 0; k < 6; k++) { const y = await ev(vise); await sleep(300); if (await ev('scrollY') === y) break; }
+      if (section) await ev(`document.querySelectorAll('.fade,.split').forEach(e => e.classList.add('in'))`);
       await sleep(1200);
       const { data } = await b.send('Page.captureScreenshot', { format: 'png' });
       if (capture === true) out.captureBase64 = data;

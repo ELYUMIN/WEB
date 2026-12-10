@@ -71,5 +71,9 @@ ligne, `node tools/check-links.mjs --en-ligne`, et noter le résultat dans l'iss
   méthode. Les vieux scripts `--window-size=390,…` donnent un faux rendu.
 - Le site anime les titres et les blocs au défilement : `audit.mjs` fait défiler toute la page avant d'inspecter, et
   force l'apparition (`.in`) avant une capture de section.
+- Capture décalée (haut de page caché sous l'en-tête) : la page a `scroll-behavior:smooth`, et le retour en haut
+  durait plus que l'attente avant la capture. `audit.mjs` défile désormais en `behavior:'instant'` et recommence
+  jusqu'à ce que la position tienne. Avant de conclure à un défaut de mise en page vu sur une capture, le mesurer
+  (`getBoundingClientRect` à l'ouverture de la page) : c'était un faux défaut le 10/12/2026.
 - `pkill -f motif` tue aussi votre propre shell si le motif figure dans la commande : écrire `pkill -f "[c]hromium"`.
 - Une URL `data:` contenant `#` est coupée au `#` : l'encoder (`encodeURIComponent`).
