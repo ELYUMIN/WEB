@@ -179,9 +179,20 @@ section{position:relative;padding:clamp(90px,12vw,170px) 0}
 .cities{columns:2;column-gap:2rem;list-style:none;padding:0;margin:2rem 0;font-size:.95rem;color:var(--muted)}
 .cities li{padding:.4rem 0;border-bottom:1px solid var(--line);break-inside:avoid;display:flex;justify-content:space-between}
 .cities li span{font-family:var(--t);font-size:.75rem;color:var(--blue)}
-.stack{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin-top:1.4rem}
-.stack span{font-size:.82rem;padding:.35rem .7rem;border:1px solid var(--line);border-radius:3px;color:#c9d2d8}
-.stack span.own{background:var(--blue);border-color:var(--blue);color:var(--ink);font-weight:700}
+/* Architecture : tableau Couche / Technologies / Rôle (remplace les badges) */
+.arch{width:100%;border-collapse:collapse;margin-top:1.4rem;font-size:.84rem;color:var(--muted)}
+.arch th,.arch td{text-align:left;vertical-align:top;padding:.65rem .8rem .65rem 0;border-bottom:1px solid var(--line)}
+.arch thead th{font:500 .7rem/1.4 var(--t);letter-spacing:.1em;text-transform:uppercase;color:var(--grey);padding-top:0}
+.arch tbody th{font-weight:600;color:var(--white);white-space:nowrap}
+.arch td:last-child{padding-right:0}
+.arch td span{display:inline-block;margin:0 .3rem .3rem 0;padding:.2rem .5rem;border:1px solid var(--line);border-radius:3px;font-size:.78rem;color:#c9d2d8;white-space:nowrap}
+.arch td span:has(b){background:var(--blue);border-color:var(--blue);color:var(--ink)}
+@media (max-width:560px){
+  .arch thead{display:none}
+  .arch tr{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+  .arch th,.arch td{border:0;padding:0}
+  .arch td:first-of-type{grid-column:1/-1;order:3;margin-top:.3rem}
+}
 
 /* Gouvernance : couches empilées */
 .gov{display:grid;grid-template-columns:repeat(4,1fr);margin-top:4rem;border-top:1px solid var(--line)}
@@ -613,10 +624,17 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
       <h2 id="net-t" class="h2 split" style="font-size:clamp(2rem,3.6vw,3.1rem)" data-i18n="s2.h2">Dix villes, un seul registre.</h2>
       <p class="intro fade" style="font-size:1.05rem" data-i18n="s2.intro">Chaque site participe au consensus. Si l'un tombe, les neuf autres continuent.</p>
       <ul class="cities fade" id="cityList"></ul>
-      <div class="stack fade">
-        <span class="own">CATEN</span><span>Kubernetes</span><span>Argo CD</span><span>Helm</span><span>Ansible</span><span>OpenTofu</span><span>OVHcloud</span><span>Traefik</span><span>NGINX Ingress</span><span>Pomerium</span><span>NetBird</span><span>SSO</span><span>Grafana</span><span>Prisma</span><span>Hermes</span><span>Notion</span><span>Claude</span>
-      </div>
-      <p class="fade" style="font-size:.88rem;color:var(--muted);margin-top:1rem" data-i18n="s2.caten">CATEN est une technologie propriétaire d'ELYUM.</p>
+      <table class="arch fade">
+        <thead><tr><th scope="col" data-i18n="arch.c1">Couche</th><th scope="col" data-i18n="arch.c2">Technologies</th><th scope="col" data-i18n="arch.c3">Rôle</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="arch1">Registre</th><td><span><b>CATEN</b></span></td><td data-i18n="arch1r">Technologie propriétaire d'ELYUM.</td></tr>
+          <tr><th scope="row" data-i18n="arch2">Orchestration</th><td><span>Kubernetes</span><span>Argo CD</span><span>Helm</span></td><td data-i18n="arch2r">Déploiement GitOps identique sur les dix sites.</td></tr>
+          <tr><th scope="row" data-i18n="arch3">Infrastructure</th><td><span>Ansible</span><span>OpenTofu</span><span>OVHcloud</span></td><td data-i18n="arch3r">Serveurs décrits en code, hébergés en Europe.</td></tr>
+          <tr><th scope="row" data-i18n="arch4">Réseau et accès</th><td><span>Traefik</span><span>NGINX Ingress</span><span>Pomerium</span><span>NetBird</span><span>SSO</span></td><td data-i18n="arch4r">Accès Zero Trust par un réseau privé et une authentification unique.</td></tr>
+          <tr><th scope="row" data-i18n="arch5">Supervision</th><td><span>Grafana</span></td><td data-i18n="arch5r">Surveillance continue de chaque site.</td></tr>
+          <tr><th scope="row" data-i18n="arch6">Outils</th><td><span>Prisma</span><span>Hermes</span><span>Notion</span><span>Claude</span></td><td data-i18n="arch6r">Développement et travail de l'équipe.</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
   <div class="wrap">
@@ -708,7 +726,6 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
       <div style="--c:var(--green)"><strong data-count="100" data-suffix="&nbsp;%">0</strong><span data-i18n="k4">Une infrastructure hébergée en Europe</span></div>
     </div>
     <p class="disclaimer fade" data-i18n="s5.disc">* Objectif issu du plan d'affaires de la société. Ce n'est ni une garantie de performance ni un conseil en investissement. Tout investissement comporte un risque de perte en capital.</p>
-    <a class="btn fade" href="#contact" style="--bg:var(--orange);margin-top:1rem"><span data-i18n="s5.btn">Prendre rendez-vous</span> <svg><use href="#arrow"/></svg></a>
   </div>
 </section>
 
