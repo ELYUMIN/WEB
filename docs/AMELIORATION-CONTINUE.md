@@ -21,6 +21,9 @@ Comment une idée ou un défaut devient une modification en ligne, qui fait quoi
   CI GitHub (tools/validate.sh) ── doit être verte
      │
      ▼
+  Contrôle qualité @elyum-web-qualite ── mesures refaites, mise en page comparée à main → statut « qualite »
+     │  sans statut « qualite » vert, GitHub refuse la fusion (§7)
+     ▼
   Revue humaine ── relit le diff, les captures, les « points à vérifier »
      │  fusion dans main
      ▼
@@ -31,6 +34,7 @@ Comment une idée ou un défaut devient une modification en ligne, qui fait quoi
      │  validation + audit automatiques de test, puis 2 h sans changement (§8)
      ▼
   Publication automatique sur https://elyum.eu (sauvegarde, contrôle, audit)
+         pendant les 2 h : @elyum-web-qualite compare test.elyum.eu à elyum.eu et peut poser BLOQUER
 ```
 
 ### Étiquettes
@@ -61,6 +65,7 @@ Un agent ne prend une issue que si :
 
 - [ ] la PR est **fusionnée** dans `main` après revue humaine ;
 - [ ] la **CI est verte** (`tools/validate.sh`) ;
+- [ ] le **contrôle qualité** est passé : commentaire `QUALITÉ : OK` et statut `qualite` vert de `@elyum-web-qualite` ;
 - [ ] l'**audit navigateur** est propre en aperçu local, sur ordinateur (1400 px) et téléphone (390 px),
       au moins en français et dans une langue non latine (ja ou zh) si des textes changent ;
 - [ ] les **10 langues** sont à jour, et les traductions faites par un agent sont signalées pour relecture ;
@@ -79,6 +84,7 @@ Une PR ouverte qui attend une revue n'est pas « terminée » : l'issue reste ou
 | **`@elyum-web-auditeur`** (agent) | contrôle le site en ligne (console, liens, traductions, mobile), ouvre ou complète des issues `audit` | modifier des fichiers, ouvrir des PR |
 | **`@elyum-web-communication`** (agent) | à partir de faits fournis par un humain : actualités, textes, FAQ, offres d'emploi dans les 10 langues, carrousel LinkedIn ; propose le message LinkedIn dans la PR | inventer un fait ou un chiffre, nommer une personne, publier sur LinkedIn ou ailleurs, fusionner |
 | **`@elyum-web-traducteur`** (agent) | uniquement les langues : traduit les textes français dans les 9 autres langues, corrige et harmonise (glossaire de la skill `elyum-web-i18n`), typographie, livre blanc traduit ; relit une langue et ouvre des issues | changer le sens ou le contenu du français, traduire librement un texte réglementé, toucher à la mise en page, fusionner |
+| **`@elyum-web-qualite`** (agent) | contrôle **chaque PR avant fusion** et le candidat à la production : validation, audit, mise en page comparée à `main` (`tools/regression.mjs`), parcours réels, contenu réglementé ; verdict en commentaire et statut `qualite` ; peut poser `BLOQUER` | modifier le code, fusionner, approuver, retirer `BLOQUER` |
 | **Relecteur natif** (humain) | relit une langue et corrige `www/assets/i18n.js` ou `livre-blanc-source/i18n/xx.json` par PR | — |
 
 Un audit périodique (par exemple chaque semaine) suffit à alimenter la boucle : l'auditeur ouvre les issues, le
@@ -150,6 +156,11 @@ ses envois seront refusés. Autre choix : renoncer aux modifications directes su
 > automatique… » du serveur ne peuvent plus être poussés ; une modification directe sur le serveur reste sur test et
 > **bloque la publication sur elyum.eu** (§8) tant qu'elle n'est pas passée par une PR. Les agents ouvrent leurs PR
 > avec le compte `elyum-bot` (rôle *Write*) ; un humain approuve et fusionne avec son propre compte.
+>
+> **À ajouter (geste humain)** : dans ce ruleset, *Require status checks to pass* → *Add checks* → **`qualite`**.
+> Ce statut est posé par l'agent `@elyum-web-qualite` sur le dernier commit de la PR (`gh api …/statuses/<sha>`).
+> Tant qu'il n'est pas vert, GitHub refuse la fusion : aucune modification n'atteint test puis la production sans
+> contrôle qualité. Un nouveau commit sur la PR remet le contrôle à zéro.
 
 ## 8. Publication automatique sur elyum.eu (production)
 

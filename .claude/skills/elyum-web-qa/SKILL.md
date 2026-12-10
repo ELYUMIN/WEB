@@ -67,7 +67,23 @@ Un envoi réel arrive dans la boîte de l'entreprise : **interdit en test**.
 - Pour vérifier le message construit (pièces jointes) sans rien envoyer : copie du script qui livre à un faux serveur
   SMTP local, dans le dossier temporaire de la session, jamais dans `www/`.
 
-## 4. Après la fusion
+## 4. Mise en page : comparer deux versions
+
+L'audit ne voit pas une mise en page qui change (exemple réel : une règle `.in{…}` a décalé toutes les sections,
+audit vert). `tools/regression.mjs` mesure la hauteur de chaque section et la position des repères (titres,
+boutons, champs, tableaux, cartes), page parcourue jusqu'en bas, animations jouées :
+
+```bash
+node tools/regression.mjs git:origin/main local                        # ma branche par rapport à main
+node tools/regression.mjs git:origin/main local --lang fr,de,ja --largeurs 1400,390
+node tools/regression.mjs https://elyum.eu/ https://test.elyum.eu/     # ce qui partira en production
+```
+
+Code 0 = identique ; 1 = différences, **chacune doit correspondre à ce que la modification annonce**. Une section non
+concernée qui bouge est un défaut. La CI exécute la comparaison sur chaque PR (job `mise-en-page`, informatif : le
+rapport est dans le résumé de l'exécution). Le verdict revient à `@elyum-web-qualite`.
+
+## 5. Après la fusion
 
 La synchronisation du serveur prend au plus 10 minutes (outil `etat_depot` ou `.git/auto-push.log` : la ligne
 `CONFLIT` signale un problème à remonter à un humain). Puis : `node tools/audit.mjs --lang …` sur le site en

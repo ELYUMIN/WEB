@@ -8,7 +8,8 @@
 > - **Agents** dans `.claude/agents/` : `@elyum-web-dev` réalise une amélioration de bout en bout ;
 >   `@elyum-web-auditeur` contrôle le site et ouvre des issues, sans rien modifier ;
 >   `@elyum-web-communication` publie actualités et textes dans les 10 langues et prépare les messages LinkedIn ;
->   `@elyum-web-traducteur` s'occupe uniquement des langues : traductions, terminologie, typographie, livre blanc traduit.
+>   `@elyum-web-traducteur` s'occupe uniquement des langues : traductions, terminologie, typographie, livre blanc traduit ;
+>   **`@elyum-web-qualite` contrôle chaque PR avant fusion et le candidat avant la production** (statut `qualite` exigé).
 > - **Serveur MCP `elyum-web`** (`tools/mcp-server.mjs`, déclaré dans `.mcp.json`) : validation, audit en navigateur,
 >   captures d'écran, génération du livre blanc et du carrousel.
 >
@@ -36,6 +37,8 @@ node tools/audit.mjs local --lang fr --largeur 390 --hauteur 844   # idem sur t�
 
 Avec MCP, les outils `valider`, `auditer_site` (cible `local`) et `capture_ecran` font la même chose.
 Une PR dont la validation échoue n'est pas prête : corrigez, ou dites clairement ce qui échoue et pourquoi.
+Une modification visible se vérifie aussi avec `node tools/regression.mjs git:origin/main local` (mise en page
+comparée à main). Avant la fusion, toute PR passe par **`@elyum-web-qualite`**, qui pose le statut `qualite`.
 
 ## Règles non négociables
 

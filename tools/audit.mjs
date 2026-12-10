@@ -33,9 +33,9 @@ function chromeBin() {
 const freePort = () => new Promise(r => { const s = net.createServer().listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); }); });
 
 /* Aperçu local de www/ avec le serveur intégré de PHP (exécute aussi contact.php). */
-export async function startPreview() {
+export async function startPreview(dossier = path.join(ROOT, 'www')) {
   const port = await freePort();
-  const srv = spawn('php', ['-S', `127.0.0.1:${port}`, '-t', path.join(ROOT, 'www')], { stdio: 'ignore', detached: true });
+  const srv = spawn('php', ['-S', `127.0.0.1:${port}`, '-t', dossier], { stdio: 'ignore', detached: true });
   for (let i = 0; i < 40; i++) {
     try { await fetch(`http://127.0.0.1:${port}/`); return { url: `http://127.0.0.1:${port}/`, stop: () => { try { process.kill(-srv.pid, 'SIGKILL'); } catch {} } }; }
     catch { await sleep(150); }
@@ -45,7 +45,7 @@ export async function startPreview() {
 }
 
 /* Ouvre Chromium et renvoie une petite interface DevTools (transport par tube : marche avec Node 18). */
-async function openBrowser(width, height) {
+export async function openBrowser(width, height) {
   const ch = spawn(chromeBin(), ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--remote-debugging-pipe',
     `--window-size=${width},${height}`, 'about:blank'], { detached: true, stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
   const kill = () => { try { process.kill(-ch.pid, 'SIGKILL'); } catch {} };
