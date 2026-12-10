@@ -140,7 +140,7 @@ Le dépôt est équipé pour que des agents (Claude Code, Cursor…) améliorent
 
 - **Règles :** [CLAUDE.md](CLAUDE.md) et [AGENTS.md](AGENTS.md). Rien ne part en ligne sans pull request fusionnée par un humain.
 - **Processus :** [docs/AMELIORATION-CONTINUE.md](docs/AMELIORATION-CONTINUE.md) : issue, branche, PR, CI, revue, mise en ligne, vérification.
-- **Agents :** `@elyum-web-dev` réalise une issue jusqu'à la PR ; `@elyum-web-auditeur` contrôle le site en ligne et ouvre des issues ; `@elyum-web-communication` publie les actualités et textes dans les 10 langues et prépare les messages LinkedIn.
+- **Agents :** `@elyum-web-dev` réalise une issue jusqu'à la PR ; `@elyum-web-auditeur` contrôle le site en ligne et ouvre des issues ; `@elyum-web-communication` publie les actualités et textes dans les 10 langues et prépare les messages LinkedIn ; `@elyum-web-traducteur` s'occupe uniquement des langues (traductions, terminologie, typographie, livre blanc traduit).
 - **Serveurs MCP :** `elyum-web` (outils du site : validation, audit, captures, génération des PDF) et `github` (issues, PR).
   Chaque poste a besoin de Node 18+, PHP 8, Chromium et d'un jeton GitHub dans `GITHUB_PERSONAL_ACCESS_TOKEN`.
 - **Contrôles :** `tools/validate.sh` (aussi lancé par la CI GitHub à chaque PR) et `node tools/audit.mjs local`.

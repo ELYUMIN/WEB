@@ -78,6 +78,7 @@ Une PR ouverte qui attend une revue n'est pas « terminée » : l'issue reste ou
 | **`@elyum-web-dev`** (agent) | prend une issue prête, crée la branche, modifie, valide, ouvre la PR, vérifie en ligne après fusion | fusionner, pousser sur `main`, toucher au serveur, inventer du contenu réglementé |
 | **`@elyum-web-auditeur`** (agent) | contrôle le site en ligne (console, liens, traductions, mobile), ouvre ou complète des issues `audit` | modifier des fichiers, ouvrir des PR |
 | **`@elyum-web-communication`** (agent) | à partir de faits fournis par un humain : actualités, textes, FAQ, offres d'emploi dans les 10 langues, carrousel LinkedIn ; propose le message LinkedIn dans la PR | inventer un fait ou un chiffre, nommer une personne, publier sur LinkedIn ou ailleurs, fusionner |
+| **`@elyum-web-traducteur`** (agent) | uniquement les langues : traduit les textes français dans les 9 autres langues, corrige et harmonise (glossaire de la skill `elyum-web-i18n`), typographie, livre blanc traduit ; relit une langue et ouvre des issues | changer le sens ou le contenu du français, traduire librement un texte réglementé, toucher à la mise en page, fusionner |
 | **Relecteur natif** (humain) | relit une langue et corrige `www/assets/i18n.js` ou `livre-blanc-source/i18n/xx.json` par PR | — |
 
 Un audit périodique (par exemple chaque semaine) suffit à alimenter la boucle : l'auditeur ouvre les issues, le

@@ -32,12 +32,32 @@ description: >-
 
 Supprimer un texte : retirer l'élément **et** la clé dans les 9 blocs (sinon la clé devient « inutilisée »).
 
+## Glossaire : un terme, une traduction par langue
+
+Termes de référence, relevés sur le site en ligne. Un nouveau texte les reprend tels quels ; un terme nouveau
+s'ajoute ici dans la PR qui l'introduit (agent `@elyum-web-traducteur`).
+
+| Français | en | de | it | es | nl | pt | ru | zh | ja |
+|---|---|---|---|---|---|---|---|---|---|
+| registre (le registre E.T.D.L) | ledger | Ledger | registro | registro | grootboek | registo | реестр | 账本 | 台帳 |
+| registre distribué | distributed ledger | Distributed Ledger | registro distribuito | registro distribuido | gedistribueerd grootboek | registo distribuído | распределённый реестр | 分布式账本 | 分散型台帳 |
+| finance tokenisée | tokenised finance | tokenisierte Finanzen | finanza tokenizzata | finanzas tokenizadas | getokeniseerde financiën | finanças tokenizadas | токенизированные финансы | 代币化金融 | トークン化金融 |
+| token | token | Token | token | token | token | token | токен | 代币 | トークン |
+| site (l'un des dix) | site | Standort | sito | sede | locatie | local | площадка | 站点 | 拠点 |
+| consensus | consensus | Konsens | consenso | consenso | consensus | consenso | консенсус | 共识 | コンセンサス |
+| Zero Trust, « zéro confiance » | Zero Trust | Zero Trust | Zero Trust | Zero Trust | Zero Trust | Zero Trust | Zero Trust | 零信任 | ゼロトラスト |
+| post-quantique | post-quantum | Post-Quanten- | post-quantistico | poscuántico | post-kwantum | pós-quântico | постквантовый | 后量子 | 耐量子 |
+| souveraineté | sovereignty | Souveränität | sovranità | soberanía | soevereiniteit | soberania | суверенитет | 主权 | 主権 |
+
+Écart connu à corriger : tableau Architecture (`arch1` en de et nl, `arch4r` en ru, `arch2r` et `arch5r` en es).
+
 ## Style par langue
 
 - **Registre** : vouvoiement ou forme polie partout (`vous`, `Sie`, `voi`/`Lei` selon le texte existant, `usted`,
   `u`, `o senhor`/forme neutre, `Вы`, `您`, です・ます). Garder celui déjà en place dans la langue.
 - **Typographie française** : espace insécable fine avant `? ! ; :` (`&#8239;`) et dans les nombres (`10&nbsp;millions`),
-  guillemets « … ».
+  guillemets « … ». **Exception, les grands titres `.split`** : `&nbsp;` avant `? ! : ;`, car l'espace fine est presque
+  invisible dans la police des titres (« Qu'est-ce qu'un token&nbsp;? »).
 - **Termes fixes, jamais traduits** : ELYUM, E.T.D.L, ETDL, DLT, ZK, L1/L2, Pontes, Appia, GINCA, noms des villes du
   réseau tels qu'ils sont dans `cities`.
 - **Langues longues** (de, ru, nl) : vérifier que les boutons et titres tiennent sur téléphone (capture 390 px).
