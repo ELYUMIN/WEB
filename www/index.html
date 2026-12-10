@@ -54,9 +54,13 @@ h1,h2,h3,h4{font-family:var(--t);font-weight:600;line-height:1.05;letter-spacing
 /* Bande de couleurs de la charte (pilotage → opérationnel) */
 .stripe{display:flex;height:4px}
 .stripe i{flex:1}
-.stripe i:nth-child(1){background:var(--red)}.stripe i:nth-child(2){background:var(--orange)}.stripe i:nth-child(3){background:var(--yellow)}
-.stripe i:nth-child(4){background:var(--green)}.stripe i:nth-child(5){background:var(--blue)}.stripe i:nth-child(6){background:var(--azur)}
-.stripe i:nth-child(7){background:var(--lavender)}.stripe i:nth-child(8){background:var(--violet)}.stripe i:nth-child(9){background:var(--pink)}
+.stripe i{background:var(--c)}
+.stripe i:nth-child(1){--c:var(--red)}.stripe i:nth-child(2){--c:var(--orange)}.stripe i:nth-child(3){--c:var(--yellow)}
+.stripe i:nth-child(4){--c:var(--green)}.stripe i:nth-child(5){--c:var(--blue)}.stripe i:nth-child(6){--c:var(--azur)}
+.stripe i:nth-child(7){--c:var(--lavender)}.stripe i:nth-child(8){--c:var(--violet)}.stripe i:nth-child(9){--c:var(--pink)}
+/* En-tête : la bande indique la progression de lecture (chaque couleur couvre un neuvième de la page ; --p posé par le script) */
+.top .stripe i{position:relative;background:color-mix(in srgb,var(--c) 28%,transparent)}
+.top .stripe i::after{content:"";position:absolute;inset:0;background:var(--c);transform:scaleX(var(--p,1));transform-origin:left}
 
 /* Étiquette de section : numéro + nom */
 .label{display:flex;align-items:baseline;gap:.9rem;font-family:var(--t);font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem}
@@ -116,7 +120,15 @@ h1,h2,h3,h4{font-family:var(--t);font-weight:600;line-height:1.05;letter-spacing
 /* Cartes de confiance : icône + texte traduit (l'icône est hors de l'élément data-i18n, que applyLang réécrit) */
 .facts{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding-bottom:2.4rem}
 .fact{display:flex;gap:1rem;align-items:flex-start;padding:1.2rem 1.3rem;border:1px solid var(--line);border-radius:var(--r);background:rgba(23,33,40,.78);font-size:.88rem;color:var(--muted)}
-.fact svg{flex:none;width:42px;height:42px;padding:9px;border-radius:50%;border:1px solid var(--line);color:var(--c);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.seal{flex:none;width:42px;height:42px;position:relative;color:var(--c)}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.seal .track{stroke:var(--line);stroke-width:1}
+.seal .ring{stroke-width:1.2;stroke-dasharray:126;stroke-dashoffset:126;transform:rotate(-90deg);transform-origin:50% 50%}
+.seal .ico{opacity:0;transform:scale(.6);transform-origin:50% 50%}
+.facts.in .ring{animation:sealRing 1s var(--ease) forwards;animation-delay:calc(.5s + var(--k) * .25s)}
+.facts.in .ico{animation:sealIco .5s var(--ease) forwards;animation-delay:calc(1.25s + var(--k) * .25s)}
+@keyframes sealRing{to{stroke-dashoffset:0}}
+@keyframes sealIco{to{opacity:1;transform:none}}
 .fact b{display:block;font:700 1.05rem/1.3 var(--t);color:var(--white);letter-spacing:-.01em;margin-bottom:.15rem}
 @media (max-width:700px){.facts{grid-template-columns:1fr;gap:.6rem;padding-bottom:1.6rem}.fact{padding:.9rem 1rem}}
 
@@ -149,6 +161,10 @@ section{position:relative;padding:clamp(90px,12vw,170px) 0}
 .feat{display:grid;grid-template-columns:92px 1fr;gap:1.8rem;padding:2.4rem 2.2rem;border:1px solid var(--line);border-radius:var(--r);position:relative;overflow:hidden;isolation:isolate;
   background:radial-gradient(85% 75% at 100% 115%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),linear-gradient(160deg,var(--ink-2),var(--ink-3))}
 .feat+.feat{margin-top:1rem}
+.feat::before,.feat::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--o,0);transition:opacity .4s}
+.feat::before{z-index:-1;background:radial-gradient(300px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--c) 20%,transparent),transparent 70%)}
+.feat::after{padding:1px;background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),var(--c),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .feat .draw{width:92px;height:92px;color:var(--c)}
 .feat .draw *{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .feat h3{font-size:1.55rem;margin-bottom:.6rem}
@@ -440,6 +456,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .split .w>span,.fade{transform:none!important;opacity:1!important;transition:none}
+  .seal .ring{stroke-dashoffset:0;animation:none!important}.seal .ico{opacity:1;transform:none;animation:none!important}
 }
 </style>
 </head>
@@ -511,9 +528,9 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     </div>
   </div>
   <div class="wrap facts fade">
-    <div class="fact" style="--c:var(--lavender)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div data-i18n="fact1"><b>Post-quantique</b>Une cryptographie conçue pour durer</div></div>
-    <div class="fact" style="--c:var(--blue)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/></svg><div data-i18n="fact2"><b>10 sites en Europe</b>De Paris à Vienne</div></div>
-    <div class="fact" style="--c:var(--green)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></svg><div data-i18n="fact3"><b>Hébergement souverain</b>OVHcloud, données en Europe</div></div>
+    <div class="fact" style="--c:var(--lavender);--k:0"><span class="seal" aria-hidden="true"><svg viewBox="0 0 42 42"><circle class="track" cx="21" cy="21" r="20"/><circle class="ring" cx="21" cy="21" r="20"/></svg><svg viewBox="-9 -9 42 42"><g class="ico"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></g></svg></span><div data-i18n="fact1"><b>Post-quantique</b>Une cryptographie conçue pour durer</div></div>
+    <div class="fact" style="--c:var(--blue);--k:1"><span class="seal" aria-hidden="true"><svg viewBox="0 0 42 42"><circle class="track" cx="21" cy="21" r="20"/><circle class="ring" cx="21" cy="21" r="20"/></svg><svg viewBox="-9 -9 42 42"><g class="ico"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/></g></svg></span><div data-i18n="fact2"><b>10 sites en Europe</b>De Paris à Vienne</div></div>
+    <div class="fact" style="--c:var(--green);--k:2"><span class="seal" aria-hidden="true"><svg viewBox="0 0 42 42"><circle class="track" cx="21" cy="21" r="20"/><circle class="ring" cx="21" cy="21" r="20"/></svg><svg viewBox="-9 -9 42 42"><g class="ico"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></g></svg></span><div data-i18n="fact3"><b>Hébergement souverain</b>OVHcloud, données en Europe</div></div>
   </div>
 </section>
 
@@ -1002,9 +1019,12 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
   let hsX = 0;
   const hsOn = () => !reduce && innerWidth > 760;
 
+  const bands = $$('.top .stripe i'); let bandP = -1;
   let sy = scrollY;
   function loop() {
     const y = scrollY, dy = y - sy; sy = y;
+    const bp = Math.round(clamp(y / Math.max(1, document.documentElement.scrollHeight - innerHeight)) * 900) / 100;
+    if (bp !== bandP) { bandP = bp; bands.forEach((b, k) => b.style.setProperty('--p', clamp(bp - k))); }
     top.classList.toggle('solid', y > 30);
     if (!menu.classList.contains('open') && !langList.classList.contains('open')) top.classList.toggle('hide', innerWidth > 980 && y > 400 && y > lastY + 2);
     if (y < lastY - 2 || y < 400) top.classList.remove('hide');
@@ -1121,6 +1141,31 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
   applyLang(initial, true);
   $$('.split,.fade,#gov').forEach(el => io.observe(el));
   requestAnimationFrame(() => $$('.hero .split,.hero .fade').forEach((el, k) => setTimeout(() => el.classList.add('in'), 150 + k * 140)));
+
+  /* Étiquettes de section : caractères chiffrés qui se fixent de gauche à droite (0,7 s, une fois).
+     Pas en chinois ni en japonais. Le texte est lu au moment de l'apparition, donc dans la bonne langue. */
+  const HEX = '0123456789ABCDEF';
+  function decrypt(label) {
+    if (reduce || document.documentElement.classList.contains('cjk')) return;
+    const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walker.nextNode()) if (!walker.currentNode.parentElement.closest('b') && walker.currentNode.data.trim()) nodes.push([walker.currentNode, walker.currentNode.data]);
+    if (!nodes.length) return;
+    label.setAttribute('aria-hidden', 'true');   // le temps de l'animation, pas de lecture du texte brouillé
+    const t0 = performance.now(), D = 700;
+    (function f(now) {
+      const p = clamp((now - t0) / D);
+      for (const [n, txt] of nodes) { const c = Math.floor(p * txt.length); n.data = txt.slice(0, c) + txt.slice(c).replace(/[\p{L}\p{N}]/gu, () => HEX[Math.random() * 16 | 0]); }
+      if (p < 1) requestAnimationFrame(f); else label.removeAttribute('aria-hidden');
+    })(t0);
+  }
+  const lio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { lio.unobserve(e.target); decrypt(e.target); } }), {threshold: 1});
+  $$('main .label').forEach(l => lio.observe(l));
+
+  /* Panneaux de « La solution » : lueur autour du curseur (ordinateur seulement) */
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) $$('.feat').forEach(f => {
+    f.addEventListener('pointermove', e => { const r = f.getBoundingClientRect(); f.style.setProperty('--x', e.clientX - r.left + 'px'); f.style.setProperty('--y', e.clientY - r.top + 'px'); f.style.setProperty('--o', 1); }, {passive: true});
+    f.addEventListener('pointerleave', () => f.style.setProperty('--o', 0));
+  });
 
   /* FAQ : une seule réponse ouverte à la fois */
   $$('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('.faq details').forEach(o => o !== d && (o.open = false)); }));
