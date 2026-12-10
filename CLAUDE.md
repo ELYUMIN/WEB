@@ -82,4 +82,7 @@ photographiées.
 - Les titres `.split` sont découpés en mots, et en caractères en chinois et japonais : la ponctuation doit rester
   collée au caractère voisin (`splitEl` dans `index.html`).
 - L'extension PHP `mbstring` n'est pas installée sur le serveur : ne pas utiliser `mb_*` dans `contact.php` ni `candidature.php`.
+- La classe **`in`** est réservée : le script l'ajoute à chaque bloc qui apparaît au défilement (`.fade.in`, `.split.in`…).
+  Ne jamais l'utiliser comme nom de composant (une règle `.in{…}` s'appliquerait à toute la page). Préfixer les classes
+  d'un nouveau composant (`ap-…` pour la candidature).
 - Le livre blanc se régénère avec `livre-blanc-source/build.py` ; chaque PDF doit rester à 12 pages.

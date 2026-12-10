@@ -402,14 +402,14 @@ html:has(.job-dlg[open]){overflow:hidden}
 .job-dlg .sheet li{margin:.3rem 0}
 #apForm{margin-top:2rem;padding-top:1.6rem;border-top:1px solid var(--line)}
 .ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4rem}
-.in{display:block;margin-bottom:1.1rem;font-size:.86rem;color:var(--muted)}
-.in>span{display:block;margin-bottom:.35rem}
-.in input,.in textarea{width:100%;font:inherit;font-size:1rem;color:var(--white);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:.7rem .8rem}
-.in textarea{resize:vertical;min-height:110px}
-.in input:focus,.in textarea:focus{outline:none;border-color:var(--blue)}
-.in.file input{padding:.55rem .6rem;font-size:.88rem;cursor:pointer}
-.in input::file-selector-button{font:inherit;margin-right:.8rem;padding:.4rem .8rem;border:0;border-radius:6px;background:var(--white);color:var(--ink);cursor:pointer}
-.in.bad input,.in.bad textarea{border-color:var(--pink)}.in.bad>span{color:var(--pink)}
+.ap-f{display:block;margin-bottom:1.1rem;font-size:.86rem;color:var(--muted)}
+.ap-f>span{display:block;margin-bottom:.35rem}
+.ap-f input,.ap-f textarea{width:100%;font:inherit;font-size:1rem;color:var(--white);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:.7rem .8rem}
+.ap-f textarea{resize:vertical;min-height:110px}
+.ap-f input:focus,.ap-f textarea:focus{outline:none;border-color:var(--blue)}
+.ap-f.file input{padding:.55rem .6rem;font-size:.88rem;cursor:pointer}
+.ap-f input::file-selector-button{font:inherit;margin-right:.8rem;padding:.4rem .8rem;border:0;border-radius:6px;background:var(--white);color:var(--ink);cursor:pointer}
+.ap-f.bad input,.ap-f.bad textarea{border-color:var(--pink)}.ap-f.bad>span{color:var(--pink)}
 #apForm .hint{font-size:.8rem;color:var(--grey);margin:-.4rem 0 1.2rem}
 #apForm .btn[disabled]{opacity:.6;cursor:progress}
 #apForm .btn .spin{display:none;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
@@ -856,15 +856,15 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     <form id="apForm" novalidate>
       <h4 data-i18n="ap.apply">Postuler</h4>
       <div class="ap-grid">
-        <label class="in"><span data-i18n="ap.nom">Nom et prénom</span><input name="nom" autocomplete="name" maxlength="120" required></label>
-        <label class="in"><span data-i18n="ap.email">E-mail</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
-        <label class="in"><span data-i18n="ap.tel">Téléphone (facultatif)</span><input name="telephone" type="tel" autocomplete="tel" maxlength="30" placeholder="+33 6 12 34 56 78"></label>
-        <label class="in"><span data-i18n="ap.lien">LinkedIn ou portfolio (facultatif)</span><input name="lien" type="url" autocomplete="url" maxlength="300" placeholder="https://"></label>
+        <label class="ap-f"><span data-i18n="ap.nom">Nom et prénom</span><input name="nom" autocomplete="name" maxlength="120" required></label>
+        <label class="ap-f"><span data-i18n="ap.email">E-mail</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+        <label class="ap-f"><span data-i18n="ap.tel">Téléphone (facultatif)</span><input name="telephone" type="tel" autocomplete="tel" maxlength="30" placeholder="+33 6 12 34 56 78"></label>
+        <label class="ap-f"><span data-i18n="ap.lien">LinkedIn ou portfolio (facultatif)</span><input name="lien" type="url" autocomplete="url" maxlength="300" placeholder="https://"></label>
       </div>
-      <label class="in"><span data-i18n="ap.msg">Votre motivation (facultatif)</span><textarea name="message" maxlength="3000" rows="4"></textarea></label>
+      <label class="ap-f"><span data-i18n="ap.msg">Votre motivation (facultatif)</span><textarea name="message" maxlength="3000" rows="4"></textarea></label>
       <div class="ap-grid">
-        <label class="in file"><span data-i18n="ap.cv">Votre CV</span><input name="cv" type="file" accept=".pdf,.doc,.docx,.odt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text" required></label>
-        <label class="in file"><span data-i18n="ap.lettre">Lettre de motivation (facultative)</span><input name="lettre" type="file" accept=".pdf,.doc,.docx,.odt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text"></label>
+        <label class="ap-f file"><span data-i18n="ap.cv">Votre CV</span><input name="cv" type="file" accept=".pdf,.doc,.docx,.odt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text" required></label>
+        <label class="ap-f file"><span data-i18n="ap.lettre">Lettre de motivation (facultative)</span><input name="lettre" type="file" accept=".pdf,.doc,.docx,.odt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text"></label>
       </div>
       <p class="hint" data-i18n="ap.formats">PDF, Word ou ODT, 2&nbsp;Mo au maximum par fichier.</p>
       <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1313,7 +1313,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     const MAX = 2 * 1024 * 1024, EXT = /\.(pdf|docx?|odt)$/i;
     let poste = '', started = 0, opener = null;
     const say = m => { out.style.color = 'var(--pink)'; out.innerHTML = m; };
-    const mark = (el, bad) => { (el.closest('.in') || el.closest('.consent')).classList.toggle('bad', bad); el.setAttribute('aria-invalid', bad); };
+    const mark = (el, bad) => { (el.closest('.ap-f') || el.closest('.consent')).classList.toggle('bad', bad); el.setAttribute('aria-invalid', bad); };
     const open = row => {
       poste = row.dataset.poste; opener = row;
       $('#jobTitle').innerHTML = $('h3', row).innerHTML;
