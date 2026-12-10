@@ -81,6 +81,8 @@ photographiées.
   (c'est ce qui cassait le menu mobile) : poser ces effets sur un pseudo-élément.
 - Les titres `.split` sont découpés en mots, et en caractères en chinois et japonais : la ponctuation doit rester
   collée au caractère voisin (`splitEl` dans `index.html`).
+  En français, l'espace avant `? ! : ;` dans un titre `.split` est un `&nbsp;` : le découpage ne coupe que sur les
+  espaces ordinaires, donc la ponctuation reste collée au mot (l'espace fine `&#8239;` est presque invisible dans la police des titres).
 - L'extension PHP `mbstring` n'est pas installée sur le serveur : ne pas utiliser `mb_*` dans `contact.php` ni `candidature.php`.
 - La classe **`in`** est réservée : le script l'ajoute à chaque bloc qui apparaît au défilement (`.fade.in`, `.split.in`…).
   Ne jamais l'utiliser comme nom de composant (une règle `.in{…}` s'appliquerait à toute la page). Préfixer les classes
