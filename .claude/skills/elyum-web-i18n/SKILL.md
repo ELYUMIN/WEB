@@ -49,8 +49,6 @@ s'ajoute ici dans la PR qui l'introduit (agent `@elyum-web-traducteur`).
 | post-quantique | post-quantum | Post-Quanten- | post-quantistico | poscuántico | post-kwantum | pós-quântico | постквантовый | 后量子 | 耐量子 |
 | souveraineté | sovereignty | Souveränität | sovranità | soberanía | soevereiniteit | soberania | суверенитет | 主权 | 主権 |
 
-Écart connu à corriger : tableau Architecture (`arch1` en de et nl, `arch4r` en ru, `arch2r` et `arch5r` en es).
-
 ## Style par langue
 
 - **Registre** : vouvoiement ou forme polie partout (`vous`, `Sie`, `voi`/`Lei` selon le texte existant, `usted`,
