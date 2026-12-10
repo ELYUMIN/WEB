@@ -42,6 +42,7 @@ s'ajoute ici dans la PR qui l'introduit (agent `@elyum-web-traducteur`).
 | registre (le registre E.T.D.L) | ledger | Ledger | registro | registro | grootboek | registo | реестр | 账本 | 台帳 |
 | registre distribué | distributed ledger | Distributed Ledger | registro distribuito | registro distribuido | gedistribueerd grootboek | registo distribuído | распределённый реестр | 分布式账本 | 分散型台帳 |
 | finance tokenisée | tokenised finance | tokenisierte Finanzen | finanza tokenizzata | finanzas tokenizadas | getokeniseerde financiën | finanças tokenizadas | токенизированные финансы | 代币化金融 | トークン化金融 |
+| actifs numériques tokenisés | tokenised digital assets | tokenisierte digitale Vermögenswerte | asset digitali tokenizzati | activos digitales tokenizados | getokeniseerde digitale activa | ativos digitais tokenizados | токенизированные цифровые активы | 代币化数字资产 | トークン化デジタル資産 |
 | token | token | Token | token | token | token | token | токен | 代币 | トークン |
 | site (l'un des dix) | site | Standort | sito | sede | locatie | local | площадка | 站点 | 拠点 |
 | consensus | consensus | Konsens | consenso | consenso | consensus | consenso | консенсус | 共识 | コンセンサス |
