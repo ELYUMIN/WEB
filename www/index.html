@@ -83,8 +83,8 @@ h1,h2,h3,h4{font-family:var(--t);font-weight:600;line-height:1.05;letter-spacing
 .top.solid::before{opacity:1}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;color:var(--white)}
-.brand svg{height:30px;width:111px;flex:none}
-@media (max-width:600px){.brand svg{height:26px;width:96px}.lang{margin-left:auto;margin-right:.4rem}.lang-btn{height:38px;padding:0 .6rem}}
+.brand svg{height:33px;width:113px;flex:none}   /* même échelle qu'avant (0,1 px par unité), cadre élargi */
+@media (max-width:600px){.brand svg{height:28.6px;width:98px}.lang{margin-left:auto;margin-right:.4rem}.lang-btn{height:38px;padding:0 .6rem}}
 .menu{display:flex;align-items:center;gap:2rem;list-style:none;margin:0;padding:0}
 .menu a:not(.btn){font-size:.92rem;color:#c9d2d8;text-decoration:none;position:relative;padding:.3rem 0}
 .menu a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
@@ -504,7 +504,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 <!-- Logo ELYUM (vectoriel officiel) et emblème seul -->
 <svg id="svgdefs" width="0" height="0" style="position:absolute" aria-hidden="true">
   <!-- Logo animé (en-tête) : emblème repris de RESSOURCES/001/identité_visuelle/elyum_logo_animé.html, en bleu ELYUM -->
-  <symbol id="logo-anim" viewBox="40 55 1110 300">
+  <symbol id="logo-anim" viewBox="30 40 1130 330">   <!-- marge autour du logo : la feuille animée déborde du cadre 40 55 1110 300 (issue #12) -->
     <g transform="translate(-10 -10) scale(70) rotate(350,3,3)" fill="#309bb8">
       <path opacity="0" d="M4 4q-2 2-2 0q0-4 2-2q1 1 0 2"><animate attributeName="opacity" values="0;0;.25;0;0" dur="2.5s" repeatCount="indefinite"/></path>
       <path opacity="0" d="M4 4q-1 1-2 0q-2-2 2-2q2 0 0 2"><animate attributeName="opacity" values=".25;0;0;0;0" dur="2.5s" repeatCount="indefinite"/></path>
@@ -530,7 +530,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 <header class="top" id="top">
   <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <nav class="wrap nav" aria-label="Navigation">
-    <a class="brand" href="#" aria-label="ELYUM"><svg role="img" aria-label="ELYUM" viewBox="40 55 1110 300"><use href="#logo-anim"/></svg></a>
+    <a class="brand" href="#" aria-label="ELYUM"><svg role="img" aria-label="ELYUM" viewBox="30 40 1130 330"><use href="#logo-anim"/></svg></a>
     <ul class="menu" id="menu" style="margin-left:auto">
       <li><a href="#etdl">E.T.D.L</a></li>
       <li><a href="#offres" data-i18n="nav.offers">Offres</a></li>
