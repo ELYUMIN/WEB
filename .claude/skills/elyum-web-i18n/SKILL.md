@@ -42,6 +42,14 @@ Supprimer un texte : retirer l'élément **et** la clé dans les 9 blocs (sinon 
   réseau tels qu'ils sont dans `cities`.
 - **Langues longues** (de, ru, nl) : vérifier que les boutons et titres tiennent sur téléphone (capture 390 px).
 
+### Mots longs dans les grands titres (allemand, néerlandais, russe)
+
+Les titres de section sont très grands (jusqu'à 96 px) : un mot composé (« Hochtechnologie », « hoogtechnologie »)
+peut ne pas tenir dans sa colonne. Chromium sous Linux n'a pas de dictionnaire de césure : sans aide, le mot est coupé
+n'importe où, sans trait d'union. Placer un **trait d'union conditionnel** `\u00ad` à la jonction naturelle du mot
+dans `i18n.js` (`"Hoch\u00adtechnologie"`) : invisible, il ne s'affiche que si le mot doit se couper. Vérifier avec
+`auditer_site` (débordement) et une capture de la section dans la langue concernée.
+
 ## Chinois et japonais
 
 - Les titres `.split` sont découpés caractère par caractère : la ponctuation (`。、，」）`) et les petits kana
