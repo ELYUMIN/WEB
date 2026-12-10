@@ -33,7 +33,7 @@ WEB/
 │
 ├── tools/                        ← contrôles, audit navigateur, serveur MCP (non publiés)
 │   ├── validate.sh               ← suite de validation (= CI)
-│   ├── check-i18n.mjs, check-links.mjs, audit.mjs
+│   ├── check-i18n.mjs, check-links.mjs, audit.mjs, regression.mjs (mise en page comparée)
 │   └── mcp-server.mjs            ← serveur MCP « elyum-web » pour les agents
 │
 ├── docs/
@@ -140,10 +140,10 @@ Le dépôt est équipé pour que des agents (Claude Code, Cursor…) améliorent
 
 - **Règles :** [CLAUDE.md](CLAUDE.md) et [AGENTS.md](AGENTS.md). Rien ne part en ligne sans pull request fusionnée par un humain.
 - **Processus :** [docs/AMELIORATION-CONTINUE.md](docs/AMELIORATION-CONTINUE.md) : issue, branche, PR, CI, revue, mise en ligne, vérification.
-- **Agents :** `@elyum-web-dev` réalise une issue jusqu'à la PR ; `@elyum-web-auditeur` contrôle le site en ligne et ouvre des issues ; `@elyum-web-communication` publie les actualités et textes dans les 10 langues et prépare les messages LinkedIn ; `@elyum-web-traducteur` s'occupe uniquement des langues (traductions, terminologie, typographie, livre blanc traduit).
+- **Agents :** `@elyum-web-dev` réalise une issue jusqu'à la PR ; `@elyum-web-auditeur` contrôle le site en ligne et ouvre des issues ; `@elyum-web-communication` publie les actualités et textes dans les 10 langues et prépare les messages LinkedIn ; `@elyum-web-traducteur` s'occupe uniquement des langues (traductions, terminologie, typographie, livre blanc traduit) ; `@elyum-web-qualite` contrôle chaque PR avant fusion et le candidat avant la production.
 - **Serveurs MCP :** `elyum-web` (outils du site : validation, audit, captures, génération des PDF) et `github` (issues, PR).
   Chaque poste a besoin de Node 18+, PHP 8, Chromium et d'un jeton GitHub dans `GITHUB_PERSONAL_ACCESS_TOKEN`.
-- **Contrôles :** `tools/validate.sh` (aussi lancé par la CI GitHub à chaque PR) et `node tools/audit.mjs local`.
+- **Contrôles :** `tools/validate.sh` (aussi lancé par la CI GitHub à chaque PR), `node tools/audit.mjs local` et `node tools/regression.mjs git:origin/main local` (mise en page comparée à main).
 
 ## Mise en ligne et sauvegarde
 

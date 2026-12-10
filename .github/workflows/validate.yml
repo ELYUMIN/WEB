@@ -51,3 +51,29 @@ jobs:
           name: captures
           path: captures/
           if-no-files-found: ignore
+
+  # Comparaison de mise en page avec la branche visée (main) : informative, elle ne bloque pas.
+  # Le rapport (onglet « Summary » de l'exécution) sert au contrôle qualité : chaque différence doit correspondre
+  # exactement à ce que la PR annonce (agent @elyum-web-qualite).
+  mise-en-page:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Comparer la mise en page avec ${{ github.base_ref }} (fr, de, ja ; ordinateur et téléphone)
+        env:
+          CHROME_BIN: google-chrome
+        run: |
+          set +e
+          node tools/regression.mjs "git:origin/${{ github.base_ref }}" local --lang fr,de,ja --largeurs 1400,390 > regression.txt 2>&1
+          code=$?
+          { echo '## Mise en page comparée à `${{ github.base_ref }}`'; echo; echo '```'; cat regression.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cat regression.txt
+          [ "$code" -le 1 ] || exit "$code"   # 0 = identique, 1 = différences à examiner ; au-delà : l'outil a échoué
