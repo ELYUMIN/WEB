@@ -49,6 +49,13 @@ s'ajoute ici dans la PR qui l'introduit (agent `@elyum-web-traducteur`).
 | Zero Trust, « zéro confiance » | Zero Trust | Zero Trust | Zero Trust | Zero Trust | Zero Trust | Zero Trust | Zero Trust | 零信任 | ゼロトラスト |
 | post-quantique | post-quantum | Post-Quanten- | post-quantistico | poscuántico | post-kwantum | pós-quântico | постквантовый | 后量子 | 耐量子 |
 | souveraineté | sovereignty | Souveränität | sovranità | soberanía | soevereiniteit | soberania | суверенитет | 主权 | 主権 |
+| mentions légales | legal notice | Impressum | note legali | aviso legal | juridische informatie | informações legais | правовая информация | 法律声明 | 法的情報 |
+| éditeur (du site) | publisher | Herausgeber | editore | editor | uitgever | editor | издатель | 网站发布者 | 運営者 |
+| directeur de la publication | publication director | Verantwortlich für den Inhalt | direttore della pubblicazione | director de la publicación | verantwoordelijke uitgever | diretor da publicação | ответственный за публикацию | 发布负责人 | 発行責任者 |
+| hébergement (du site) | hosting | Hosting | hosting | alojamiento | hosting | alojamento | хостинг | 网站托管 | ホスティング |
+| données personnelles | personal data | personenbezogene Daten | dati personali | datos personales | persoonsgegevens | dados pessoais | персональные данные | 个人数据 | 個人情報 |
+| SAS (forme juridique, non traduite) | SAS (simplified joint-stock company) | SAS (vereinfachte Aktiengesellschaft) | SAS (società per azioni semplificata) | SAS (sociedad por acciones simplificada) | SAS (vereenvoudigde naamloze vennootschap) | SAS (sociedade por ações simplificada) | SAS (упрощённое акционерное общество) | SAS（简化股份公司） | SAS（簡易株式会社） |
+| Directeur Général (titre) | Managing Director | Geschäftsführer | Direttore Generale | Director General | algemeen directeur | Diretor-Geral | генеральный директор | 总经理 | 代表取締役 |
 
 ## Style par langue
 
@@ -58,7 +65,8 @@ s'ajoute ici dans la PR qui l'introduit (agent `@elyum-web-traducteur`).
   guillemets « … ». **Exception, les grands titres `.split`** : `&nbsp;` avant `? ! : ;`, car l'espace fine est presque
   invisible dans la police des titres (« Qu'est-ce qu'un token&nbsp;? »).
 - **Termes fixes, jamais traduits** : ELYUM, E.T.D.L, ETDL, DLT, ZK, L1/L2, Pontes, Appia, GINCA, noms des villes du
-  réseau tels qu'ils sont dans `cities`.
+  réseau tels qu'ils sont dans `cities`. Dans les mentions légales : noms de sociétés et de personnes, adresses
+  postales, « RCS Montpellier » et les numéros, e-mails, téléphone restent tels quels.
 - **Langues longues** (de, ru, nl) : vérifier que les boutons et titres tiennent sur téléphone (capture 390 px).
 
 ### Mots longs dans les grands titres (allemand, néerlandais, russe)
