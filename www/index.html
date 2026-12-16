@@ -111,7 +111,7 @@ h1,h2,h3,h4{font-family:var(--t);font-weight:600;line-height:1.05;letter-spacing
 .hero{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding-top:68px;overflow:hidden}
 #mesh{position:absolute;inset:0;width:100%;height:100%}
 .hero-in{position:relative;z-index:2;align-self:center;padding:8vh 0 4vh}
-.hero h1{font-size:clamp(2.7rem,7.4vw,6.6rem);font-weight:800;max-width:12ch;letter-spacing:-.05em;line-height:.98;hyphens:auto;overflow-wrap:anywhere}
+.hero h1{font-size:clamp(2.3rem,5.6vw,5rem);font-weight:800;max-width:17ch;letter-spacing:-.05em;line-height:.98;hyphens:auto;overflow-wrap:anywhere}
 .hero h1 em{font-style:normal;color:var(--blue)}
 .hero .sub{max-width:34rem;margin:2rem 0 2.4rem;font-size:clamp(1.05rem,1.5vw,1.22rem);color:#c3ccd2}
 .hero .cta{display:flex;flex-wrap:wrap;gap:.8rem}
@@ -267,6 +267,28 @@ section{position:relative;padding:clamp(90px,12vw,170px) 0}
 .invest-grid div{padding:2.2rem 1.5rem 0 0}
 .invest-grid strong{display:block;font:600 clamp(2.8rem,5vw,4.6rem)/1 var(--t);letter-spacing:-.05em;color:var(--c);margin-bottom:.9rem}
 .invest-grid span{font-size:.95rem;color:var(--muted)}
+.invest-grid svg.up{width:.8em;height:.8em;transform:rotate(-45deg)}
+/* Pourquoi ELYUM : schéma en 4 étapes et comparatif */
+.why-sub{font:600 clamp(1.4rem,2.4vw,2rem)/1.2 var(--t);letter-spacing:-.03em;margin:6rem 0 0}
+.flow{list-style:none;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;counter-reset:fl}
+.flow li{position:relative;padding:1.6rem 1.4rem;border:1px solid var(--line);border-radius:var(--r);background:var(--ink-2)}
+.flow li::before{counter-increment:fl;content:counter(fl,decimal-leading-zero);display:block;font:600 .8rem/1 var(--t);letter-spacing:.1em;color:var(--c);margin-bottom:1rem}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:50%;right:calc(-1.6rem - 1px);width:1.6rem;height:2px;background:var(--c)}
+.flow h4{font-size:1.1rem;margin:0 0 .5rem}
+.flow p{font-size:.92rem;color:var(--muted);margin:0}
+@media (max-width:860px){.flow{grid-template-columns:1fr 1fr}.flow li:nth-child(2)::after{display:none}}
+@media (max-width:520px){.flow{grid-template-columns:1fr}.flow li:not(:last-child)::after{display:block;top:auto;bottom:calc(-1.6rem - 1px);right:auto;left:2rem;width:2px;height:1.6rem}}
+.cmp{width:100%;max-width:52rem;border-collapse:collapse;margin-top:1.4rem;font-size:.95rem;color:var(--muted)}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:.75rem 1rem .75rem 0;border-bottom:1px solid var(--line)}
+.cmp thead th{font:500 .7rem/1.4 var(--t);letter-spacing:.1em;text-transform:uppercase;color:var(--grey);padding-top:0}
+.cmp tbody th{font-weight:600;color:var(--white)}
+.cmp td{font-weight:600;white-space:nowrap}
+@media (max-width:560px){.cmp{font-size:.85rem}.cmp th,.cmp td{padding-right:.6rem}}
+.cmp td.y{color:var(--green)}.cmp td.n{color:var(--red)}.cmp td.p{color:var(--yellow)}
+.partners{margin-top:5rem;border-top:1px solid var(--line);padding-top:2rem}
+.partners h3{font-size:1.2rem;margin:0 0 1.2rem}
+.partners ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:1rem}
+.partners li{padding:1rem 1.6rem;border:1px solid var(--line);border-radius:var(--r);font:600 1.3rem/1 var(--t);letter-spacing:-.02em}
 @media (max-width:860px){.invest-grid{grid-template-columns:1fr 1fr;gap:1rem 0}}
 .disclaimer{font-size:.82rem;color:#7c8992;margin-top:2.5rem;max-width:44rem}
 
@@ -558,11 +580,12 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
   <canvas id="mesh" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
     <div class="label fade"><b>E.T.D.L</b> European Trustworthy Distributed Ledger</div>
-    <h1 id="h1" class="split" data-i18n="hero.h1">Le registre distribué européen pour les <em>actifs numériques tokenisés</em></h1>
-    <p class="sub fade" data-i18n="hero.sub">ELYUM conçoit E.T.D.L, un ledger permissionné, résistant aux attaques post-quantiques, qui tourne sur dix sites en Europe.</p>
+    <h1 id="h1" class="split" data-i18n="hero.h1">Le registre distribué européen souverain dédié à&nbsp;la <em>tokenisation des actifs financiers et réels</em></h1>
+    <p class="sub fade" data-i18n="hero.sub">Hébergé en Europe, sécurisé contre les menaces de demain et conçu pour la finance réglementée.</p>
     <div class="cta fade">
-      <a class="btn" href="#etdl"><span data-i18n="hero.cta1">Découvrir E.T.D.L</span> <svg><use href="#arrow"/></svg></a>
-      <a class="btn line" href="#contact" data-i18n="hero.cta2">Rencontrer l'équipe</a>
+      <a class="btn" href="#etdl"><span data-i18n="hero.cta1">Découvrir la plateforme</span> <svg><use href="#arrow"/></svg></a>
+      <a class="btn line" href="#contact" data-i18n="hero.cta2">Voir une démonstration</a>
+      <a class="btn line" href="assets/ELYUM-livre-blanc-ETDL-fr.pdf" data-wp="pdf" download data-i18n="hero.cta3">Télécharger le livre blanc</a>
     </div>
   </div>
   <div class="wrap facts fade">
@@ -586,11 +609,49 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
   </div>
 </div>
 
+<!-- 01 POURQUOI ELYUM : atouts, chiffres clés, schéma, comparatif -->
+<section id="pourquoi" aria-labelledby="why-t">
+  <div class="wrap">
+    <div class="label" data-i18n="why.label"><b>01</b> Nos atouts</div>
+    <h2 id="why-t" class="h2 split" data-i18n="why.h2">Pourquoi ELYUM&nbsp;?</h2>
+    <p class="intro fade" data-i18n="why.intro">Quatre raisons de choisir ELYUM.</p>
+    <div class="gov fade">
+      <div style="--c:var(--blue)" data-i18n="why1"><h4>Hébergement 100&nbsp;% européen</h4><p>Dix sites en Europe&nbsp;: vos données restent en Europe.</p></div>
+      <div style="--c:var(--lavender)" data-i18n="why2"><h4>Sécurité post-quantique</h4><p>Une cryptographie conçue pour résister aux ordinateurs quantiques de demain.</p></div>
+      <div style="--c:var(--green)" data-i18n="why3"><h4>Actifs tokenisés conformes</h4><p>Un registre permissionné, conçu pour la finance réglementée&nbsp;: seuls des participants identifiés y accèdent.</p></div>
+      <div style="--c:var(--orange)" data-i18n="why4"><h4>Infrastructure financière souveraine</h4><p>Une technologie propriétaire, conçue et opérée en Europe.</p></div>
+    </div>
+    <div class="invest-grid fade">
+      <div style="--c:var(--blue)"><strong data-count="10">0</strong><span data-i18n="kf1">Sites d'hébergement européens</span></div>
+      <div style="--c:var(--lavender)"><strong data-i18n="kf2n">99,99&nbsp;%</strong><span data-i18n="kf2">Disponibilité visée</span></div>
+      <div style="--c:var(--green)"><strong data-count="100" data-suffix="&nbsp;%">0</strong><span data-i18n="kf3">Données hébergées en Europe</span></div>
+      <div style="--c:var(--orange)"><strong>24/7</strong><span data-i18n="kf4">Infrastructure surveillée</span></div>
+    </div>
+    <h3 class="why-sub fade" data-i18n="how.h">Comment ça marche</h3>
+    <ol class="flow fade">
+      <li style="--c:var(--blue)" data-i18n="how1"><h4>Un document ou un actif</h4><p>Un document officiel, un paiement ou un actif dont il faut prouver l'authenticité.</p></li>
+      <li style="--c:var(--lavender)" data-i18n="how2"><h4>Un token sur E.T.D.L</h4><p>E.T.D.L émet un token qui atteste son existence à un instant précis.</p></li>
+      <li style="--c:var(--green)" data-i18n="how3"><h4>Validé en Europe</h4><p>Les dix sites européens le valident par consensus ZK, avec une cryptographie post-quantique.</p></li>
+      <li style="--c:var(--orange)" data-i18n="how4"><h4>Une preuve vérifiable</h4><p>Chaque participant peut vérifier la preuve, aujourd'hui comme dans trente ans.</p></li>
+    </ol>
+    <h3 class="why-sub fade" data-i18n="cmp.h">ELYUM face aux blockchains publiques</h3>
+    <table class="cmp fade">
+      <thead><tr><th scope="col" data-i18n="cmp.c1">Critère</th><th scope="col">ELYUM</th><th scope="col" data-i18n="cmp.c3">Blockchain publique</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" data-i18n="cmp1">Hébergement européen</th><td class="y" data-i18n="cmp.yes">Oui</td><td class="n" data-i18n="cmp.no">Non</td></tr>
+        <tr><th scope="row" data-i18n="cmp2">Gouvernance souveraine</th><td class="y" data-i18n="cmp.yes">Oui</td><td class="n" data-i18n="cmp.no">Non</td></tr>
+        <tr><th scope="row" data-i18n="cmp3">Conformité réglementaire</th><td class="y" data-i18n="cmp.yes">Oui</td><td class="p" data-i18n="cmp.part">Partielle</td></tr>
+        <tr><th scope="row" data-i18n="cmp4">Sécurité post-quantique</th><td class="y" data-i18n="cmp.yes">Oui</td><td class="p" data-i18n="cmp.var">Variable</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <!-- 01 ETDL -->
 <section id="etdl" aria-labelledby="etdl-t">
   <div class="wrap sticky-grid">
     <div class="left">
-      <div class="label" data-i18n="s1.label"><b>01</b> La solution</div>
+      <div class="label" data-i18n="s1.label"><b>02</b> La solution</div>
       <h2 id="etdl-t" class="h2 split" data-i18n="s1.h2">Une preuve qu'on ne peut pas contester.</h2>
       <p class="intro fade" data-i18n="s1.intro">E.T.D.L est un registre distribué permissionné, de couche 1 et 2. Il protège les données des institutions financières et des dépositaires de données sensibles, et leur donne une valeur probante.</p>
     </div>
@@ -620,7 +681,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
   <div class="wrap net-grid">
     <div class="fade"><svg id="euromap" viewBox="0 0 620 440" role="img" aria-label="E.T.D.L : 10 nœuds / nodes"></svg></div>
     <div>
-      <div class="label" data-i18n="s2.label"><b>02</b> Architecture</div>
+      <div class="label" data-i18n="s2.label"><b>03</b> Architecture</div>
       <h2 id="net-t" class="h2 split" style="font-size:clamp(2rem,3.6vw,3.1rem)" data-i18n="s2.h2">Dix villes, un seul registre.</h2>
       <p class="intro fade" style="font-size:1.05rem" data-i18n="s2.intro">Chaque site participe au consensus. Si l'un tombe, les neuf autres continuent.</p>
       <ul class="cities fade" id="cityList"></ul>
@@ -653,7 +714,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     <div class="hs-pin">
       <div class="wrap hs-head">
         <div>
-          <div class="label" data-i18n="s3.label"><b>03</b> Comprendre</div>
+          <div class="label" data-i18n="s3.label"><b>04</b> Comprendre</div>
           <h2 id="tok-t" class="h2 split" data-i18n="s3.h2">Qu'est-ce qu'un token&nbsp;?</h2>
         </div>
         <div class="hs-bar" aria-hidden="true"><i id="hsBar"></i></div>
@@ -673,9 +734,10 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 <!-- 04 OFFRES (bloc clair) -->
 <section class="light" id="offres" aria-labelledby="off-t">
   <div class="wrap">
-    <div class="label" data-i18n="s4.label"><b>04</b> Produits &amp; services</div>
+    <div class="label" data-i18n="s4.label"><b>05</b> Produits &amp; services</div>
     <h2 id="off-t" class="h2 split" data-i18n="s4.h2">Des tokens par lots de 10&nbsp;millions.</h2>
-    <p class="intro fade" data-i18n="s4.intro">Plus le volume est important, plus le prix unitaire baisse. Nous accompagnons aussi les équipes qui découvrent le Web3.</p>
+    <p class="intro fade" data-i18n="s4.lead">ELYUM propose une solution informatique capable de prouver l'authenticité de documents numériques, par exemple pour valider des paiements sur Internet ou certifier des documents officiels, afin de les protéger face aux risques liés à l'intelligence artificielle et à l'informatique quantique.</p>
+    <p class="intro fade" style="margin-top:1rem" data-i18n="s4.intro">Plus le volume est important, plus le prix unitaire baisse. Nous accompagnons aussi les équipes qui découvrent le Web3.</p>
     <div class="offers">
       <article class="offer fade" style="--c:var(--blue)">
         <span class="k" data-i18n="o1.k">Lot standard</span>
@@ -716,11 +778,11 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 <!-- 05 INVESTIR -->
 <section id="investir" aria-labelledby="inv-t">
   <div class="wrap">
-    <div class="label" style="--c:var(--orange)" data-i18n="s5.label"><b>05</b> Investir</div>
+    <div class="label" style="--c:var(--orange)" data-i18n="s5.label"><b>06</b> Investir</div>
     <h2 id="inv-t" class="h2 split" data-i18n="s5.h2">Prenez part au passage à l'échelle.</h2>
     <p class="intro fade" data-i18n="s5.intro">La tokenisation des actifs et l'euro numérique vont transformer l'infrastructure financière européenne. E.T.D.L est conçu pour ce moment.</p>
     <div class="invest-grid fade">
-      <div style="--c:var(--orange)"><strong>&gt;&nbsp;200&nbsp;%</strong><span data-i18n="k1">Objectif de rentabilité sur 7&nbsp;ans*</span></div>
+      <div style="--c:var(--orange)"><strong><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></strong><span data-i18n="k1">Objectif de croissance à long terme basé sur le développement progressif de l'écosystème*</span></div>
       <div style="--c:var(--blue)"><strong data-count="10">0</strong><span data-i18n="k2">Sites européens interconnectés</span></div>
       <div style="--c:var(--lavender)"><strong>L1+L2</strong><span data-i18n="k3">Une architecture permissionnée multi-token</span></div>
       <div style="--c:var(--green)"><strong data-count="100" data-suffix="&nbsp;%">0</strong><span data-i18n="k4">Une infrastructure hébergée en Europe</span></div>
@@ -734,7 +796,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
   <div class="wrap">
     <div class="about-grid">
       <div>
-        <div class="label" data-i18n="s6.label"><b>06</b> La société</div>
+        <div class="label" data-i18n="s6.label"><b>07</b> La société</div>
         <h2 id="ab-t" class="h2 split" data-i18n="s6.h2">ELYUM, innovation en hautes technologies.</h2>
       </div>
       <div>
@@ -759,13 +821,18 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
       <div style="--c:var(--orange)" data-i18n="tl2"><time datetime="2025-10-31">31 octobre 2025</time><h4>Immatriculation</h4><p>Inscription au registre du commerce, avec un capital de 10&nbsp;000&nbsp;€.</p></div>
       <div style="--c:var(--blue)" data-i18n="tl3"><time>Aujourd'hui</time><h4>Passage à l'échelle</h4><p>Développement d'E.T.D.L et ouverture aux investisseurs.</p></div>
     </div>
+
+    <div class="partners fade">
+      <h3 data-i18n="par.h">Partenaires et collaborations</h3>
+      <ul><li>civiq hub</li></ul>
+    </div>
   </div>
 </section>
 
 <!-- 07 EQUIPE -->
 <section id="equipe" aria-labelledby="team-t">
   <div class="wrap">
-    <div class="label" data-i18n="s7.label"><b>07</b> Équipe</div>
+    <div class="label" data-i18n="s7.label"><b>08</b> Équipe</div>
     <h2 id="team-t" class="h2 split" data-i18n="s7.h2">Les personnes derrière E.T.D.L</h2>
     <div class="founder fade" style="margin-top:3rem">
       <div>
@@ -792,7 +859,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
   <div class="wrap">
     <div class="hq-head">
       <div>
-        <div class="label" data-i18n="hq.label"><b>08</b> Siège social</div>
+        <div class="label" data-i18n="hq.label"><b>09</b> Siège social</div>
         <span class="hq-tag" data-i18n="hq.tag">Projet en cours</span>
         <h2 id="hq-t" class="h2 split" data-i18n="hq.h2">Notre futur siège social</h2>
         <p class="intro fade" data-i18n="hq.intro">Notre projet : installer ELYUM au cœur de Montpellier, place de la Comédie, dans un immeuble de caractère pensé pour accueillir nos équipes, nos partenaires et nos investisseurs.</p>
@@ -820,7 +887,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 <!-- 09 ACTUALITES -->
 <section id="actualites" aria-labelledby="news-t" style="background:var(--ink-2)">
   <div class="wrap">
-    <div class="label" data-i18n="s8.label"><b>09</b> Actualités</div>
+    <div class="label" data-i18n="s8.label"><b>10</b> Actualités</div>
     <h2 id="news-t" class="h2 split" data-i18n="s8.h2">DLT, tokenisation, actifs réels.</h2>
     <div class="rows">
       <div class="row fade" style="--c:var(--blue)"><span class="meta">31.10.2025<br>ELYUM</span><div data-i18n="n1"><h3>ELYUM est immatriculée</h3><p>La SAS rejoint le registre du commerce et lance le développement d'E.T.D.L.</p></div><span></span></div>
@@ -834,7 +901,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 <!-- 09 CARRIERES -->
 <section id="carrieres" aria-labelledby="job-t">
   <div class="wrap">
-    <div class="label" data-i18n="s9.label"><b>10</b> Carrières</div>
+    <div class="label" data-i18n="s9.label"><b>11</b> Carrières</div>
     <h2 id="job-t" class="h2 split" data-i18n="s9.h2">Rejoignez une équipe qui construit à long terme.</h2>
     <div class="rows">
       <a class="row fade" data-poste="j1" aria-haspopup="dialog" style="--c:var(--lavender)" href="mailto:recrutement@elyum.eu?subject=Candidature%20%3A%20Ing%C3%A9nieur%20architecture%20MCP%20et%20IA"><span class="meta" data-i18n="jm.tech">Technique</span><div data-i18n="j1"><h3>Ingénieur·e architecture MCP &amp; IA</h3><p>Concevoir les architectures d'agents IA et les intégrations MCP.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
@@ -885,7 +952,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 <section id="faq" aria-labelledby="faq-t" style="background:var(--ink-2)">
   <div class="wrap faq-grid">
     <div>
-      <div class="label" data-i18n="s10.label"><b>11</b> FAQ</div>
+      <div class="label" data-i18n="s10.label"><b>12</b> FAQ</div>
       <h2 id="faq-t" class="h2 split" style="font-size:clamp(2rem,3.6vw,3.1rem)" data-i18n="s10.h2">Questions fréquentes</h2>
     </div>
     <div class="faq fade">
@@ -893,6 +960,10 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
       <details><summary data-i18n="q2">Quelles sont les différentes solutions du marché&#8239;?</summary><div class="ans"><div><p data-i18n="a2">Il existe trois grandes familles. Les blockchains publiques, comme Ethereum et ses couches 2. Les registres permissionnés, réservés à des participants identifiés, comme Hyperledger ou Corda. Et les infrastructures portées par les banques centrales. E.T.D.L est un registre permissionné : il se distingue par sa résistance post-quantique, son consensus ZK et son hébergement européen.</p></div></div></details>
       <details><summary data-i18n="q3">Stablecoin ou monnaie numérique de banque centrale&#8239;: quelle différence&#8239;?</summary><div class="ans"><div><p data-i18n="a3">Un stablecoin est émis par une entreprise privée et adossé à des réserves. Sa solidité dépend de ces réserves et de l'émetteur. Une monnaie numérique de banque centrale, comme le projet d'euro numérique, est une créance directe sur la banque centrale : c'est de la monnaie publique, sans risque de contrepartie privée.</p></div></div></details>
       <details><summary data-i18n="q4">Pourquoi parler de post-quantique dès maintenant&#8239;?</summary><div class="ans"><div><p data-i18n="a4">Des données signées aujourd'hui doivent rester probantes pendant des décennies. Si la cryptographie qui les protège tombe d'ici là, la preuve tombe avec elle. Il faut donc anticiper.</p></div></div></details>
+      <details><summary data-i18n="q6">À qui s'adresse ELYUM&#8239;?</summary><div class="ans"><div><p data-i18n="a6">Aux institutions financières, aux PSP et aux FinTech, ainsi qu'aux dépositaires de données sensibles&#8239;: santé, défense, spatial, énergie. E.T.D.L permet aussi de tokeniser des actifs réels.</p></div></div></details>
+      <details><summary data-i18n="q7">Où sont hébergées les données&#8239;?</summary><div class="ans"><div><p data-i18n="a7">En Europe, sur dix sites interconnectés hébergés chez OVHcloud. Les données restent en Europe.</p></div></div></details>
+      <details><summary data-i18n="q8">Quels sont les cas d'usage&#8239;?</summary><div class="ans"><div><p data-i18n="a8">Certifier des documents officiels, valider des paiements sur Internet, émettre des titres financiers tokenisés, tokeniser des actifs réels et donner une valeur probante à des données sensibles.</p></div></div></details>
+      <details><summary data-i18n="q9">Comment rejoindre l'écosystème&#8239;?</summary><div class="ans"><div><p data-i18n="a9">Écrivez-nous avec le formulaire ci-dessous en indiquant votre profil. Nous vous proposons une démonstration et étudions avec vous votre accès au registre.</p></div></div></details>
       <details><summary data-i18n="q5">Comment investir dans ELYUM&#8239;?</summary><div class="ans"><div><p data-i18n="a5">Remplissez le formulaire ci-dessous. Nous vous recontactons pour organiser un rendez-vous avec notre banquier d'affaires et vous présenter le projet.</p></div></div></details>
     </div>
   </div>
@@ -902,7 +973,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 <section class="contact" id="contact" aria-labelledby="ct-t">
   <div class="wrap contact-grid">
     <div>
-      <div class="label" data-i18n="s11.label"><b>12</b> Investisseurs &amp; contact</div>
+      <div class="label" data-i18n="s11.label"><b>13</b> Investisseurs &amp; contact</div>
       <h2 id="ct-t" class="h2 split" data-i18n="s11.h2">Parlons de votre projet.</h2>
       <form id="form" class="fade" style="margin-top:3rem" novalidate>
         <div class="pair">
