@@ -55,7 +55,6 @@ s'ajoute ici dans la PR qui l'introduit (agent `@elyum-web-traducteur`).
 | conforme, conformité réglementaire | compliant, regulatory compliance | konform, regulatorische Konformität | conforme, conformità normativa | conforme, cumplimiento normativo | conform, naleving van regelgeving | conforme, conformidade regulamentar | в рамках регулирования, соответствие требованиям регуляторов | 合规, 监管合规 | 規制に準拠した, 規制への準拠 |
 | finance réglementée | regulated finance | regulierter Finanzsektor | finanza regolamentata | finanzas reguladas | gereguleerde financiële sector | finanças reguladas | регулируемые финансы | 受监管的金融 | 規制下の金融 |
 | hébergement, hébergé (en Europe) | hosting, hosted | Hosting, gehostet | hosting, ospitato | alojamiento, alojado | hosting, gehost | alojamento, alojado | хостинг, размещён | 托管 | ホスティング, ホストされた |
-| disponibilité visée | target availability | angestrebte Verfügbarkeit | disponibilità obiettivo | disponibilidad objetivo | beoogde beschikbaarheid | disponibilidade visada | целевая доступность | 目标可用性 | 目標可用性 |
 | démonstration (démo) | demo | Demo | demo | demostración | demo | demonstração | демонстрация | 演示 | デモ |
 | livre blanc | white paper | Whitepaper | white paper | libro blanco | whitepaper | livro branco | White paper | 白皮书 | ホワイトペーパー |
 | mentions légales | legal notice | Impressum | note legali | aviso legal | juridische informatie | informações legais | правовая информация | 法律声明 | 法的情報 |
@@ -66,10 +65,9 @@ s'ajoute ici dans la PR qui l'introduit (agent `@elyum-web-traducteur`).
 | SAS (forme juridique, non traduite) | SAS (simplified joint-stock company) | SAS (vereinfachte Aktiengesellschaft) | SAS (società per azioni semplificata) | SAS (sociedad por acciones simplificada) | SAS (vereenvoudigde naamloze vennootschap) | SAS (sociedade por ações simplificada) | SAS (упрощённое акционерное общество) | SAS（简化股份公司） | SAS（簡易株式会社） |
 | Directeur Général (titre) | Managing Director | Geschäftsführer | Direttore Generale | Director General | algemeen directeur | Diretor-Geral | генеральный директор | 总经理 | 代表取締役 |
 
-Pourcentages : dans la rangée de chiffres clés, le compteur (`data-suffix="&nbsp;%"`) affiche « 100 % » avec une
-espace insécable dans **toutes** les langues ; un pourcentage écrit à côté (`kf2n`) suit donc la même forme
-(`99.99&nbsp;%`, `99,99&nbsp;%`) pour que la rangée reste homogène. Dans un texte courant, chaque langue garde son usage
-(`100%` en anglais, italien, néerlandais, portugais, chinois et japonais ; `100&nbsp;%` en allemand, espagnol, russe).
+Pourcentages : le compteur `data-suffix="&nbsp;%"` affiche « 100 % » avec une espace insécable dans **toutes** les
+langues. Dans un texte courant, chaque langue garde son usage (`100%` en anglais, italien, néerlandais, portugais,
+chinois et japonais ; `100&nbsp;%` en allemand, espagnol, russe).
 
 Chinois et japonais : une espace sépare toujours un mot latin (ELYUM, E.T.D.L, ZK, OVHcloud, IT, PDF) des caractères
 voisins (`ELYUM を選ぶ`, `E.T.D.L 上的代币`), comme partout ailleurs sur le site.
