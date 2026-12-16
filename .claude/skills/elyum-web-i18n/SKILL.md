@@ -49,6 +49,23 @@ s'ajoute ici dans la PR qui l'introduit (agent `@elyum-web-traducteur`).
 | Zero Trust, « zéro confiance » | Zero Trust | Zero Trust | Zero Trust | Zero Trust | Zero Trust | Zero Trust | Zero Trust | 零信任 | ゼロトラスト |
 | post-quantique | post-quantum | Post-Quanten- | post-quantistico | poscuántico | post-kwantum | pós-quântico | постквантовый | 后量子 | 耐量子 |
 | souveraineté | sovereignty | Souveränität | sovranità | soberanía | soevereiniteit | soberania | суверенитет | 主权 | 主権 |
+| souverain (adj.) | sovereign | souverän | sovrano | soberano | soeverein | soberano | суверенный | 主权 | 主権型（titre principal : 欧州主権の） |
+| actifs réels | real-world assets | Realwerte | asset reali | activos reales | reële activa | ativos reais | реальные активы | 现实资产 | 実物資産 |
+| permissionné | permissioned | genehmigungsbasiert | permissioned | permisionado | permissioned | permissionado | разрешительный | 许可型 | 許可型 |
+| conforme, conformité réglementaire | compliant, regulatory compliance | konform, regulatorische Konformität | conforme, conformità normativa | conforme, cumplimiento normativo | conform, naleving van regelgeving | conforme, conformidade regulamentar | в рамках регулирования, соответствие требованиям регуляторов | 合规, 监管合规 | 規制に準拠した, 規制への準拠 |
+| finance réglementée | regulated finance | regulierter Finanzsektor | finanza regolamentata | finanzas reguladas | gereguleerde financiële sector | finanças reguladas | регулируемые финансы | 受监管的金融 | 規制下の金融 |
+| hébergement, hébergé (en Europe) | hosting, hosted | Hosting, gehostet | hosting, ospitato | alojamiento, alojado | hosting, gehost | alojamento, alojado | хостинг, размещён | 托管 | ホスティング, ホストされた |
+| disponibilité visée | target availability | angestrebte Verfügbarkeit | disponibilità obiettivo | disponibilidad objetivo | beoogde beschikbaarheid | disponibilidade visada | целевая доступность | 目标可用性 | 目標可用性 |
+| démonstration (démo) | demo | Demo | demo | demostración | demo | demonstração | демонстрация | 演示 | デモ |
+| livre blanc | white paper | Whitepaper | white paper | libro blanco | whitepaper | livro branco | White paper | 白皮书 | ホワイトペーパー |
+
+Pourcentages : dans la rangée de chiffres clés, le compteur (`data-suffix="&nbsp;%"`) affiche « 100 % » avec une
+espace insécable dans **toutes** les langues ; un pourcentage écrit à côté (`kf2n`) suit donc la même forme
+(`99.99&nbsp;%`, `99,99&nbsp;%`) pour que la rangée reste homogène. Dans un texte courant, chaque langue garde son usage
+(`100%` en anglais, italien, néerlandais, portugais, chinois et japonais ; `100&nbsp;%` en allemand, espagnol, russe).
+
+Chinois et japonais : une espace sépare toujours un mot latin (ELYUM, E.T.D.L, ZK, OVHcloud, IT, PDF) des caractères
+voisins (`ELYUM を選ぶ`, `E.T.D.L 上的代币`), comme partout ailleurs sur le site.
 
 ## Style par langue
 
