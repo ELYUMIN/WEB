@@ -58,6 +58,13 @@ s'ajoute ici dans la PR qui l'introduit (agent `@elyum-web-traducteur`).
 | disponibilité visée | target availability | angestrebte Verfügbarkeit | disponibilità obiettivo | disponibilidad objetivo | beoogde beschikbaarheid | disponibilidade visada | целевая доступность | 目标可用性 | 目標可用性 |
 | démonstration (démo) | demo | Demo | demo | demostración | demo | demonstração | демонстрация | 演示 | デモ |
 | livre blanc | white paper | Whitepaper | white paper | libro blanco | whitepaper | livro branco | White paper | 白皮书 | ホワイトペーパー |
+| mentions légales | legal notice | Impressum | note legali | aviso legal | juridische informatie | informações legais | правовая информация | 法律声明 | 法的情報 |
+| éditeur (du site) | publisher | Herausgeber | editore | editor | uitgever | editor | издатель | 网站发布者 | 運営者 |
+| directeur de la publication | publication director | Verantwortlich für den Inhalt | direttore della pubblicazione | director de la publicación | verantwoordelijke uitgever | diretor da publicação | ответственный за публикацию | 发布负责人 | 発行責任者 |
+| hébergement (du site) | hosting | Hosting | hosting | alojamiento | hosting | alojamento | хостинг | 网站托管 | ホスティング |
+| données personnelles | personal data | personenbezogene Daten | dati personali | datos personales | persoonsgegevens | dados pessoais | персональные данные | 个人数据 | 個人情報 |
+| SAS (forme juridique, non traduite) | SAS (simplified joint-stock company) | SAS (vereinfachte Aktiengesellschaft) | SAS (società per azioni semplificata) | SAS (sociedad por acciones simplificada) | SAS (vereenvoudigde naamloze vennootschap) | SAS (sociedade por ações simplificada) | SAS (упрощённое акционерное общество) | SAS（简化股份公司） | SAS（簡易株式会社） |
+| Directeur Général (titre) | Managing Director | Geschäftsführer | Direttore Generale | Director General | algemeen directeur | Diretor-Geral | генеральный директор | 总经理 | 代表取締役 |
 
 Pourcentages : dans la rangée de chiffres clés, le compteur (`data-suffix="&nbsp;%"`) affiche « 100 % » avec une
 espace insécable dans **toutes** les langues ; un pourcentage écrit à côté (`kf2n`) suit donc la même forme
@@ -79,7 +86,8 @@ coupait en « 分 / 散型台帳 » à 1400 px).
   guillemets « … ». **Exception, les grands titres `.split`** : `&nbsp;` avant `? ! : ;`, car l'espace fine est presque
   invisible dans la police des titres (« Qu'est-ce qu'un token&nbsp;? »).
 - **Termes fixes, jamais traduits** : ELYUM, E.T.D.L, ETDL, DLT, ZK, L1/L2, Pontes, Appia, GINCA, noms des villes du
-  réseau tels qu'ils sont dans `cities`.
+  réseau tels qu'ils sont dans `cities`. Dans les mentions légales : noms de sociétés et de personnes, adresses
+  postales, « RCS Montpellier » et les numéros, e-mails, téléphone restent tels quels.
 - **Langues longues** (de, ru, nl) : vérifier que les boutons et titres tiennent sur téléphone (capture 390 px).
 
 ### Mots longs dans les grands titres (allemand, néerlandais, russe)
