@@ -66,6 +66,10 @@ espace insécable dans **toutes** les langues ; un pourcentage écrit à côté 
 
 Chinois et japonais : une espace sépare toujours un mot latin (ELYUM, E.T.D.L, ZK, OVHcloud, IT, PDF) des caractères
 voisins (`ELYUM を選ぶ`, `E.T.D.L 上的代币`), comme partout ailleurs sur le site.
+Exception : dans un **titre `.split`** (découpé caractère par caractère), chaque espace ajoute un point de coupure ;
+vérifier la coupure en capture à 1400 et 390 px avant d'en ajouter. `why.h2` ja reste `なぜELYUMなのか？` (avec espaces,
+« か？ » partait seul à la ligne à 390 px) et `hero.h1` ja garde `欧州の主権型分散台帳` (avec 分散型台帳, le mot se
+coupait en « 分 / 散型台帳 » à 1400 px).
 
 ## Style par langue
 
