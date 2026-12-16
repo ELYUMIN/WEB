@@ -268,7 +268,6 @@ section{position:relative;padding:clamp(90px,12vw,170px) 0}
 .invest-grid strong{display:block;font:600 clamp(2.8rem,5vw,4.6rem)/1 var(--t);letter-spacing:-.05em;color:var(--c);margin-bottom:.9rem}
 .invest-grid span{font-size:.95rem;color:var(--muted)}
 .invest-grid svg.up{width:.8em;height:.8em;transform:rotate(-45deg)}
-.invest-grid.kf-deux{grid-template-columns:repeat(2,1fr)} /* chiffres clés de « Pourquoi ELYUM » */
 /* Pourquoi ELYUM : schéma en 4 étapes et comparatif */
 .why-sub{font:600 clamp(1.4rem,2.4vw,2rem)/1.2 var(--t);letter-spacing:-.03em;margin:6rem 0 0}
 .flow{list-style:none;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;counter-reset:fl}
@@ -622,9 +621,11 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
       <div style="--c:var(--green)" data-i18n="why3"><h4>Actifs tokenisés conformes</h4><p>Un registre permissionné, conçu pour la finance réglementée&nbsp;: seuls des participants identifiés y accèdent.</p></div>
       <div style="--c:var(--orange)" data-i18n="why4"><h4>Infrastructure financière souveraine</h4><p>Une technologie propriétaire, conçue et opérée en Europe.</p></div>
     </div>
-    <div class="invest-grid kf-deux fade">
+    <div class="invest-grid fade">
       <div style="--c:var(--blue)"><strong data-count="10">0</strong><span data-i18n="kf1">Sites d'hébergement européens</span></div>
+      <div style="--c:var(--lavender)"><strong data-i18n="kf2n">99,99&nbsp;%</strong><span data-i18n="kf2">Disponibilité visée</span></div>
       <div style="--c:var(--green)"><strong data-count="100" data-suffix="&nbsp;%">0</strong><span data-i18n="kf3">Données hébergées en Europe</span></div>
+      <div style="--c:var(--orange)"><strong>24/7</strong><span data-i18n="kf4">Infrastructure surveillée</span></div>
     </div>
     <h3 class="why-sub fade" data-i18n="how.h">Comment ça marche</h3>
     <ol class="flow fade">
