@@ -320,6 +320,19 @@ section{position:relative;padding:clamp(90px,12vw,170px) 0}
 .timeline p{font-size:.93rem;color:var(--muted)}
 @media (max-width:700px){.timeline{grid-template-columns:1fr}}
 
+/* Veille : cartes de sujets (fond clair) */
+.vl-meta{display:inline-block;margin-top:1.5rem;font:500 .78rem/1 var(--t);letter-spacing:.1em;text-transform:uppercase;color:#5f6b73}
+.vl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:3rem}
+.vl-card{background:var(--white);border:1px solid #e4e8ea;border-top:3px solid var(--c);border-radius:var(--r);padding:1.8rem}
+.vl-tag{display:flex;align-items:center;gap:.5rem;font:500 .75rem/1 var(--t);letter-spacing:.1em;text-transform:uppercase;color:#4b5760}
+.vl-tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.vl-card h3{font-size:1.25rem;line-height:1.25;margin:.9rem 0 .6rem}
+.vl-card p{font-size:.95rem;color:#4b5760;margin:0 0 .8rem}
+.vl-card p.vl-lec{color:var(--ink);margin:0;padding-top:.8rem;border-top:1px solid #e4e8ea}
+.vl-fil{margin:3rem 0 0;max-width:46rem;font:500 clamp(1.2rem,2.2vw,1.6rem)/1.4 var(--t);letter-spacing:-.02em}
+.vl-fil em{font-style:normal;color:var(--blue)}
+@media (max-width:760px){.vl-grid{grid-template-columns:1fr}.vl-card{padding:1.4rem}}
+
 /* Équipe : tuiles de couleur */
 .founder{display:block;padding:2.5rem 0 3.5rem;border-bottom:1px solid var(--line);margin-bottom:3rem}
 .mono{display:grid;place-items:center;width:150px;height:150px;border-radius:50% 50% 50% 8px;background:var(--blue);color:var(--ink);font:600 3rem/1 var(--t);letter-spacing:-.04em}
@@ -898,10 +911,31 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
   </div>
 </section>
 
+<!-- 11 VEILLE : sujets suivis et lecture d'ELYUM (synthèse de la veille, sans chiffres ni noms de tiers) -->
+<section class="light" id="veille" aria-labelledby="vl-t">
+  <div class="wrap">
+    <div class="label" data-i18n="vl.label"><b>11</b> Veille</div>
+    <h2 id="vl-t" class="h2 split" data-i18n="vl.h2">Ce qui change pour la finance européenne</h2>
+    <p class="intro fade" data-i18n="vl.intro">Nous suivons au quotidien les débats sur la monnaie, les registres distribués et la sécurité numérique. Voici les sujets qui comptent pour une infrastructure européenne, et notre lecture.</p>
+    <span class="vl-meta" data-i18n="vl.meta">Synthèse de décembre 2026</span>
+    <div class="vl-grid">
+      <article class="vl-card fade" style="--c:var(--blue)"><span class="vl-tag" data-i18n="vl1t">Tokenisation</span><div data-i18n="vl1"><h3>La monnaie de banque centrale arrive sur les registres distribués</h3><p>Avec Pontes, l'Eurosystème règle des transactions sur registres distribués en monnaie de banque centrale, et le programme Appia prépare la suite. Les premières émissions réelles d'obligations numériques ont eu lieu.</p><p class="vl-lec"><b>Notre lecture&nbsp;:</b> la tokenisation prend de la valeur quand elle se relie à la monnaie publique et au cadre réglementé. E.T.D.L est conçu pour cela&nbsp;: permissionné, hébergé en Europe.</p></div></article>
+      <article class="vl-card fade" style="--c:var(--yellow)"><span class="vl-tag" data-i18n="vl2t">Euro numérique</span><div data-i18n="vl2"><h3>Un accord politique, et un mécanisme plutôt qu'un chiffre</h3><p>L'accord européen de décembre 2026 ne grave pas de plafond de détention dans le marbre&nbsp;: il confie au Conseil et à la BCE des plafonds révisables. Un pilote est prévu à partir de 2027.</p><p class="vl-lec"><b>Notre lecture&nbsp;:</b> une monnaie publique numérique est d'abord une affaire de gouvernance. Des règles révisables exigent des décisions transparentes et traçables.</p></div></article>
+      <article class="vl-card fade" style="--c:var(--lavender)"><span class="vl-tag" data-i18n="vl3t">Stablecoins</span><div data-i18n="vl3"><h3>MiCA s'applique pleinement, et sa révision est déjà ouverte</h3><p>La période transitoire s'achève. Le débat porte désormais sur les réserves, l'émission multiple et la place des stablecoins en dollar, prolongement numérique d'une puissance monétaire extérieure.</p><p class="vl-lec"><b>Notre lecture&nbsp;:</b> des instruments en euro et régulés ont besoin d'infrastructures européennes pour ne pas dépendre de choix faits ailleurs.</p></div></article>
+      <article class="vl-card fade" style="--c:var(--red)"><span class="vl-tag" data-i18n="vl4t">Post-quantique</span><div data-i18n="vl4"><h3>La migration vers la cryptographie post-quantique s'accélère</h3><p>Fin 2026, de grands acteurs du numérique ont appelé ensemble à migrer. Les autorités fixent le cap&nbsp;: premières exigences de l'ANSSI en 2027, échéance européenne en 2030 pour les usages les plus sensibles.</p><p class="vl-lec"><b>Notre lecture&nbsp;:</b> une preuve inscrite aujourd'hui doit rester vérifiable dans trente ans. E.T.D.L intègre la cryptographie post-quantique dès sa conception.</p></div></article>
+      <article class="vl-card fade" style="--c:var(--green)"><span class="vl-tag" data-i18n="vl5t">Souveraineté</span><div data-i18n="vl5"><h3>Souveraineté numérique&nbsp;: des étiquettes aux choix techniques</h3><p>L'Europe dépend largement de fournisseurs numériques non européens, et l'étiquette «&nbsp;cloud souverain&nbsp;» recouvre parfois des technologies soumises à des lois extraterritoriales.</p><p class="vl-lec"><b>Notre lecture&nbsp;:</b> la souveraineté se juge à l'infrastructure réelle&nbsp;: où sont les serveurs, qui les opère, quel droit s'applique. E.T.D.L s'appuie sur dix sites en Europe.</p></div></article>
+      <article class="vl-card fade" style="--c:var(--azur)"><span class="vl-tag" data-i18n="vl6t">Paiements</span><div data-i18n="vl6"><h3>Les paiements européens cherchent leur autonomie</h3><p>Wero passe du paiement entre particuliers au commerce, et plusieurs solutions nationales s'allient pour devenir interopérables. Les commerçants restent le point dur.</p><p class="vl-lec"><b>Notre lecture&nbsp;:</b> l'interopérabilité ne suffit pas. La souveraineté se joue aussi dans l'infrastructure de règlement, de bout en bout.</p></div></article>
+      <article class="vl-card fade" style="--c:var(--orange)"><span class="vl-tag" data-i18n="vl7t">Fraude et conformité</span><div data-i18n="vl7"><h3>La fraude ne force plus les systèmes, elle manipule les personnes</h3><p>Les escroqueries au faux conseiller bancaire progressent, et une fraude organisée en réseau reste invisible depuis un seul établissement. Le règlement DORA place les prestataires critiques sous surveillance.</p><p class="vl-lec"><b>Notre lecture&nbsp;:</b> la détection gagnerait à être mutualisée. Un registre partagé entre participants identifiés, qui vérifie sans exposer les données, est une piste sérieuse.</p></div></article>
+      <article class="vl-card fade" style="--c:var(--pink)"><span class="vl-tag" data-i18n="vl8t">IA et agents</span><div data-i18n="vl8"><h3>Quand un agent paie à votre place, qui a décidé&#8239;?</h3><p>Les agents d'IA commencent à acheter et à payer pour leurs utilisateurs. Une autorisation valide ne garantit pas que la décision prise soit la bonne.</p><p class="vl-lec"><b>Notre lecture&nbsp;:</b> il faudra prouver qui a donné quel mandat, et quand. C'est ce que sait faire un registre&nbsp;: une trace vérifiable et infalsifiable.</p></div></article>
+    </div>
+    <p class="vl-fil fade" data-i18n="vl.fil">Le fil commun&nbsp;: <em>qui décide, et comment&#8239;?</em> Des règles claires, des participants identifiés et des preuves vérifiables par tous.</p>
+  </div>
+</section>
+
 <!-- 09 CARRIERES -->
 <section id="carrieres" aria-labelledby="job-t">
   <div class="wrap">
-    <div class="label" data-i18n="s9.label"><b>11</b> Carrières</div>
+    <div class="label" data-i18n="s9.label"><b>12</b> Carrières</div>
     <h2 id="job-t" class="h2 split" data-i18n="s9.h2">Rejoignez une équipe qui construit à long terme.</h2>
     <div class="rows">
       <a class="row fade" data-poste="j1" aria-haspopup="dialog" style="--c:var(--lavender)" href="mailto:recrutement@elyum.eu?subject=Candidature%20%3A%20Ing%C3%A9nieur%20architecture%20MCP%20et%20IA"><span class="meta" data-i18n="jm.tech">Technique</span><div data-i18n="j1"><h3>Ingénieur·e architecture MCP &amp; IA</h3><p>Concevoir les architectures d'agents IA et les intégrations MCP.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
@@ -952,7 +986,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 <section id="faq" aria-labelledby="faq-t" style="background:var(--ink-2)">
   <div class="wrap faq-grid">
     <div>
-      <div class="label" data-i18n="s10.label"><b>12</b> FAQ</div>
+      <div class="label" data-i18n="s10.label"><b>13</b> FAQ</div>
       <h2 id="faq-t" class="h2 split" style="font-size:clamp(2rem,3.6vw,3.1rem)" data-i18n="s10.h2">Questions fréquentes</h2>
     </div>
     <div class="faq fade">
@@ -973,7 +1007,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
 <section class="contact" id="contact" aria-labelledby="ct-t">
   <div class="wrap contact-grid">
     <div>
-      <div class="label" data-i18n="s11.label"><b>13</b> Investisseurs &amp; contact</div>
+      <div class="label" data-i18n="s11.label"><b>14</b> Investisseurs &amp; contact</div>
       <h2 id="ct-t" class="h2 split" data-i18n="s11.h2">Parlons de votre projet.</h2>
       <form id="form" class="fade" style="margin-top:3rem" novalidate>
         <div class="pair">
@@ -1016,7 +1050,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
         <a class="btn line" href="https://www.linkedin.com/company/elyum-innovation/" target="_blank" rel="noopener">LinkedIn <svg><use href="#arrow"/></svg></a>
       </div>
       <div><h4>Solution</h4><ul><li><a href="#etdl">E.T.D.L</a></li><li><a href="#comprendre" data-i18n="fl.und">Comprendre</a></li><li><a href="#offres" data-i18n="nav.offers">Offres</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h4 data-i18n="nav.company">Société</h4><ul><li><a href="#apropos" data-i18n="fl.about">À propos</a></li><li><a href="#equipe" data-i18n="fl.team">Équipe</a></li><li><a href="#siege" data-i18n="fl.hq">Siège social</a></li><li><a href="#actualites" data-i18n="nav.news">Actualités</a></li><li><a href="#carrieres" data-i18n="nav.careers">Carrières</a></li></ul></div>
+      <div><h4 data-i18n="nav.company">Société</h4><ul><li><a href="#apropos" data-i18n="fl.about">À propos</a></li><li><a href="#equipe" data-i18n="fl.team">Équipe</a></li><li><a href="#siege" data-i18n="fl.hq">Siège social</a></li><li><a href="#actualites" data-i18n="nav.news">Actualités</a></li><li><a href="#veille" data-i18n="fl.watch">Veille</a></li><li><a href="#carrieres" data-i18n="nav.careers">Carrières</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="#contact" data-i18n="fl.inv">Investisseurs</a></li><li><a href="mailto:contact@elyum.eu">contact@elyum.eu</a></li><li><a href="tel:+33676958198">+33 (0)6 76 95 81 98</a></li><li><a href="livre-blanc.html" data-wp="html" data-i18n="fl.wp">Livre blanc</a></li><li><a href="#mentions" data-i18n="fl.legal">Mentions légales</a></li></ul></div>
     </div>
     <details class="legal" id="mentions">
