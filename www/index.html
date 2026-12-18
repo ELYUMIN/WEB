@@ -311,11 +311,12 @@ section{position:relative;padding:clamp(90px,12vw,170px) 0}
 .value:hover h3,.value:hover p{color:var(--ink)}
 .value:hover h3{transform:translateX(1rem)}
 @media (max-width:700px){.value{grid-template-columns:1fr;gap:.4rem}}
-.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:2.5rem 2rem;margin-top:5rem;position:relative}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem 2rem;margin-top:5rem;position:relative}
 /* Le trait relie les points de chaque ligne : il est porté par chaque étape (la frise peut passer sur plusieurs lignes) */
 .timeline div{position:relative;padding-top:2.2rem}
 .timeline div::after{content:"";position:absolute;top:7px;left:0;right:-2rem;height:1px;background:var(--line)}
 .timeline div:last-child::after{right:0}
+@media (min-width:1101px){.timeline div:nth-child(4n)::after{right:0}}
 .timeline div::before{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--ink);border:2px solid var(--c);z-index:1}
 .timeline time{font:500 .8rem/1 var(--t);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
 .timeline h4{font-size:1.2rem;margin:.7rem 0 .4rem}
@@ -835,8 +836,9 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     <div class="timeline fade">
       <div style="--c:var(--red)" data-i18n="tl1"><time datetime="2025-10-29">29 octobre 2025</time><h4>Début d'activité</h4><p>ELYUM SAS démarre son activité.</p></div>
       <div style="--c:var(--orange)" data-i18n="tl2"><time datetime="2025-10-31">31 octobre 2025</time><h4>Immatriculation</h4><p>Inscription au registre du commerce, avec un capital de 10&nbsp;000&nbsp;€.</p></div>
-      <div style="--c:var(--yellow)" data-i18n="tl4"><time datetime="2026-11-18">18 novembre 2026</time><h4>Rencontre avec la DGRI</h4><p>Présentation du projet à la Direction générale de la recherche et de l'innovation.</p></div>
-      <div style="--c:var(--green)" data-i18n="tl5"><time datetime="2026-11-26">26 novembre 2026</time><h4>Webinaire</h4><p>La tokenisation des paiements en euro numérique, présentée en webinaire.</p></div>
+      <div style="--c:var(--yellow)" data-i18n="tl7"><time datetime="2026-06-17">17–20 juin 2026</time><h4>VivaTech</h4><p>ELYUM était présent au salon VivaTech, à Paris.</p></div>
+      <div style="--c:var(--green)" data-i18n="tl5"><time datetime="2026-11-26">26 novembre 2026</time><h4>Webinaire</h4><p>La tokenisation post-quantique des paiements en euro numérique, présentée en webinaire.</p></div>
+      <div style="--c:var(--azur)" data-i18n="tl8"><time datetime="2026-12-07">7 décembre 2026</time><h4>Livre blanc</h4><p>Publication du livre blanc E.T.D.L en dix langues.</p></div>
       <div style="--c:var(--lavender)" data-i18n="tl6"><time datetime="2026-12-10">10 décembre 2026</time><h4>Euro numérique</h4><p>Accord provisoire du Parlement européen et du Conseil sur son cadre juridique.</p></div>
       <div style="--c:var(--blue)" data-i18n="tl3"><time>Aujourd'hui</time><h4>Passage à l'échelle</h4><p>Développement d'E.T.D.L et ouverture aux investisseurs.</p></div>
     </div>
@@ -911,7 +913,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     <div class="rows">
       <!-- n6 et n5 : posts LinkedIn en cartes statiques (pas de script ni de cookie LinkedIn, règle 7), mises à jour à la main -->
       <a class="row fade" style="--c:var(--lavender)" href="https://www.linkedin.com/posts/elyum-innovation_le-10-d%C3%A9cembre-2026-un-accord-trilogue-provisoire-activity-7536779446674976769-wnBp" target="_blank" rel="noopener"><span class="meta">10.12.2026<br>LinkedIn</span><div data-i18n="n6"><h3>Euro numérique&#8239;: accord provisoire en trilogue</h3><p>Le 10 décembre 2026, le Parlement européen et le Conseil se sont accordés sur son cadre juridique. Notre point sur la distribution, la confidentialité, les frais et les espèces.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
-      <a class="row fade" style="--c:var(--azur)" href="https://www.linkedin.com/posts/elyum-innovation_post-quantum-tokenization-activity-7534668846922924032-3Kwl" target="_blank" rel="noopener"><span class="meta">04.12.2026<br>LinkedIn</span><div data-i18n="n5"><h3>Webinaire&#8239;: la tokenisation post-quantique</h3><p>Un webinaire de vulgarisation sur la tokenisation post-quantique, à revoir en vidéo.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
+      <a class="row fade" style="--c:var(--azur)" href="https://www.linkedin.com/posts/elyum-innovation_post-quantum-tokenization-activity-7534668846922924032-3Kwl" target="_blank" rel="noopener"><span class="meta">04.12.2026<br>LinkedIn</span><div data-i18n="n5"><h3>Webinaire&#8239;: la tokenisation post-quantique des paiements en euro numérique</h3><p>Notre webinaire du 26 novembre 2026 sur la tokenisation post-quantique des paiements en euro numérique, à revoir en vidéo.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
       <div class="row fade" style="--c:var(--blue)"><span class="meta">31.10.2025<br>ELYUM</span><div data-i18n="n1"><h3>ELYUM est immatriculée</h3><p>La SAS rejoint le registre du commerce et lance le développement d'E.T.D.L.</p></div><span></span></div>
       <div class="row fade" style="--c:var(--yellow)"><span class="meta" data-i18n="n2m">Eurosystème</span><div data-i18n="n2"><h3>Le programme Appia de la BCE</h3><p>L'Eurosystème prépare les paiements de gros en monnaie de banque centrale tokenisée. ELYUM suit les travaux et contribue à la consultation.</p></div><span></span></div>
       <a class="row fade" style="--c:var(--lavender)" href="assets/ELYUM-livre-blanc-ETDL-fr.pdf" data-wp="pdf" download><span class="meta" data-i18n="n3m">Publication</span><div data-i18n="n3"><h3>Le livre blanc E.T.D.L</h3><p>Tokenisation, souveraineté des paiements et architecture d'E.T.D.L. Téléchargez le PDF (12 pages).</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
