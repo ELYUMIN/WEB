@@ -247,6 +247,12 @@ section{position:relative;padding:clamp(90px,12vw,170px) 0}
 .offer li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
 .offer .btn{margin-top:auto;align-self:flex-start;--bg:var(--ink);color:var(--white)}
 .offer .btn::before{background:var(--c)}
+/* Offres : accompagnement (co-conception) et apport d'expertise, sous les secteurs */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:3rem}
+.svc-b h3{font-size:1.5rem;margin:1rem 0 .6rem}
+.svc-b p{margin:0 0 .4rem}
+.svc-b .btn{margin-top:auto}
+@media (max-width:760px){.svc{grid-template-columns:1fr}}
 .offer .btn:hover{color:var(--ink)}
 .offer.main{background:var(--ink);color:var(--white)}
 .offer.main .k,.offer.main .price small{color:var(--muted)}
@@ -787,6 +793,18 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
         <svg viewBox="0 0 10 10" aria-hidden="true"><use href="#leaf" fill="#12191e"/></svg>
         <div data-i18n="sec2"><h3>Finance tokenisée</h3><p>Protocoles de consensus, tokenisation, ledger et infrastructures résilientes pour les banques, les PSP et les FinTech.</p></div>
       </div>
+    </div>
+    <div class="svc">
+      <article class="offer svc-b fade" style="--c:var(--green)">
+        <span class="k" data-i18n="svc1.k">Co-conception</span>
+        <div data-i18n="svc1"><h3>Accompagnement et lots de tokens</h3><p>Nous vous accompagnons pour authentifier vos actifs numériques, vos paiements et vos autres opérations avec des tokens E.T.D.L.</p><p>Pour les établissements financiers, les PSP, les gestionnaires d'actifs numériques et les CASP.</p><ul><li>Conseil et analyse de vos besoins</li><li>Lots de tokens adaptés à vos besoins</li></ul></div>
+        <a class="btn" href="#contact"><span data-i18n="o2.btn">Nous contacter</span> <svg><use href="#arrow"/></svg></a>
+      </article>
+      <article class="offer svc-b fade" style="--c:var(--azur)">
+        <span class="k" data-i18n="svc2.k">Apport d'expertise</span>
+        <div data-i18n="svc2"><h3>Nos domaines d'expertise</h3><p>Pour les établissements publics et privés qui gèrent des données sensibles ou à valeur probante.</p><ul><li>Architectures cloud</li><li>Sécurité opérationnelle</li><li>IA quantique</li><li>Tokenisation</li></ul></div>
+        <a class="btn" href="#contact"><span data-i18n="o3.btn">Parler à un expert</span> <svg><use href="#arrow"/></svg></a>
+      </article>
     </div>
   </div>
 </section>
