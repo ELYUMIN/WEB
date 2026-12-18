@@ -166,6 +166,47 @@ git commit -m "Ce qui a changé et pourquoi"
 
 Les demandes de modification se suivent dans les *issues* GitHub. Citer leur numéro dans le message de commit, par exemple `Réf. #1`.
 
+## Fournir les éléments qui manquent (textes, logos, photos)
+
+Plusieurs rubriques attendent des informations que seul le responsable peut donner : dirigeants, fiches de poste, historique, partenaires, offres. Elles sont signalées par l'étiquette `humain` dans les issues.
+
+**La liste à remplir** est sur le serveur, hors du dépôt et hors du site publié : `/var/www/test.elyum.eu/RESSOURCES/005_A_FOURNIR/A_FOURNIR.txt`. Chaque sujet y a son numéro d'issue et son sous-dossier.
+
+Une fois les éléments fournis, prévenez l'agent : « j'ai rempli le fichier A_FOURNIR » ou « j'ai répondu sur l'issue #n ». Il prépare la pull request et lance le contrôle qualité. La mise en ligne n'a lieu qu'à votre fusion.
+
+Ce que vous écrivez, dans le fichier ou dans un commentaire d'issue, vaut **décision écrite** : l'agent le recopie dans la PR.
+
+**Ce dépôt est public** : tout ce qui est déposé sur GitHub, y compris un fichier joint à un commentaire, est visible par tous, et le reste après suppression. Selon la nature de l'élément, passez donc par GitHub ou par le serveur.
+
+### Ce qui peut passer par GitHub
+
+- **Textes :** réponses, dates, missions d'un poste, texte d'une annonce.
+- **Fichiers publics :** un logo de partenaire avec son autorisation, une fiche de poste déjà publiée.
+
+Pour répondre sur une issue :
+
+1. Ouvrez l'issue concernée, par exemple https://github.com/ELYUMIN/WEB/issues/37.
+2. Écrivez votre réponse dans la zone de commentaire, en bas de la page.
+3. Pour joindre un fichier, glissez-le dans la zone de commentaire, ou cliquez sur « Paste, drop, or click to add files ». GitHub ajoute le lien tout seul.
+4. Cliquez sur **Comment**.
+
+Ne déposez pas de fichier directement dans le dépôt, ni avec « Add file » ni dans `www/`. Tout ce qui est dans `www/` est publié sur le site. Les fichiers entrent dans le dépôt par une PR préparée par l'agent.
+
+### Ce qui ne passe jamais par GitHub
+
+- les photos de personnes ;
+- les CV et les données personnelles ;
+- les accords écrits signés ;
+- les documents internes.
+
+Déposez-les sur le serveur, dans le sous-dossier du sujet, sous `RESSOURCES/005_A_FOURNIR/`, par exemple `34_dirigeants/`. Pour l'envoi, utilisez SFTP (FileZilla, WinSCP) ou `scp` :
+
+```bash
+scp photo.jpg adm2@<serveur>:/var/www/test.elyum.eu/RESSOURCES/005_A_FOURNIR/34_dirigeants/
+```
+
+Une photo n'est publiée qu'avec l'autorisation écrite du responsable et l'accord écrit de chaque personne visible. Avant publication, l'agent la réduit et retire ses métadonnées (EXIF, position GPS).
+
 ## Points ouverts
 
 - Les traductions ont été faites par IA. Il faut les faire relire par des locuteurs natifs, en priorité pour le chinois, le japonais et le russe.
