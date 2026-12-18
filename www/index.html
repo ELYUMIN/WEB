@@ -349,6 +349,16 @@ section{position:relative;padding:clamp(90px,12vw,170px) 0}
 .founder .role{font-family:var(--t);color:var(--blue);margin:.4rem 0 1rem;display:block}
 .founder p{color:#c3ccd2;max-width:40rem;margin:0}
 @media (max-width:640px){.founder{grid-template-columns:1fr}.mono{width:110px;height:110px;font-size:2.2rem}}
+/* Organigramme (sans noms) : le comité de pilotage, qui intègre le conseil scientifique et les opérations */
+.org{margin-top:5rem;border-top:1px solid var(--line);padding-top:2rem}
+.org h3{font-size:1.2rem;margin:0 0 2rem}
+.org-b{position:relative;padding:1.3rem 1.4rem;background:var(--ink-3);border-radius:var(--r);border-top:3px solid var(--c)}
+.org-b h4{font-size:1.1rem;margin:0 0 .4rem}
+.org-b p{font-size:.9rem;color:var(--muted);margin:0}
+.org-pil{max-width:56rem}
+.org-sub{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:1.4rem}
+.org-sub .org-b{background:rgba(255,255,255,.04)}
+@media (max-width:760px){.org-sub{grid-template-columns:1fr}}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
 @media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
 .tile{aspect-ratio:1/1.05;border-radius:var(--r);padding:1.4rem;display:flex;flex-direction:column;justify-content:space-between;background:var(--ink-3);position:relative;overflow:hidden;isolation:isolate;transition:color .6s var(--ease)}
@@ -887,6 +897,16 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
       <div class="tile fade" style="--c:var(--green)"><span class="ab">CPO</span><div data-i18n="tile6"><h4>Direction produit</h4><span>Produit</span></div></div>
       <div class="tile fade" style="--c:var(--violet)"><span class="ab">CQO</span><div data-i18n="tile7"><h4>Direction qualité</h4><span>Qualité</span></div></div>
       <a class="tile fade" style="--c:var(--azur)" href="#carrieres"><span class="ab" data-i18n="tile8a">Vous&#8239;?</span><div data-i18n="tile8"><h4>Nous recrutons</h4><span>Voir les postes →</span></div></a>
+    </div>
+    <div class="org fade">
+      <h3 data-i18n="org.h">Organisation</h3>
+      <div class="org-b org-pil" style="--c:var(--red)">
+        <div data-i18n="org.pil"><h4>Comité de pilotage</h4><p>Direction générale&nbsp;: stratégie et conduite des projets.</p></div>
+        <div class="org-sub">
+          <div class="org-b" style="--c:var(--lavender)" data-i18n="org.cs"><h4>Conseil scientifique</h4><p>Éclaire la recherche&nbsp;: cryptographie, consensus, systèmes distribués.</p></div>
+          <div class="org-b" style="--c:var(--green)" data-i18n="org.ops"><h4>Opérations</h4><p>Suivi de l'exploitation de l'usine logicielle, de l'infrastructure et de ses évolutions.</p></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
