@@ -23,7 +23,7 @@ description: >-
 | Rendement, rentabilité, valorisation, prix de part, tout chiffre du plan d'affaires | Publicité pour un investissement : encadrée (AMF). Le seul chiffre publié, « > 200 % sur 7 ans », est accompagné d'un avertissement qui doit rester **juste en dessous** et dans toutes les langues |
 | Tarifs (0,08 € / 0,04 € par token…) | Engagement commercial |
 | Mentions légales, adresse du siège, données personnelles, cookies | Obligations légales. L'adresse du KBIS reste tant que le transfert n'est pas enregistré |
-| Noms, rôles, photos de personnes | Consentement (RGPD, droit à l'image). Les photos du siège sont floutées et sans EXIF |
+| Noms, rôles, photos de personnes | Consentement (RGPD, droit à l'image). Les photos du siège sont floutées et sans EXIF. **Aucune photo** (personnes, événements, partenaires) n'est publiée sans l'autorisation écrite du responsable du site (décision du 16/12/2026, issue #5) |
 | Partenaires, clients, labels, références réglementaires (MiCA, DLT Pilot, BCE…) | Une affirmation fausse engage la société |
 | Promesses de calendrier (dates de lancement, de mise en production) | Engagement public |
 
