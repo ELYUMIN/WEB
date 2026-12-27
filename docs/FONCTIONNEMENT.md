@@ -191,4 +191,4 @@ flowchart LR
 ```
 
 Sécurité : aucun mot de passe dans GitHub ; aucun vrai message envoyé par les formulaires pendant les tests ;
-rien d'externe ajouté au site (pas de CDN, pas de cookie, pas de mesure d'audience).
+rien d'externe ajouté au site (pas de CDN, pas de cookie, pas de script de mesure d'audience ; les statistiques viennent des journaux du serveur).
