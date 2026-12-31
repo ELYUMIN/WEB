@@ -19,7 +19,8 @@ def nom(slug, l):
 def page(slug, art, l):
     d = art[l]
     e = html.escape
-    alt = '\n'.join(f'<link rel="alternate" hreflang="{x}" href="{nom(slug, x)}">' for x in LANGS)
+    alt = '\n'.join(f'<link rel="alternate" hreflang="{x}" href="{SITE}{nom(slug, x)}">' for x in LANGS)
+    alt += f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{nom(slug, "fr")}">'
     cur = ' aria-current="true"'
     langs = ''.join(
         f'<a href="{nom(slug, x)}" hreflang="{x}"{cur if x == l else ""}>{x.upper()}</a>'
@@ -71,7 +72,7 @@ h1,h2{{font-family:"Titre",system-ui,sans-serif;font-weight:600;letter-spacing:-
 </style>
 </head>
 <body>
-<header class="ac-top"><a class="ac-logo" href="{retour}">ELYUM</a><nav class="ac-langs" aria-label="Langue">{langs}</nav></header>
+<header class="ac-top"><a class="ac-logo" href="{retour}">ELYUM</a><nav class="ac-langs" aria-label="{e(d['langs'])}">{langs}</nav></header>
 <main class="ac-art">
 <article>
 <div class="ac-meta">{art['date']} · {e(d['kicker'])}</div>
