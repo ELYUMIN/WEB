@@ -57,6 +57,9 @@ Une actualité est une ligne `.row` dans `<div class="rows">`, **la plus récent
 - **Couleur** `--c` : alterner `--blue`, `--yellow`, `--lavender`, `--azur` pour que deux lignes voisines diffèrent.
 - **Longueur** : titre de 6 mots au plus ; texte de 30 mots au plus (les langues allemande et russe allongent de 30 %).
 - **Nombre** : 6 lignes au plus ; la ligne LinkedIn « Suivre ELYUM Innovation » reste en dernier.
+- **Page article dédiée** (pour un lien LinkedIn avec son propre aperçu) : écrire `actualites-source/<slug>.json`
+  (10 langues), lancer `python3 actualites-source/build.py`, qui produit `www/actu-<slug>[-<lang>].html` ; la ligne
+  d'actualité pointe vers `actu-<slug>.html` avec `data-art="<slug>"` (le script choisit la page de la langue).
 
 ## Supports dérivés
 

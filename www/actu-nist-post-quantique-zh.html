@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIST 加快淘汰 RSA 和椭圆曲线 | ELYUM</title>
+<meta name="description" content="NIST 于 2026 年 12 月 30 日发布新时间表：P-256 和 Ed25519 即日起弃用，RSA 于 2028 年底后弃用，2032 年底后计划禁用。">
+<meta name="theme-color" content="#12191e">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://elyum.eu/actu-nist-post-quantique-zh.html">
+<link rel="alternate" hreflang="fr" href="https://elyum.eu/actu-nist-post-quantique.html">
+<link rel="alternate" hreflang="en" href="https://elyum.eu/actu-nist-post-quantique-en.html">
+<link rel="alternate" hreflang="de" href="https://elyum.eu/actu-nist-post-quantique-de.html">
+<link rel="alternate" hreflang="it" href="https://elyum.eu/actu-nist-post-quantique-it.html">
+<link rel="alternate" hreflang="es" href="https://elyum.eu/actu-nist-post-quantique-es.html">
+<link rel="alternate" hreflang="nl" href="https://elyum.eu/actu-nist-post-quantique-nl.html">
+<link rel="alternate" hreflang="pt" href="https://elyum.eu/actu-nist-post-quantique-pt.html">
+<link rel="alternate" hreflang="ru" href="https://elyum.eu/actu-nist-post-quantique-ru.html">
+<link rel="alternate" hreflang="zh" href="https://elyum.eu/actu-nist-post-quantique-zh.html">
+<link rel="alternate" hreflang="ja" href="https://elyum.eu/actu-nist-post-quantique-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://elyum.eu/actu-nist-post-quantique.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ELYUM">
+<meta property="og:title" content="NIST 加快淘汰 RSA 和椭圆曲线">
+<meta property="og:description" content="NIST 于 2026 年 12 月 30 日发布新时间表：P-256 和 Ed25519 即日起弃用，RSA 于 2028 年底后弃用，2032 年底后计划禁用。">
+<meta property="og:url" content="https://elyum.eu/actu-nist-post-quantique-zh.html">
+<meta property="og:locale" content="zh_CN">
+<style>
+@font-face{font-family:"Cantarell";src:url(assets/fonts/cantarell-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Cantarell";src:url(assets/fonts/cantarell-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Titre";src:local("Nohemi"),url(assets/fonts/sora-var.woff2) format("woff2");font-weight:100 800}
+:root{--ink:#12191e;--blue:#309bb8;--yellow:#e6a92e;--muted:#5f6b73;--line:#dde3e6;--paper:#f4f6f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 "Cantarell",system-ui,sans-serif}
+a{color:#1f7a93}
+h1,h2{font-family:"Titre",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.ac-top{background:var(--ink);color:#fff;padding:18px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.ac-top a{color:#fff;text-decoration:none}
+.ac-logo{font:700 20px "Titre",sans-serif;letter-spacing:.12em}
+.ac-langs{display:flex;flex-wrap:wrap;gap:4px 10px;font:600 13px "Titre",sans-serif;letter-spacing:.08em}
+.ac-langs a{opacity:.6}
+.ac-langs a[aria-current]{opacity:1;color:var(--yellow)}
+.ac-art{max-width:760px;margin:0 auto;padding:48px 24px 64px}
+.ac-meta{font:600 13px "Titre",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ac-art h1{font-size:clamp(30px,5vw,44px);margin:12px 0 20px}
+.ac-chapo{font-size:20px;color:#2b363d}
+.ac-art h2{font-size:24px;margin:36px 0 12px}
+.ac-art ul{padding:0;list-style:none;border-left:3px solid var(--yellow)}
+.ac-art li{padding:8px 0 8px 18px}
+.ac-art li b{display:block;font-family:"Titre",sans-serif}
+.ac-src{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.ac-back{display:inline-block;margin-top:28px;font-weight:700}
+</style>
+</head>
+<body>
+<header class="ac-top"><a class="ac-logo" href="index.html?lang=zh#actualites">ELYUM</a><nav class="ac-langs" aria-label="语言"><a href="actu-nist-post-quantique.html" hreflang="fr">FR</a><a href="actu-nist-post-quantique-en.html" hreflang="en">EN</a><a href="actu-nist-post-quantique-de.html" hreflang="de">DE</a><a href="actu-nist-post-quantique-it.html" hreflang="it">IT</a><a href="actu-nist-post-quantique-es.html" hreflang="es">ES</a><a href="actu-nist-post-quantique-nl.html" hreflang="nl">NL</a><a href="actu-nist-post-quantique-pt.html" hreflang="pt">PT</a><a href="actu-nist-post-quantique-ru.html" hreflang="ru">RU</a><a href="actu-nist-post-quantique-zh.html" hreflang="zh" aria-current="true">ZH</a><a href="actu-nist-post-quantique-ja.html" hreflang="ja">JA</a></nav></header>
+<main class="ac-art">
+<article>
+<div class="ac-meta">30.12.2026 · 动态</div>
+<h1>NIST 加快淘汰 RSA 和椭圆曲线</h1>
+<p class="ac-chapo">2026 年 12 月 30 日，NIST 发布了新的密码算法过渡时间表。它取代了 SP 800-131A 和 NIST IR 8547 中的指南，并提前了易受量子攻击的公钥算法的退出时间。</p>
+<h2>时间表</h2>
+<ul><li><b>即日起</b> 小于 384 位的椭圆曲线（包括 P-256 和 Ed25519）被弃用。NIST 建议现在就开始迁移。</li><li><b>2027 年 12 月 31 日之后</b> 这些曲线被禁用，仅保留遗留用途，例如验证现有签名。</li><li><b>2028 年 12 月 31 日之后</b> RSA 以及 P-384 及更大的曲线也将被弃用。</li><li><b>2032 年 12 月 31 日之后</b> NIST 计划全面禁用易受量子攻击的公钥算法。</li></ul>
+<h2>替代算法</h2>
+<p>NIST 对其后量子标准的安全性充满信心：ML-KEM（FIPS 203）用于密钥建立，ML-DSA（FIPS 204）和 SLH-DSA（FIPS 205）用于签名。</p>
+<h2>为何重要</h2>
+<p>今天签署的文件在三十年后仍须具有证明效力。后量子迁移已不再只是观察的话题，而是现在就要开始的工作，第一步是清点正在使用的算法。E.T.D.L 已采用为此而设计的机制。</p>
+<p class="ac-src">来源： <a href="https://csrc.nist.gov/projects/crypto-transitions/timelines" target="_blank" rel="noopener">NIST, Cryptographic Algorithm Transitions: Transition Timelines</a></p>
+</article>
+<a class="ac-back" href="index.html?lang=zh#actualites">← ELYUM 全部动态</a>
+</main>
+</body>
+</html>
