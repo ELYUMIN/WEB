@@ -940,7 +940,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     <div class="label" data-i18n="s8.label"><b>10</b> Actualités</div>
     <h2 id="news-t" class="h2 split" data-i18n="s8.h2">DLT, tokenisation, actifs réels.</h2>
     <div class="rows">
-      <a class="row fade" style="--c:var(--yellow)" href="https://csrc.nist.gov/projects/crypto-transitions/timelines" target="_blank" rel="noopener"><span class="meta">30.12.2026<br>NIST</span><div data-i18n="n7"><h3>Le NIST accélère l'après-RSA</h3><p>P-256 et Ed25519 sont dépréciés dès maintenant et interdits après 2027&#8239;; RSA sera déprécié après 2028. Après 2032, la cryptographie vulnérable au quantique est appelée à être interdite.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
+      <a class="row fade" style="--c:var(--yellow)" href="actu-nist-post-quantique.html" data-art="nist-post-quantique"><span class="meta">30.12.2026<br>NIST</span><div data-i18n="n7"><h3>Le NIST accélère l'après-RSA</h3><p>P-256 et Ed25519 sont dépréciés dès maintenant et interdits après 2027&#8239;; RSA sera déprécié après 2028. Après 2032, la cryptographie vulnérable au quantique est appelée à être interdite.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
       <!-- n6 et n5 : posts LinkedIn en cartes statiques (pas de script ni de cookie LinkedIn, règle 7), mises à jour à la main -->
       <a class="row fade" style="--c:var(--lavender)" href="https://www.linkedin.com/posts/elyum-innovation_le-10-d%C3%A9cembre-2026-un-accord-trilogue-provisoire-activity-7536779446674976769-wnBp" target="_blank" rel="noopener"><span class="meta">10.12.2026<br>LinkedIn</span><div data-i18n="n6"><h3>Euro numérique&#8239;: accord provisoire en trilogue</h3><p>Le 10 décembre 2026, le Parlement européen et le Conseil se sont accordés sur son cadre juridique. Notre point sur la distribution, la confidentialité, les frais et les espèces.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
       <a class="row fade" style="--c:var(--azur)" href="https://www.linkedin.com/posts/elyum-innovation_post-quantum-tokenization-activity-7534668846922924032-3Kwl" target="_blank" rel="noopener"><span class="meta">04.12.2026<br>LinkedIn</span><div data-i18n="n5"><h3>Webinaire&#8239;: la tokenisation post-quantique des paiements en euro numérique</h3><p>Notre webinaire du 26 novembre 2026 sur la tokenisation post-quantique des paiements en euro numérique, à revoir en vidéo.</p></div><span class="go"><svg><use href="#arrow"/></svg></span></a>
@@ -1196,6 +1196,7 @@ footer{background:#0d1317;padding:5rem 0 0;overflow:hidden}
     renderDial();
     $$('[data-wp=pdf]').forEach(a => { a.href = `assets/ELYUM-livre-blanc-ETDL-${lang}.pdf`; });
     $$('[data-wp=html]').forEach(a => { a.href = lang === 'fr' ? 'livre-blanc.html' : `livre-blanc-${lang}.html`; });
+    $$('[data-art]').forEach(a => { a.href = lang === 'fr' ? `actu-${a.dataset.art}.html` : `actu-${a.dataset.art}-${lang}.html`; });
     $$('.hq-s').forEach(f => { f.querySelector('img').alt = f.querySelector('figcaption span').textContent; });
     try { localStorage.setItem('elyum-lang', lang); } catch (e) {}
     if (!first) { const u = new URL(location); u.searchParams.set('lang', lang); history.replaceState(null, '', u); }

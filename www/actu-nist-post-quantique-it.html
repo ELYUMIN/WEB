@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il NIST accelera l&#x27;uscita da RSA e dalle curve ellittiche | ELYUM</title>
+<meta name="description" content="Il 30 dicembre 2026 il NIST ha pubblicato un nuovo calendario: P-256 ed Ed25519 deprecati da subito, RSA dopo il 2028 e un divieto previsto dopo il 2032.">
+<meta name="theme-color" content="#12191e">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://elyum.eu/actu-nist-post-quantique-it.html">
+<link rel="alternate" hreflang="fr" href="actu-nist-post-quantique.html">
+<link rel="alternate" hreflang="en" href="actu-nist-post-quantique-en.html">
+<link rel="alternate" hreflang="de" href="actu-nist-post-quantique-de.html">
+<link rel="alternate" hreflang="it" href="actu-nist-post-quantique-it.html">
+<link rel="alternate" hreflang="es" href="actu-nist-post-quantique-es.html">
+<link rel="alternate" hreflang="nl" href="actu-nist-post-quantique-nl.html">
+<link rel="alternate" hreflang="pt" href="actu-nist-post-quantique-pt.html">
+<link rel="alternate" hreflang="ru" href="actu-nist-post-quantique-ru.html">
+<link rel="alternate" hreflang="zh" href="actu-nist-post-quantique-zh.html">
+<link rel="alternate" hreflang="ja" href="actu-nist-post-quantique-ja.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ELYUM">
+<meta property="og:title" content="Il NIST accelera l&#x27;uscita da RSA e dalle curve ellittiche">
+<meta property="og:description" content="Il 30 dicembre 2026 il NIST ha pubblicato un nuovo calendario: P-256 ed Ed25519 deprecati da subito, RSA dopo il 2028 e un divieto previsto dopo il 2032.">
+<meta property="og:url" content="https://elyum.eu/actu-nist-post-quantique-it.html">
+<meta property="og:locale" content="it_IT">
+<style>
+@font-face{font-family:"Cantarell";src:url(assets/fonts/cantarell-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Cantarell";src:url(assets/fonts/cantarell-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Titre";src:local("Nohemi"),url(assets/fonts/sora-var.woff2) format("woff2");font-weight:100 800}
+:root{--ink:#12191e;--blue:#309bb8;--yellow:#e6a92e;--muted:#5f6b73;--line:#dde3e6;--paper:#f4f6f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 "Cantarell",system-ui,sans-serif}
+a{color:#1f7a93}
+h1,h2{font-family:"Titre",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.ac-top{background:var(--ink);color:#fff;padding:18px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.ac-top a{color:#fff;text-decoration:none}
+.ac-logo{font:700 20px "Titre",sans-serif;letter-spacing:.12em}
+.ac-langs{display:flex;flex-wrap:wrap;gap:4px 10px;font:600 13px "Titre",sans-serif;letter-spacing:.08em}
+.ac-langs a{opacity:.6}
+.ac-langs a[aria-current]{opacity:1;color:var(--yellow)}
+.ac-art{max-width:760px;margin:0 auto;padding:48px 24px 64px}
+.ac-meta{font:600 13px "Titre",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ac-art h1{font-size:clamp(30px,5vw,44px);margin:12px 0 20px}
+.ac-chapo{font-size:20px;color:#2b363d}
+.ac-art h2{font-size:24px;margin:36px 0 12px}
+.ac-art ul{padding:0;list-style:none;border-left:3px solid var(--yellow)}
+.ac-art li{padding:8px 0 8px 18px}
+.ac-art li b{display:block;font-family:"Titre",sans-serif}
+.ac-src{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.ac-back{display:inline-block;margin-top:28px;font-weight:700}
+</style>
+</head>
+<body>
+<header class="ac-top"><a class="ac-logo" href="index.html?lang=it#actualites">ELYUM</a><nav class="ac-langs" aria-label="Langue"><a href="actu-nist-post-quantique.html" hreflang="fr">FR</a><a href="actu-nist-post-quantique-en.html" hreflang="en">EN</a><a href="actu-nist-post-quantique-de.html" hreflang="de">DE</a><a href="actu-nist-post-quantique-it.html" hreflang="it" aria-current="true">IT</a><a href="actu-nist-post-quantique-es.html" hreflang="es">ES</a><a href="actu-nist-post-quantique-nl.html" hreflang="nl">NL</a><a href="actu-nist-post-quantique-pt.html" hreflang="pt">PT</a><a href="actu-nist-post-quantique-ru.html" hreflang="ru">RU</a><a href="actu-nist-post-quantique-zh.html" hreflang="zh">ZH</a><a href="actu-nist-post-quantique-ja.html" hreflang="ja">JA</a></nav></header>
+<main class="ac-art">
+<article>
+<div class="ac-meta">30.12.2026 · Notizie</div>
+<h1>Il NIST accelera l&#x27;uscita da RSA e dalle curve ellittiche</h1>
+<p class="ac-chapo">Il 30 dicembre 2026 il NIST ha pubblicato un nuovo calendario di transizione crittografica. Sostituisce le indicazioni di SP 800-131A e NIST IR 8547 e anticipa la fine degli algoritmi a chiave pubblica vulnerabili ai computer quantistici.</p>
+<h2>Il calendario</h2>
+<ul><li><b>Da subito</b> Le curve ellittiche sotto i 384 bit, tra cui P-256 ed Ed25519, sono deprecate. Il NIST raccomanda di abbandonarle già ora.</li><li><b>Dopo il 31 dicembre 2027</b> Queste curve sono vietate, salvo per usi pregressi come la verifica di firme esistenti.</li><li><b>Dopo il 31 dicembre 2028</b> Anche RSA e le curve P-384 e superiori diventano deprecati.</li><li><b>Dopo il 31 dicembre 2032</b> Il NIST prevede di vietare in via generale gli algoritmi a chiave pubblica vulnerabili ai computer quantistici.</li></ul>
+<h2>I sostituti</h2>
+<p>Il NIST si dice fiducioso nella sicurezza dei suoi standard post-quantistici: ML-KEM (FIPS 203) per lo scambio di chiavi, ML-DSA (FIPS 204) e SLH-DSA (FIPS 205) per le firme.</p>
+<h2>Perché è importante</h2>
+<p>Un documento firmato oggi deve restare probante tra trent'anni. La migrazione post-quantistica non è più un tema da osservare: è un cantiere che inizia ora, con l'inventario degli algoritmi in uso. E.T.D.L si basa già su meccanismi pensati per quell'orizzonte.</p>
+<p class="ac-src">Fonte: <a href="https://csrc.nist.gov/projects/crypto-transitions/timelines" target="_blank" rel="noopener">NIST, Cryptographic Algorithm Transitions: Transition Timelines</a></p>
+</article>
+<a class="ac-back" href="index.html?lang=it#actualites">← Tutte le notizie di ELYUM</a>
+</main>
+</body>
+</html>

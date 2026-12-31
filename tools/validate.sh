@@ -28,7 +28,7 @@ step "Syntaxe PHP (formulaire de contact)"
 for f in www/*.php; do run php -l "$f"; done
 
 step "JSON du livre blanc"
-for f in livre-blanc-source/i18n/*.json; do node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$f" || { echo "   -> JSON invalide : $f"; fail=1; }; done
+for f in livre-blanc-source/i18n/*.json actualites-source/*.json; do node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$f" || { echo "   -> JSON invalide : $f"; fail=1; }; done
 echo "   $(ls livre-blanc-source/i18n/*.json | wc -l) fichier(s) lu(s)"
 
 step "Garde-fous (secrets, fichiers interdits dans www/)"
