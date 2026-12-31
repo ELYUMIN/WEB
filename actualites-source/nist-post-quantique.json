@@ -32,7 +32,7 @@
   "h_why": "Pourquoi c'est important",
   "why": "Un document signé aujourd'hui doit rester probant dans trente ans. La migration post-quantique n'est plus un sujet de veille&#8239;: c'est un chantier qui commence maintenant, par l'inventaire des algorithmes utilisés. E.T.D.L s'appuie déjà sur des mécanismes conçus pour cette échéance.",
   "src": "Source&#8239;:",
-  "back": "← Toutes les actualités d'ELYUM",
+  "back": "Toutes les actualités d'ELYUM",
   "langs": "Langue"
  },
  "en": {
@@ -65,7 +65,7 @@
   "h_why": "Why it matters",
   "why": "A document signed today must still hold as evidence in thirty years. Post-quantum migration is no longer a topic to watch: it is work that starts now, with an inventory of the algorithms in use. E.T.D.L already relies on mechanisms designed for that horizon.",
   "src": "Source:",
-  "back": "← All ELYUM news",
+  "back": "All ELYUM news",
   "langs": "Language"
  },
  "de": {
@@ -98,7 +98,7 @@
   "h_why": "Warum das wichtig ist",
   "why": "Ein heute signiertes Dokument muss auch in dreißig Jahren noch beweiskräftig sein. Die Post-Quanten-Migration ist kein Beobachtungsthema mehr, sondern eine Aufgabe, die jetzt beginnt: mit einer Bestandsaufnahme der eingesetzten Verfahren. E.T.D.L setzt bereits auf Verfahren, die für diesen Zeitraum ausgelegt sind.",
   "src": "Quelle:",
-  "back": "← Alle Neuigkeiten von ELYUM",
+  "back": "Alle Neuigkeiten von ELYUM",
   "langs": "Sprache"
  },
  "it": {
@@ -131,7 +131,7 @@
   "h_why": "Perché è importante",
   "why": "Un documento firmato oggi deve restare probante tra trent'anni. La migrazione post-quantistica non è più un tema da osservare: è un cantiere che inizia ora, con l'inventario degli algoritmi in uso. E.T.D.L si basa già su meccanismi pensati per quell'orizzonte.",
   "src": "Fonte:",
-  "back": "← Tutte le notizie di ELYUM",
+  "back": "Tutte le notizie di ELYUM",
   "langs": "Lingua"
  },
  "es": {
@@ -164,7 +164,7 @@
   "h_why": "Por qué es importante",
   "why": "Un documento firmado hoy debe seguir siendo probatorio dentro de treinta años. La migración poscuántica ya no es un tema de vigilancia: es una tarea que empieza ahora, con el inventario de los algoritmos en uso. E.T.D.L ya se apoya en mecanismos diseñados para ese horizonte.",
   "src": "Fuente:",
-  "back": "← Todas las noticias de ELYUM",
+  "back": "Todas las noticias de ELYUM",
   "langs": "Idioma"
  },
  "nl": {
@@ -197,7 +197,7 @@
   "h_why": "Waarom dit belangrijk is",
   "why": "Een document dat vandaag wordt ondertekend, moet over dertig jaar nog bewijskracht hebben. De post-kwantummigratie is geen onderwerp meer om alleen te volgen: het werk begint nu, met een inventaris van de gebruikte algoritmen. E.T.D.L gebruikt nu al mechanismen die voor die termijn zijn ontworpen.",
   "src": "Bron:",
-  "back": "← Al het nieuws van ELYUM",
+  "back": "Al het nieuws van ELYUM",
   "langs": "Taal"
  },
  "pt": {
@@ -230,7 +230,7 @@
   "h_why": "Porque é importante",
   "why": "Um documento assinado hoje tem de continuar a ser prova daqui a trinta anos. A migração pós-quântica já não é um tema de observação: é um trabalho que começa agora, com o inventário dos algoritmos utilizados. O E.T.D.L já assenta em mecanismos concebidos para esse horizonte.",
   "src": "Fonte:",
-  "back": "← Todas as notícias da ELYUM",
+  "back": "Todas as notícias da ELYUM",
   "langs": "Idioma"
  },
  "ru": {
@@ -263,7 +263,7 @@
   "h_why": "Почему это важно",
   "why": "Документ, подписанный сегодня, должен сохранять доказательную силу и через тридцать лет. Постквантовая миграция — уже не тема для наблюдения, а работа, которая начинается сейчас, с инвентаризации используемых алгоритмов. E.T.D.L уже использует механизмы, рассчитанные на этот горизонт.",
   "src": "Источник:",
-  "back": "← Все новости ELYUM",
+  "back": "Все новости ELYUM",
   "langs": "Язык"
  },
  "zh": {
@@ -296,7 +296,7 @@
   "h_why": "为何重要",
   "why": "今天签署的文件在三十年后仍须具有证明效力。后量子迁移已不再只是观察的话题，而是现在就要开始的工作，第一步是清点正在使用的算法。E.T.D.L 已采用为此而设计的机制。",
   "src": "来源：",
-  "back": "← ELYUM 全部动态",
+  "back": "ELYUM 全部动态",
   "langs": "语言"
  },
  "ja": {
@@ -329,7 +329,7 @@
   "h_why": "なぜ重要なのか",
   "why": "今日署名された文書は、30 年後も証拠として有効でなければなりません。耐量子暗号への移行は、もはや見守るだけの話題ではなく、今始めるべき作業です。まずは使用中のアルゴリズムの棚卸しからです。E.T.D.L はすでにその時代を見据えた仕組みを採用しています。",
   "src": "出典：",
-  "back": "← ELYUM のニュース一覧",
+  "back": "ELYUM のニュース一覧",
   "langs": "言語"
  }
 }
